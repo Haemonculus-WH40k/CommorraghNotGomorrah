@@ -142,7 +142,7 @@
 
 [^1]: You haven’t aged a cycle，这个cycle一般是day（也就是在小说里换了个计时单位），属于寒暄词。
 
-[^2]: 一个小知识是维萨奇The Visarch其实不是人名，毕竟一直有个“The”。Visarch的“-arch”后缀与灵族头衔体系同构，如autarch（司战）、exarch（神官）。这个-arch很可能来源是希腊语的“统治、掌管、首席”，和现实英文词中的monarchy、hierarchy、architect等同理。至于Vis-是什么意思，个人认为可能是visage面容，抛开一切不谈这个visage和visarch很谐音梗……当然也可能是副手vice来着，或者其他。
+[^2]: 一个小知识是维萨奇The Visarch其实不是人名，毕竟一直有个“The”。Visarch的“-arch”后缀与灵族头衔体系同构，如autarch（司战）、exarch（神官）。这个-arch很可能来源是希腊语的“统治、掌管、首席”，和现实英文词中的monarchy、hierarchy、architect等同理。至于Vis-是什么意思，个人认为可能是visage面容，抛开一切不谈这个visage和visarch很谐音梗……当然也可能是vice或者vision等等。
 
 [前往第八章](gw8)
 
