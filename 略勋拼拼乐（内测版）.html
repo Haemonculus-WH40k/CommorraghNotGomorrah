@@ -1,0 +1,2262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英国荣誉勋章图鉴 · 略勋工坊（金龙群内测版） | British Honours &amp; Ribbon Bar Builder</title>
+<style>
+:root{
+  --paper:#f4f0e6; --paper-2:#fbf9f3; --paper-3:#ebe5d7;
+  --ink:#1d2a26; --ink-soft:#616b64; --ink-faint:#8c948c;
+  --navy:#16293b; --navy-deep:#0f1b28; --navy-mid:#213a52;
+  --gold:#b08d4f; --gold-light:#dbc494; --gold-dim:#8f7140;
+  --crimson:#9e2434; --line:#d9d1be; --line-dark:#c2b79f;
+  --shadow:0 2px 10px rgba(31,38,32,.06), 0 10px 30px rgba(31,38,32,.04);
+  --serif:Georgia,"Times New Roman","Songti SC","Noto Serif CJK SC","SimSun",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper);
+  background-image:radial-gradient(rgba(140,120,80,.055) 1px,transparent 1px);
+  background-size:18px 18px;
+  color:var(--ink); font-family:var(--sans); font-size:14px; line-height:1.5;
+  min-height:100vh;
+}
+button,input,select{font-family:inherit;font-size:inherit}
+button{cursor:pointer}
+a{color:var(--gold-dim);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* Header */
+header.topbar{
+  background:linear-gradient(180deg,var(--navy) 0%,var(--navy-deep) 100%);
+  color:#f5efe0; border-bottom:3px solid var(--gold);
+  position:relative; overflow:hidden;
+}
+header.topbar::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.018) 0 2px,transparent 2px 9px);
+}
+.topbar-inner{
+  max-width:1560px;margin:0 auto;padding:18px 26px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative;z-index:1;
+}
+.brand{display:flex;align-items:center;gap:15px}
+.brand-mark{width:46px;height:46px;flex:none}
+.brand h1{
+  margin:0;font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:.04em;color:#f8f2e4;
+  line-height:1.25;
+}
+.brand .sub{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-light);margin-top:3px}
+.top-meta{display:flex;align-items:center;gap:18px;font-size:12px;color:#cfc5ad}
+.top-meta .top-warn{
+  margin:0;max-width:440px;font-size:11.5px;line-height:1.7;color:#e3c286;
+  text-align:right;letter-spacing:.02em;
+}
+.top-meta .top-link{
+  background:transparent;border:none;padding:0;color:#b9ae94;font-size:11.5px;
+  letter-spacing:.04em;text-decoration:underline;text-underline-offset:4px;
+  text-decoration-color:rgba(219,196,148,.45);white-space:nowrap;
+}
+.top-meta .top-link:hover{color:var(--gold-light);background:transparent;text-decoration-color:var(--gold-light)}
+
+/* Layout */
+.wrap{max-width:1560px;margin:0 auto;padding:20px 26px 42px}
+.workspace{display:grid;grid-template-columns:minmax(370px,.88fr) minmax(510px,1.12fr);gap:20px;align-items:start}
+.panel{
+  background:var(--paper-2);border:1px solid var(--line);border-radius:4px;
+  box-shadow:var(--shadow);overflow:hidden;
+}
+.panel-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:13px 18px;background:linear-gradient(180deg,#f8f4ea,#efe9da);
+  border-bottom:1px solid var(--line);
+}
+.panel-title{display:flex;align-items:baseline;gap:10px}
+.panel-title h2{margin:0;font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:.03em}
+.panel-title span{font-size:11px;color:var(--ink-faint);letter-spacing:.08em;text-transform:uppercase}
+.count-badge{
+  background:var(--navy);color:var(--gold-light);font-size:11px;padding:2px 8px;
+  border-radius:10px;letter-spacing:.04em;
+}
+
+/* Search & filters */
+.catalog-controls{padding:14px 18px 10px;border-bottom:1px solid var(--line)}
+.search-box{position:relative;display:flex;gap:8px}
+.search-box input{
+  flex:1;min-width:0;padding:9px 12px 9px 34px;
+  border:1px solid var(--line-dark);border-radius:3px;background:#fffdf8;color:var(--ink);
+  outline:none;transition:.18s;
+}
+.search-box input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(176,141,79,.14)}
+.search-box svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--ink-faint)}
+.search-box select{
+  padding:8px 10px;border:1px solid var(--line-dark);border-radius:3px;background:#fffdf8;
+  color:var(--ink-soft);outline:none;cursor:pointer;
+}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.chip{
+  border:1px solid var(--line-dark);background:#fffdf8;color:var(--ink-soft);
+  padding:4px 10px;border-radius:2px;font-size:12px;transition:.15s;
+}
+.chip:hover{border-color:var(--gold);color:var(--ink)}
+.chip.active{background:var(--navy);border-color:var(--navy);color:var(--gold-light)}
+.chip .n{opacity:.6;margin-left:3px;font-size:10px}
+.sub-filters{display:flex;align-items:center;gap:14px;margin-top:10px;font-size:12px;color:var(--ink-soft)}
+.sub-filters label{display:flex;align-items:center;gap:5px;cursor:pointer;user-select:none}
+.sub-filters input{accent-color:var(--navy);cursor:pointer}
+
+/* Medal catalog list */
+.medal-list{max-height:calc(100vh - 290px);min-height:420px;overflow-y:auto;padding:8px 12px 14px}
+.medal-list::-webkit-scrollbar{width:7px}
+.medal-list::-webkit-scrollbar-thumb{background:var(--line-dark);border-radius:4px}
+.medal-card{
+  display:grid;grid-template-columns:88px 1fr auto;gap:12px;align-items:center;
+  padding:10px 10px;border:1px solid transparent;border-bottom:1px solid #e9e3d5;
+  border-radius:3px;transition:.15s;cursor:pointer;
+}
+.medal-card:hover{background:#fffdf8;border-color:var(--line)}
+.medal-card.selected-row{background:#fbf5e8;border-color:var(--gold-light)}
+.ribbon{
+  height:26px;width:84px;border-radius:1px;
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.35),inset 0 -1px 3px rgba(0,0,0,.28),0 1px 2px rgba(0,0,0,.18);
+  border:1px solid rgba(0,0,0,.22);position:relative;overflow:hidden;flex:none;
+}
+.ribbon::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.22),transparent 42%,rgba(0,0,0,.12));
+  pointer-events:none;
+}
+.medal-main{min-width:0}
+.medal-name{font-weight:600;font-size:13.5px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.abbr{
+  font-family:var(--serif);font-size:10.5px;font-weight:700;letter-spacing:.04em;
+  color:var(--navy);background:#e8e2d2;border:1px solid var(--line-dark);
+  padding:0 5px;border-radius:2px;white-space:nowrap;
+}
+.medal-en{font-size:11.5px;color:var(--ink-faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.medal-tags{display:flex;gap:6px;margin-top:4px;font-size:10.5px;color:var(--ink-soft);align-items:center}
+.tag-dot{width:5px;height:5px;border-radius:50%;display:inline-block;background:var(--gold)}
+.tag-hist{background:#f0e9da;color:#8a6f43;border-radius:2px;padding:0 5px}
+.tag-excl{background:#f7e4dd;color:#9a3d2c;border-radius:2px;padding:0 5px}
+.add-btn{
+  border:1px solid var(--line-dark);background:#fffdf8;color:var(--navy);
+  width:30px;height:30px;border-radius:3px;font-size:18px;line-height:1;
+  display:grid;place-items:center;transition:.15s;flex:none;
+}
+.add-btn:hover,.add-btn.added{background:var(--navy);border-color:var(--navy);color:var(--gold-light)}
+.empty-note{padding:44px 20px;text-align:center;color:var(--ink-faint);font-size:13px}
+
+/* Workshop */
+.toolbar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 18px;border-bottom:1px solid var(--line);background:#f8f4ea;
+}
+.mode-static{font-family:var(--serif);font-size:14px;font-weight:600;color:var(--navy);white-space:nowrap}
+.mode-static em{font-size:11px;font-style:normal;color:var(--ink-faint);font-family:var(--sans);margin-left:4px}
+.tool-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+
+/* Eligibility filter */
+.elig-panel{
+  background:linear-gradient(180deg,#f7f2e6,#f2ecdd);border-bottom:1px solid var(--line-dark);
+  padding:12px 18px 11px;
+}
+.elig-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:9px}
+.elig-title{display:flex;align-items:baseline;gap:9px}
+.elig-title strong{font-family:var(--serif);font-size:14px;color:var(--navy);letter-spacing:.03em}
+.elig-title span{font-size:10.5px;color:var(--ink-faint);letter-spacing:.04em}
+.elig-toggle{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ink-soft);cursor:pointer;user-select:none}
+.elig-toggle input{accent-color:var(--navy)}
+.elig-group{display:flex;align-items:flex-start;gap:10px;margin-bottom:7px}
+.elig-label{font-size:11.5px;color:var(--ink-soft);width:66px;flex:none;padding-top:4px;font-weight:600}
+.elig-tags{display:flex;flex-wrap:wrap;gap:5px;flex:1}
+.elig-divider{width:1px;align-self:stretch;background:var(--line-dark);margin:2px 3px}
+.etag{
+  border:1px solid var(--line-dark);background:#fffdf8;color:var(--ink-soft);
+  padding:3px 9px;border-radius:2px;font-size:11.5px;transition:.15s;white-space:nowrap;
+}
+.etag:hover{border-color:var(--gold);color:var(--navy)}
+.etag.active{background:var(--navy);border-color:var(--navy);color:var(--gold-light);font-weight:600}
+.etag.civil{background:#f7f4ee}
+.etag.civil.active{background:#6b5434;border-color:#6b5434;color:#f8efd9}
+.elig-status{
+  font-size:11px;color:var(--ink-soft);background:#ebe4d3;border:1px solid var(--line);
+  border-radius:2px;padding:5px 9px;margin-top:8px;
+}
+.elig-status b{color:var(--navy)}
+.elig-warn{
+  display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:9px 18px;background:#fbece8;border-bottom:1px solid #e3b8ac;color:#8e2f21;font-size:12px;
+}
+.elig-warn.show{display:flex}
+.elig-warn button{border:1px solid #c26b58;background:#fff;color:#8e2f21;padding:3px 9px;border-radius:2px;font-size:11px}
+.elig-warn button:hover{background:#8e2f21;color:#fff}
+
+/* Locked medal cards */
+.medal-card.locked{opacity:.62;background:#f3efe6}
+.medal-card.locked .ribbon{filter:grayscale(.55)}
+.medal-card.locked .medal-name{color:var(--ink-soft)}
+.lock-reason{
+  display:inline-block;margin-top:3px;font-size:10.5px;color:#8e2f21;
+  background:#f8e8e3;border:1px solid #e7c8be;border-radius:2px;padding:0 5px;
+  max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.lock-reason.swap-note{color:#8a6a2f;background:#f7efe0;border-color:#e6d6b6}
+.add-btn:disabled{background:#e6e0d2;border-color:var(--line-dark);color:#9a9589;cursor:not-allowed;font-size:13px}
+.add-btn:disabled:hover{background:#e6e0d2}
+.sel-item.ineligible{border-color:#d98d7b;background:#fcf1ed}
+.modal-locked{
+  display:none;background:#fbece8;border:1px solid #e3b8ac;color:#8e2f21;
+  padding:8px 11px;border-radius:2px;font-size:12px;margin-bottom:14px;
+}
+.modal-locked.show{display:block}
+#modalAddBtn:disabled{opacity:.5;cursor:not-allowed;background:#9a9589;border-color:#9a9589;color:#fff}
+.btn{
+  border:1px solid var(--line-dark);background:#fffdf8;color:var(--ink);
+  padding:6px 11px;border-radius:3px;font-size:12px;transition:.15s;white-space:nowrap;
+}
+.btn:hover{border-color:var(--gold);background:#fffaf0}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:var(--gold-light)}
+.btn.primary:hover{background:var(--navy-mid)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1a2220;font-weight:600}
+.btn.gold:hover{background:#c09c5c}
+.btn.sm{padding:4px 8px;font-size:11px}
+.btn.icon{padding:4px 7px;line-height:1}
+select.btn{padding:6px 8px;cursor:pointer}
+
+/* Stage */
+.stage-wrap{padding:16px 18px 0}
+.stage{
+  background:var(--navy-deep);
+  background-image:
+    radial-gradient(ellipse at 50% 0%,rgba(90,130,160,.14),transparent 65%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0 1px,transparent 1px 4px),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.01) 0 1px,transparent 1px 4px);
+  border:1px solid #3b4a54;outline:1px solid rgba(176,141,79,.4);outline-offset:-6px;
+  border-radius:3px;min-height:250px;padding:26px 22px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;
+  position:relative;overflow:hidden;
+}
+.stage-label,.stage-year{
+  position:absolute;font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(219,196,148,.55);font-family:var(--serif);
+}
+.stage-label{top:12px;left:16px}
+.stage-year{bottom:12px;right:16px}
+.stage-corner{position:absolute;width:14px;height:14px;border:1px solid rgba(219,196,148,.45)}
+.stage-corner.tl{top:9px;left:9px;border-right:0;border-bottom:0}
+.stage-corner.tr{top:9px;right:9px;border-left:0;border-bottom:0}
+.stage-corner.bl{bottom:9px;left:9px;border-right:0;border-top:0}
+.stage-corner.br{bottom:9px;right:9px;border-left:0;border-top:0}
+.ribbon-rows{display:flex;flex-direction:column;gap:14px;align-items:center;width:100%}
+.ribbon-row{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;align-items:flex-end}
+.bar-item{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px}
+.bar-item .ribbon{width:96px;height:32px;border-radius:1px}
+/* 银玫瑰：勋表正中，表示再次获授（bar）；多枚并排居中 */
+.rosette-group{
+  position:absolute;z-index:3;top:50%;left:50%;transform:translate(-50%,-50%);
+  display:flex;align-items:center;gap:1px;pointer-events:none;height:100%;
+}
+.rosette-mark{display:block;flex:none;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.5))}
+.bar-item .rosette-mark{width:15px;height:15px}
+.sel-item .rosette-mark{width:10px;height:10px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+/* VC/GC 微型十字：按官方略勋图比例，高约为绶带高度的 83% */
+.bar-item .cross-mark{height:27px;width:auto}
+.sel-item .cross-mark{height:17px;width:32px}
+/* 橡叶：战报嘉奖（MiD）/ 嘉奖徽章，斜置 60° 于绶带中央，叶柄朝右 */
+.oak-emblem{
+  position:absolute;z-index:2;top:50%;left:50%;
+  transform:translate(-50%,-50%) rotate(-30deg);
+  pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55));
+}
+.bar-item .oak-emblem{width:44px;height:14px}
+.sel-item .oak-emblem{width:32px;height:11px}
+.ribbon.has-rosette .oak-emblem,.sel-item.has-rosette .oak-emblem{left:26%}
+.oak-emblem svg,.rosette-mark svg{display:block;width:100%;height:100%}
+.bar-caption{
+  font-size:9px;color:rgba(240,232,212,.78);letter-spacing:.03em;
+  max-width:98px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.stage-nameplate{
+  text-align:center;color:#e8dec6;font-family:var(--serif);
+}
+.stage-nameplate .np-rank{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold-light);opacity:.85}
+.stage-nameplate .np-name{font-size:17px;letter-spacing:.08em;margin-top:2px}
+.stage-empty{
+  color:rgba(232,222,198,.45);text-align:center;font-family:var(--serif);font-size:15px;
+  padding:30px 10px;letter-spacing:.04em;
+}
+.bar-item .ribbon{cursor:pointer;transition:transform .15s}
+.bar-item:hover .ribbon{transform:translateY(-2px)}
+.stage-foot{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;
+  padding:9px 18px;background:#efe9da;border-bottom:1px solid var(--line);font-size:11.5px;color:var(--ink-soft);
+}
+.stage-foot input[type=text],.stage-foot input[type=number],.stage-foot select{
+  border:1px solid var(--line-dark);background:#fffdf8;border-radius:2px;padding:3px 7px;
+  color:var(--ink);outline:none;font-size:11.5px;
+}
+.stage-foot input[type=text]{width:130px}
+.stage-foot select{max-width:176px;cursor:pointer}
+.stage-foot input[type=text]:focus,.stage-foot select:focus{border-color:var(--gold)}
+.stage-foot .pn-preview{
+  display:inline-block;font-size:10.5px;color:var(--navy);background:#e4dcc6;
+  border:1px solid var(--line-dark);border-radius:2px;padding:2px 7px;
+  font-family:var(--serif);letter-spacing:.04em;
+}
+.stage-foot .pn-preview:empty{display:none}
+.stage-foot .pn-preview.prenom{background:#efe2bd;color:#5c4212;border-color:#c9ad6b}
+.stage-foot .gender-seg{display:inline-flex;border:1px solid var(--line-dark);border-radius:2px;overflow:hidden}
+.stage-foot .gender-seg button{border:0;background:#fffdf8;color:var(--ink-soft);font-size:11px;padding:3px 8px;cursor:pointer;line-height:1.3}
+.stage-foot .gender-seg button+button{border-left:1px solid var(--line-dark)}
+.stage-foot .gender-seg button.on{background:var(--navy);color:#fff}
+.stage-foot .hint{font-size:11px;color:var(--ink-faint)}
+
+/* Bottom tabs */
+.work-bottom{padding:0 18px 18px}
+.tab-bar{display:flex;gap:0;border-bottom:1px solid var(--line);margin-top:14px}
+.tab-bar button{
+  border:0;background:transparent;padding:8px 16px;font-size:12.5px;color:var(--ink-soft);
+  border-bottom:2px solid transparent;margin-bottom:-1px;transition:.15s;
+}
+.tab-bar button.active{color:var(--navy);border-bottom-color:var(--gold);font-weight:600}
+.tab-pane{display:none;padding-top:12px}
+.tab-pane.active{display:block}
+.selected-list{display:flex;flex-direction:column;gap:6px;max-height:250px;overflow-y:auto}
+.sel-item{
+  display:grid;grid-template-columns:20px 78px 1fr auto;gap:10px;align-items:center;
+  padding:6px 9px;background:#fffdf8;border:1px solid var(--line);border-radius:3px;
+}
+.sel-item.drag-over{border-color:var(--gold);background:#fbf5e8}
+.sel-item.is-order{background:#fffbf1;border-left:3px solid var(--gold)}
+.drag-handle{color:var(--ink-faint);cursor:grab;font-size:15px;text-align:center;user-select:none}
+.sel-item .ribbon{width:74px;height:21px}
+.sel-title{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sel-sub{font-size:10.5px;color:var(--ink-faint)}
+.grade-sel{
+  border:1px solid var(--gold);background:#f8f0da;color:#5a4220;border-radius:2px;
+  font-size:10.5px;font-weight:600;padding:2px 4px;cursor:pointer;outline:none;
+}
+.grade-sel:focus{box-shadow:0 0 0 2px rgba(176,141,79,.2)}
+.sel-ops{display:flex;gap:4px;align-items:center}
+.op-btn{
+  border:1px solid var(--line-dark);background:#faf6ec;border-radius:2px;
+  font-size:10.5px;padding:3px 6px;color:var(--ink-soft);transition:.15s;
+}
+.op-btn:hover{border-color:var(--gold);color:var(--navy)}
+.op-btn.on{background:var(--navy);border-color:var(--navy);color:var(--gold-light)}
+
+/* Custom ribbon editor */
+.custom-editor{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:start}
+.field{margin-bottom:10px}
+.field label{display:block;font-size:11.5px;color:var(--ink-soft);margin-bottom:4px}
+.field input[type=text],.field input[type=number]{
+  width:100%;padding:6px 9px;border:1px solid var(--line-dark);border-radius:2px;background:#fffdf8;outline:none;
+}
+.field input:focus{border-color:var(--gold)}
+.stripe-list{display:flex;flex-direction:column;gap:5px;max-height:165px;overflow-y:auto;margin:8px 0}
+.stripe-row{display:flex;align-items:center;gap:7px}
+.stripe-row input[type=color]{width:32px;height:26px;padding:0;border:1px solid var(--line-dark);background:none;cursor:pointer}
+.stripe-row input[type=number]{width:62px;padding:4px 6px}
+.stripe-row span{font-size:11px;color:var(--ink-faint);flex:1}
+.custom-preview{display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 14px;background:#f6f1e5;border:1px solid var(--line);border-radius:3px}
+.custom-preview .ribbon{width:140px;height:44px}
+.check-row{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-soft);margin:6px 0}
+.check-row label{display:flex;align-items:center;gap:4px;cursor:pointer}
+.check-row input{accent-color:var(--navy)}
+
+/* Modal */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(12,20,28,.68);z-index:60;
+  display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(2px);
+}
+.modal-mask.open{display:flex}
+.modal{
+  background:var(--paper-2);border:1px solid var(--gold);border-radius:4px;
+  width:min(680px,100%);max-height:88vh;overflow-y:auto;box-shadow:0 24px 70px rgba(0,0,0,.4);
+  position:relative;
+}
+.modal-top{
+  background:var(--navy-deep);color:#f4ebd6;padding:20px 24px;
+  display:flex;gap:20px;align-items:center;border-bottom:3px solid var(--gold);
+}
+.modal-top .ribbon{width:138px;height:42px}
+.modal-top h3{margin:0;font-family:var(--serif);font-size:21px;font-weight:600;color:#fbf6e8}
+.modal-top .en{color:var(--gold-light);font-size:12.5px;letter-spacing:.04em;margin-top:3px}
+.modal-close{
+  position:absolute;top:12px;right:14px;background:transparent;border:1px solid rgba(219,196,148,.4);
+  color:var(--gold-light);width:28px;height:28px;border-radius:2px;font-size:17px;line-height:1;
+}
+.modal-close:hover{background:rgba(219,196,148,.15)}
+.modal-body{padding:20px 24px 24px}
+.meta-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.meta-cell{background:#f4efe2;border:1px solid var(--line);padding:9px 11px;border-radius:2px}
+.meta-cell .k{font-size:10px;color:var(--ink-faint);letter-spacing:.08em;text-transform:uppercase}
+.meta-cell .v{font-size:13px;font-weight:600;color:var(--navy);margin-top:2px}
+.detail-sec{margin-bottom:14px}
+.detail-sec h4{
+  margin:0 0 5px;font-family:var(--serif);font-size:13.5px;color:var(--navy);
+  border-left:3px solid var(--gold);padding-left:8px;
+}
+.detail-sec p{margin:0;color:var(--ink-soft);font-size:13px;line-height:1.7}
+.clasp-chips{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 8px}
+.clasp-chip{font-size:11px;line-height:1.5;padding:2px 7px;border:1px solid #d9c9a2;border-radius:2px;background:#f8f2e2;color:#6d5830;white-space:nowrap}
+.clasp-note{font-size:12px;color:var(--ink-faint);line-height:1.65}
+.modal-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+
+/* Toast */
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--navy-deep);color:#f5ecd6;border:1px solid var(--gold);
+  padding:10px 18px;border-radius:3px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.3);
+  opacity:0;pointer-events:none;transition:.25s;z-index:90;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* About footer */
+.about-foot{
+  max-width:1560px;margin:0 auto;padding:0 26px 34px;
+  font-size:11.5px;color:var(--ink-faint);line-height:1.8;
+}
+.about-foot strong{color:var(--ink-soft)}
+
+@media(max-width:1020px){
+  .workspace{grid-template-columns:1fr}
+  .medal-list{max-height:460px;min-height:280px}
+  .topbar-inner{flex-wrap:wrap}
+  .top-meta{flex-wrap:wrap;width:100%}
+  .top-meta .top-warn{max-width:none;text-align:left}
+}
+@media(max-width:600px){
+  .wrap,.topbar-inner,.about-foot{padding-left:12px;padding-right:12px}
+  .brand h1{font-size:17px}
+  .brand-mark{width:36px;height:36px}
+  .meta-grid{grid-template-columns:repeat(2,1fr)}
+  .custom-editor{grid-template-columns:1fr}
+  .sel-item{grid-template-columns:16px 60px 1fr auto;gap:6px}
+  .sel-item .ribbon{width:58px;height:19px}
+  .bar-item .ribbon{width:66px;height:28px}
+  .bar-item .cross-mark{height:23px}
+  .sel-item .cross-mark{height:16px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="44" height="44" rx="3" stroke="#dbc494" stroke-width="1.2"/>
+        <rect x="5" y="5" width="38" height="38" rx="2" stroke="#dbc494" stroke-width=".5" opacity=".6"/>
+        <path d="M24 9v30M9 24h30" stroke="#dbc494" stroke-width="5"/>
+        <path d="M24 11v26M11 24h26" stroke="#16293b" stroke-width="1.6"/>
+        <circle cx="24" cy="24" r="7.5" fill="#16293b" stroke="#dbc494" stroke-width="1.4"/>
+        <circle cx="24" cy="24" r="3.6" fill="#dbc494"/>
+        <path d="M17 9h14M17 39h14" stroke="#dbc494" stroke-width="1.2"/>
+      </svg>
+      <div>
+        <h1>英国荣誉勋章图鉴 · 略勋工坊（金龙群内测版）</h1>
+        <div class="sub">British Honours &amp; Ribbon Bar Builder</div>
+      </div>
+    </div>
+    <div class="top-meta">
+      <p class="top-warn">警告：仅供金龙大帐篷内测试用，内容无法保证正确率，请勿外传。否则造成的一切传播错误由传播者自行负责。</p>
+      <button type="button" class="top-link" id="aboutBtn">关于与资料来源</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="workspace">
+    <!-- 左：勋章图鉴 -->
+    <section class="panel" id="catalogPanel">
+      <div class="panel-head">
+        <div class="panel-title"><h2>勋章图鉴</h2><span>Honours Catalogue</span></div>
+        <span class="count-badge" id="resultCount">— 条</span>
+      </div>
+      <div class="catalog-controls">
+        <div class="search-box">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input type="text" id="searchInput" placeholder="搜索中文名、英文名、缩写（如 VC / MC / DFC）、授予条件或绶带扣（如 Borneo）…" autocomplete="off">
+          <select id="sortSelect" title="排序方式">
+            <option value="order">按佩戴顺序</option>
+            <option value="year">按设立年份</option>
+            <option value="name">按中文名称</option>
+          </select>
+        </div>
+        <div class="chips" id="catChips"></div>
+        <div class="sub-filters">
+          <label><input type="checkbox" id="onlyCurrent"> 仅显示现行 / 可授</label>
+          <label><input type="checkbox" id="onlyAdded"> 仅显示已选入略勋</label>
+          <span style="margin-left:auto;font-size:11px;color:var(--ink-faint)">点击条目查看详情</span>
+        </div>
+      </div>
+      <div class="medal-list" id="medalList"></div>
+    </section>
+
+    <!-- 右：DIY 略勋工坊 -->
+    <section class="panel" id="workshopPanel">
+      <div class="panel-head">
+        <div class="panel-title"><h2>DIY 略勋工坊</h2><span>Ribbon Bar Studio</span></div>
+        <span class="count-badge" id="selCount">已选 0 枚</span>
+      </div>
+      <div class="elig-panel">
+        <div class="elig-head">
+          <div class="elig-title"><strong>佩戴者资格档案</strong><span>Eligibility Filter · 同步约束左侧图鉴</span></div>
+          <label class="elig-toggle"><input type="checkbox" id="showLocked" checked> 显示锁定勋章及排除原因</label>
+        </div>
+        <div class="elig-group"><span class="elig-label">军种 / 身份</span><div class="elig-tags" id="serviceTags"></div></div>
+        <div class="elig-group"><span class="elig-label">军衔</span><div class="elig-tags" id="rankTags"></div></div>
+        <div class="elig-status" id="eligStatus"></div>
+      </div>
+      <div class="toolbar">
+        <span class="mode-static">勋表视图 <em>Ribbon Bar</em></span>
+        <div class="tool-actions">
+          <button type="button" class="btn" id="sortOrderBtn" title="按官方佩戴顺序自动排列">按佩戴顺序排序</button>
+          <button type="button" class="btn" id="saveBtn">保存方案</button>
+          <button type="button" class="btn" id="loadBtn">读取方案</button>
+          <button type="button" class="btn primary" id="exportPngBtn">导出 PNG</button>
+          <button type="button" class="btn" id="exportSvgBtn">SVG</button>
+          <button type="button" class="btn" id="shareBtn">分享链接</button>
+          <button type="button" class="btn icon" id="clearBtn" title="清空略勋">✕</button>
+        </div>
+      </div>
+      <div class="elig-warn" id="eligWarn"></div>
+
+      <div class="stage-wrap">
+        <div class="stage" id="stage">
+          <span class="stage-label">Order of Wear · Left Breast</span>
+          <span class="stage-year" id="stageYear"></span>
+          <span class="stage-corner tl"></span><span class="stage-corner tr"></span>
+          <span class="stage-corner bl"></span><span class="stage-corner br"></span>
+          <div id="stageContent"></div>
+        </div>
+      </div>
+
+      <div class="stage-foot">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span>年份</span>
+          <input type="number" id="yearInput" placeholder="如 1943" min="1200" max="2026" style="width:76px" title="填写佩戴者所处年份：该年之后才设立的勋章不可获得；年份同时显示在视图右下角">
+          <span>佩戴者：</span>
+          <select id="rankSelect" title="按上方军种与军衔档位自动生成的具体军衔"></select>
+          <span class="gender-seg" id="genderSeg" title="骑士级勋位或骑士学士自动在姓名前加 Sir / Dame；女性专用等级自动为 Dame">
+            <button type="button" data-g="M" class="on">男</button><button type="button" data-g="F">女</button>
+          </span>
+          <input type="text" id="nameInput" placeholder="姓名" value="">
+          <span class="pn-preview prenom" id="honorificPreview" title="由骑士级勋位或骑士学士自动生成的姓名前称谓"></span>
+          <span class="pn-preview" id="postnomPreview" title="由已选勋章及勋位等级自动生成"></span>
+          <label style="display:flex;align-items:center;gap:4px;cursor:pointer">
+            <input type="checkbox" id="captionToggle"> 显示缩写
+          </label>
+          <label style="display:flex;align-items:center;gap:4px;cursor:pointer">
+            <input type="checkbox" id="captionsOff" checked> 显示名称
+          </label>
+        </div>
+        <span class="hint">每行 <input type="number" id="perRowInput" min="2" max="10" value="6" style="width:46px;padding:2px 4px;border:1px solid var(--line-dark);border-radius:2px"> 枚 · 点击勋章可查看详情</span>
+      </div>
+
+      <div class="work-bottom">
+        <div class="tab-bar" id="tabBar">
+          <button type="button" data-tab="selected" class="active">已选排列 <span id="selTabN">(0)</span></button>
+          <button type="button" data-tab="custom">自定义绶带 / 虚拟勋章</button>
+          <button type="button" data-tab="saved">我的方案</button>
+        </div>
+        <div class="tab-pane active" id="tab-selected">
+          <div class="selected-list" id="selectedList"></div>
+          <div style="margin-top:14px;padding-top:9px;border-top:1px dashed var(--line);font-size:11px;color:var(--ink-faint);line-height:1.7">
+            <strong>勋位 Orders</strong>（金边条目）：以等级晋升体现，可在条目中选择具体等级（如 KCB），等级缩写自动接在姓名后；骑士级等级（G / K / D 级）与 Knight Bachelor 自动在姓名前加 <strong>Sir</strong> 或 <strong>Dame</strong>（女士专用等级自动为 Dame / Lady）；仅设 bar 的勋位（如 DSO）可加银玫瑰。<br>
+            <strong>附加饰物</strong>（所有可饰勋章均开放，同一枚上的橡叶与玫瑰<strong>互斥</strong>）：<strong>银玫瑰</strong>居中，表示再次获授（bar / 战役扣），0–3 枚；<strong>微型十字章</strong>用于 VC / GC 再次获授（0/1）；<strong>红玫瑰</strong>用于 1914 Star 炮火下服役标记（0/1）；<strong>橡叶</strong>表示战报嘉奖（MiD），斜置 60° 于绶带中央、叶柄朝右，每枚仅一枚（1993 年前铜质、之后银质；史实上 MiD 橡叶仅见于特定战役章，DIY 模式对可饰勋章开放）。可加后缀的勋章自动接在姓名后；拖拽左侧手柄可调整顺序，佩戴顺序按 2019 年《伦敦公报》Order of Wear。
+          </div>
+        </div>
+        <div class="tab-pane" id="tab-custom">
+          <div class="custom-editor">
+            <div>
+              <div class="field"><label>自定义勋章名称</label><input type="text" id="cusName" value="自定义纪念章"></div>
+              <div class="field"><label>英文 / 缩写</label><input type="text" id="cusAbbr" value="CUSTOM"></div>
+              <div class="check-row">
+                <label><input type="checkbox" id="cusDiag"> 斜条纹</label>
+                <span style="color:var(--ink-faint)">自定义绶带不受军种 / 军衔资格限制，标记为非官方虚拟章</span>
+              </div>
+              <div class="stripe-list" id="cusStripes"></div>
+              <button type="button" class="btn sm" id="addStripeBtn">+ 添加色条</button>
+            </div>
+            <div class="custom-preview">
+              <div class="ribbon" id="cusPreview"></div>
+              <button type="button" class="btn gold" id="addCustomBtn">加入略勋</button>
+              <span style="font-size:10.5px;color:var(--ink-faint);text-align:center;max-width:160px">可自由设计条纹配色，用于角色设定、架空设定或收藏展示</span>
+            </div>
+          </div>
+        </div>
+        <div class="tab-pane" id="tab-saved">
+          <div class="selected-list" id="savedList"></div>
+          <div style="margin-top:8px;font-size:11px;color:var(--ink-faint)">方案保存在本机浏览器中；导出 PNG / SVG 可用于打印或裱框。</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="about-foot">
+  <strong style="color:#a8422f">警告：</strong>仅供金龙大帐篷内测试用，内容无法保证正确率，请勿外传。否则造成的一切传播错误由传播者自行负责。<br>
+  <strong>资料说明：</strong>勋章名称、设立年份、授予条件与佩戴顺序整理自英国《伦敦公报》（The London Gazette, Order of Wear, 2019-01-11）、英国国防部 GOV.UK《Medals: campaigns, descriptions and eligibility》、英国国家陆军博物馆（National Army Museum）、维基百科公开条目，并对照 military-history.fandom.com《Orders, decorations, and medals of the United Kingdom》补录未收录奖项；绶带配色依据 military-history.fandom.com 与维基条目所列 Wikimedia Commons 官方绶带图逐条取色并用 CSS/SVG 还原，个别历史罕见或停用勋章为示意配色。圣约翰团全部等级共用纯黑波纹绶带（宽 38 mm），略勋中央加缀小银马耳他十字；VC / GC 两枚的略勋直接取自 Wikimedia Commons 官方略勋图：绯红 / 深蓝罗纹绶带，中央加缀再次获授的微型十字（VC 青铜、GC 银质），徽章高约为绶带高度的 83%（官方图实测 150/180 px），均以透明底抠图 + 绶带纹理内嵌。大英帝国勋位自 1918 年 12 月起分设「民事 Civil Division」与「军事 Military Division」两条，等级与名额相同，仅绶带（中央珍珠灰竖条 / 1918—1937 年紫底加红条）有别，徽章完全一致；两部均按服务性质而非身份划分，资格档案不以军人 / 平民设限（1918 年 8 月分设军事之前现役海陆军人员即已获授本勋位，二战期间警察、消防、民防与商船队人员亦有获授者）。警察、消防、护理各有专门奖章（国王警察英勇 / 杰出服务勋章、国王消防英勇勋章、皇家红十字勋章、警察与消防长服章等），但在面向公众的民事勋赏中与平民同属可授范围，故此类勋位与奖章（如 OBE 民事、BEM、国王英勇奖章、乔治勋章、各类禧年与加冕奖章等）同时标注平民、警察、消防、护理四种身份；「佩戴者资格档案」按军种 / 身份、军衔与年份三重限制图鉴可选范围，用于阻断不符合授勋资格的拼装；填写年份时，该年之后才设立的勋章不可获得（已停发章仍允许保留），填写 1993 年前的年份时会启用当时军衔限制（如 MC / DFC / AFC 限军官与准尉、DSC 限军官），1993 年起放宽至所有军衔并停发 DCM / MM / DSM / DFM / AFM / CGM。佩戴顺序按 2019 年《伦敦公报》Order of Wear 排列（仅 VC、GC 在勋位之前，其余勇敢勋章位于勋位之后、战役章之前）。具体军衔称谓按军种联动生成，视图中以英文接在姓名前；年份同时显示在视图右下角；勋位等级（如 KCB）与可加姓名后缀的勋章按佩戴顺序自动拼接在姓名后，骑士级勋位与骑士学士自动在姓名前生成 Sir / Dame（女士专用等级为 Dame / Lady，可用「男 / 女」切换），长期服役奖章、Knight Bachelor、战役星章等无后缀勋章不加。可饰勋章同时开放橡叶与玫瑰且两者互斥：银玫瑰约 5 mm 直径居中、最多 3 枚，VC/GC 再次获授用微型十字章，1914 Star 用红玫瑰，橡叶约 19 × 8 mm、与绶带内缘成 60° 斜置于中央且叶柄朝右，每枚绶带仅一枚；史实上战报嘉奖（MiD）橡叶仅授权于特定战役章，DIY 模式放宽至所有可饰勋章。详情页的「绶带扣 Clasp」一栏按维基条目与各团规章列出该章授权的扣条名称、数量与佩带规则：战役星章每枚只佩一枚扣（取最先获得者），非洲星章的 8th Army / 1st Army 扣以数字 8 / 1 表示，其余以银玫瑰表示，1914 Star 以红玫瑰表示；无具名扣的再次获授横条（bar）在此注明为素面横条。据此校正三处：1939–45 星章（Battle of Britain / Bomber Command）、CGC、RRC 补设横条；意大利星章与四枚 OSM 不设扣条，故不再开放银玫瑰（橡叶保留）；南大西洋奖章绶带上的银玫瑰表示作战区内服役而非扣条。长期服役与效率奖章部分，除现役三军与民事长服章外，另行补录已废止的义勇／预备役体系（义勇军官勋饰 VD、本土防卫勋饰 TD、效率勋饰 ED、紧急预备队勋饰 ERD、本土防卫部队／本土／陆军紧急预备队效率奖章、特别预备队长服章、民兵与皇家义勇骑兵长服章、空军效率奖章 AE、皇家海军与志愿预备队系列勋饰及长服章）与现行民事长服章（皇家舰队辅助队、监狱系统执勤岗、国家犯罪调查局、皇家海岸警卫队、皇家观察团、北爱尔兰与泽西警务／监狱系统、志愿医疗与皇家妇女志愿服务、百慕大作战服役奖章）；其佩戴顺序按各奖章条目所载 Order of Wear 邻位（higher / lower）插入，旧奖章仍列于长服章与志愿预备役服役奖章之间。殖民地及自治领自行颁发的奖章（如各殖民地警队长服章、香港纪律部队奖章、印度系列、澳大利亚／新西兰／加拿大／南非本国奖章）不属于英国国家荣典，未予收录。自定义虚拟绶带不受资格限制，并标记为非官方勋章。
+</div>
+
+<div class="modal-mask" id="detailMask">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button type="button" class="modal-close" id="modalClose">×</button>
+    <div class="modal-top">
+      <div class="ribbon" id="modalRibbon"></div>
+      <div>
+        <h3 id="modalTitle"></h3>
+        <div class="en" id="modalEn"></div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-locked" id="modalElig"></div>
+      <div class="meta-grid" id="modalMeta"></div>
+      <div class="detail-sec"><h4>授予条件</h4><p id="modalCriteria"></p></div>
+      <div class="detail-sec"><h4>绶带扣 Clasp</h4><div id="modalClasps"></div></div>
+      <div class="detail-sec"><h4>历史与说明</h4><p id="modalHist"></p></div>
+      <div class="detail-sec"><h4>绶带配色</h4><p id="modalRibbonDesc"></p></div>
+      <div class="modal-foot">
+        <a id="modalSource" href="#" target="_blank" rel="noopener">查阅原始资料 ↗</a>
+        <button type="button" class="btn gold" id="modalAddBtn">+ 加入略勋</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   英国勋章数据集
+   cat: order 勋位 | gallantry 勇敢勋章 | campaign 战役奖章 | service 长期服务与纪念 | civil 警察与民防
+   r: 颜色数组（元素为 '#hex' 或 ['#hex', 宽度权重]），或 {diag:[...]} 斜纹，或 {grad:[...]} 渐变
+   shape: cross | star | round | octagon   metal: gold | silver | bronze
+   ========================================================= */
+const CATS = [
+  {id:'all',name:'全部'},
+  {id:'order',name:'勋位 Orders'},
+  {id:'gallantry',name:'勇敢勋章 Gallantry'},
+  {id:'campaign',name:'战役奖章 Campaign'},
+  {id:'service',name:'长期服务与纪念'},
+  {id:'civil',name:'警察与民防'}
+];
+const CAT_NAME = Object.fromEntries(CATS.map(c=>[c.id,c.name]));
+
+const MEDALS = [
+// ---------- 最高勇敢勋章 ----------
+{id:'vc',bar:'cross',pn:'VC',svc:['A','N','F','H'],rnk:['Pvt','NCO','Off','Gen'],zh:'维多利亚十字勋章',en:'Victoria Cross',abbr:'VC',year:1856,from:1856,to:9999,cat:'gallantry',status:'current',ord:1,
+ r:['#792653'],rdesc:'绯红色（crimson）丝绸绶带，宽 32 mm，横向细罗纹使色泽呈深浅交替的绯红；1856—1918 年间海军版曾为蓝色，后统一为绯红色。',shape:'cross',metal:'gold',
+ cln:'再次获授加横条（bar），仅佩绶带时以微型青铜十字表示。',
+ criteria:'在敌人面前表现出「最显著的英勇、无畏或自我牺牲，或极端忠于职守」。',
+ hist:'英国及英联邦最高军事勇敢勋章，由维多利亚女王于 1856 年设立，可追授。勋章为青铜十字，据传部分金属取自克里米亚战争缴获的俄军炮身。佩戴顺序居所有英国荣誉之首。',
+ src:'https://en.wikipedia.org/wiki/Victoria_Cross'},
+{id:'gc',bar:'cross',pn:'GC',svc:['A','N','F','H','M','C','P','S','U'],rnk:['Pvt','NCO','Off','Gen','Civ'],zh:'乔治十字勋章',en:'George Cross',abbr:'GC',year:1940,from:1940,to:9999,cat:'gallantry',status:'current',ord:2,
+ r:['#00004f'],rdesc:'纯深蓝色（Garter blue 深调），宽 1½ 英寸，横向细罗纹；初设时为 1¼ 英寸，1941 年 6 月修订。',shape:'cross',metal:'silver',
+ cln:'再次获授加横条（bar），仅佩绶带时以微型银十字表示。',
+ criteria:'「在极端危险情况下表现出最伟大的英雄气概或最显著的勇气」，主要面向非对敌作战情境，可授予平民与军人，可追授。',
+ hist:'1940 年由乔治六世设立，用于表彰面对炸弹、灾害等极端危险时的平民英勇行为，佩戴顺序紧随维多利亚十字勋章，高于所有骑士勋位。曾集体授予马耳他（1942）与北爱尔兰皇家警察（1999）。',
+ src:'https://en.wikipedia.org/wiki/George_Cross'},
+{id:'cgc',bar:'rosette',pn:'CGC',svc:['A','N','F'],rnk:['Pvt','NCO','Off','Gen'],zh:'杰出英勇十字勋章',en:'Conspicuous Gallantry Cross',abbr:'CGC',year:1993,from:1993,to:9999,cat:'gallantry',status:'current',ord:30,
+ r:[['#06063f',9],['#b6b8b7',32],['#a10000',18],['#b6b8b7',32],['#07074f',9]],rdesc:'白色绶带，两侧为窄深蓝边条，中央一条猩红竖条，宽 32 mm。',shape:'cross',metal:'silver',
+ cln:'无具名扣：再次获授加素面横条（bar），仅佩绶带时以银玫瑰表示。',
+ criteria:'在对敌积极行动中表现出「显著英勇行为」，适用于所有军阶。',
+ hist:'1993 年荣誉体系改革后设立，取代杰出行为奖章（DCM）与杰出英勇奖章（CGM），成为仅次于 VC 的战地英勇勋章，亦可直接授予 军官级别的英勇行为。',
+ src:'https://en.wikipedia.org/wiki/Conspicuous_Gallantry_Cross'},
+{id:'gm',bar:'rosette',pn:'GM',svc:['A','N','F','H','M','C','P','S','U'],rnk:['Pvt','NCO','Off','Gen','Civ'],zh:'乔治勋章',en:'George Medal',abbr:'GM',year:1940,from:1940,to:9999,cat:'gallantry',status:'current',ord:33,
+ r:[['#a10000',10.5],['#39386d',6],['#a10000',12],['#39386d',6.5],['#a10000',12],['#39386d',6.5],['#a10000',12],['#39386d',6],['#a10000',12],['#39386d',6],['#a10000',10.5]],rdesc:'猩红色绶带上饰五条窄深蓝竖条（蓝色取自乔治十字勋章），宽 31.7 mm。',shape:'round',metal:'silver',
+ cln:'无具名扣：再次获授加素面横条（bar），仅佩绶带时以银玫瑰表示。',
+ criteria:'「伟大英勇行为」（acts of great bravery），主要授予平民，军人仅限通常不授予纯军事荣誉的情形。',
+ hist:'与乔治十字勋章同日设立，为 GC 之下的第二级非战地英勇奖。授予对象不限英国国民，可追授。',
+ src:'https://en.wikipedia.org/wiki/George_Medal'},
+{id:'rrc',bar:'rosette',pn:'RRC',grades:['RRC','ARRC'],svc:['U'],rnk:['Pvt','NCO','Off','Gen','Civ'],zh:'皇家红十字勋章',en:'Royal Red Cross',abbr:'RRC / ARRC',year:1883,from:1883,to:9999,cat:'gallantry',status:'current',ord:36,
+ r:[['#a22123',22],['#576894',56],['#a22123',22]],rdesc:'深蓝色绶带配两侧猩红色边条，RRC 与 ARRC 两级通用。',shape:'cross',metal:'gold',
+ cln:'再次获授加红色珐琅横条，仅佩绶带时以银玫瑰表示。',
+ criteria:'军事护理服务中的卓越奉献、专业能力，或岗位上非凡的勇敢与献身精神，不分军衔。',
+ hist:'维多利亚女王于 1883 年设立，是专门表彰军护士的荣誉，分正式成员（RRC）与准成员（ARRC）两级，可加授 bar。',
+ src:'https://en.wikipedia.org/wiki/Royal_Red_Cross'},
+{id:'dsc',bar:'rosette',pn:'DSC',svc:['N'],rnk:['Pvt','NCO','Off','Gen'],rnkHist:['Off'],zh:'杰出服役十字勋章',en:'Distinguished Service Cross',abbr:'DSC',year:1901,from:1901,to:9999,cat:'gallantry',status:'current',ord:37,
+ r:[['#39386d',33],['#bfbfbf',34],['#39386d',33]],rdesc:'深蓝、白、深蓝三条等宽竖条，宽 32 mm。',shape:'cross',metal:'silver',
+ cln:'无具名扣：再次获授加素面横条（bar），仅佩绶带时以银玫瑰表示。',
+ criteria:'在海上对敌积极行动中表现出「典范性英勇行为」。',
+ hist:'1901 年设立时名为「显著服役十字章」（Conspicuous Service Cross），1914 年 10 月改为现名。授予海军、皇家海军陆战队及盟军海上人员，1993 年起不分军阶。',
+ src:'https://en.wikipedia.org/wiki/Distinguished_Service_Cross_(United_Kingdom)'},
+{id:'mc',bar:'rosette',pn:'MC',svc:['A','H'],rnk:['Pvt','NCO','Off','Gen'],rnkHist:['Off','NCO'],zh:'军事十字勋章',en:'Military Cross',abbr:'MC',year:1914,from:1914,to:9999,cat:'gallantry',status:'current',ord:38,
+ r:[['#dedede',32],['#760076',36],['#dedede',32]],rdesc:'白、紫、白三条等宽波纹绸竖条，宽 32 mm。',shape:'cross',metal:'silver',
+ cln:'无具名扣：再次获授加素面横条（bar），仅佩绶带时以银玫瑰表示。',
+ criteria:'在陆上对敌积极行动中表现出「典范性英勇行为」，1993 年起适用于所有军阶。',
+ hist:'1914 年 12 月 28 日设立，最初授予上尉及以下军官与准尉，是陆上第三级英勇勋章（仅次于 VC、CGC）。可加授 bar，勋表上以银玫瑰表示。',
+ src:'https://en.wikipedia.org/wiki/Military_Cross'},
+{id:'dfc',bar:'rosette',pn:'DFC',svc:['F'],rnk:['Pvt','NCO','Off','Gen'],rnkHist:['Off','NCO'],zh:'杰出飞行十字勋章',en:'Distinguished Flying Cross',abbr:'DFC',year:1918,from:1918,to:9999,cat:'gallantry',status:'current',ord:39,
+ r:{diag:['#dedede','#760076']},rdesc:'白与深紫相间的宽斜条纹（45°）；1918—1919 年间曾为横条纹，1919 年改为斜纹，宽 32 mm。',shape:'cross',metal:'silver',
+ cln:'无具名扣：再次获授加素面横条（bar），仅佩绶带时以银玫瑰表示。',
+ criteria:'在空中对敌积极行动中表现出「典范性英勇行为」。',
+ hist:'1918 年 6 月 3 日随皇家空军成立而设立，是英国三级飞行英勇勋章，可加授 bar。',
+ src:'https://en.wikipedia.org/wiki/Distinguished_Flying_Cross_(United_Kingdom)'},
+{id:'afc',bar:'rosette',pn:'AFC',svc:['F'],rnk:['Pvt','NCO','Off','Gen'],rnkHist:['Off','NCO'],zh:'空军十字勋章',en:'Air Force Cross',abbr:'AFC',year:1918,from:1918,to:9999,cat:'gallantry',status:'current',ord:40,
+ r:{diag:['#dedede','#b50000']},rdesc:'白与红相间的宽斜条纹（45°）；1919 年 7 月前为横条纹，宽 32 mm。',shape:'cross',metal:'silver',
+ cln:'无具名扣：再次获授加素面横条（bar），仅佩绶带时以银玫瑰表示。',
+ criteria:'飞行中表现出「典范性英勇行为」，但不属于对敌积极行动。',
+ hist:'与 DFC 同日设立，用于表彰试飞、救援、训练等非作战飞行中的英勇表现，可加授 bar。',
+ src:'https://en.wikipedia.org/wiki/Air_Force_Cross_(United_Kingdom)'},
+{id:'dcm',bar:'rosette',pn:'DCM',svc:['A','H'],rnk:['Pvt','NCO'],zh:'杰出行为奖章',en:'Distinguished Conduct Medal',abbr:'DCM',year:1854,from:1854,to:1993,cat:'gallantry',status:'historical',ord:31,
+ r:[['#b00033',34],['#0a0049',32],['#b40032',34]],rdesc:'猩红色绶带，中央一条深蓝色竖条，宽 32 mm。',shape:'round',metal:'silver',
+ cln:'无具名扣：再次获授加素面横条（bar），仅佩绶带时以银玫瑰表示。',
+ criteria:'在战场上表现出英勇与卓越行为（其他军阶的英勇奖，对应军官的 DSO）。',
+ hist:'1854 年设立，是陆军历史最悠久的英勇奖章之一。1993 年由杰出英勇十字勋章（CGC）取代，现为「暂停授予」（in abeyance）状态，但已获授者仍佩戴。',
+ src:'https://en.wikipedia.org/wiki/Distinguished_Conduct_Medal'},
+{id:'cgm',bar:'rosette',pn:'CGM',svc:['N','F'],rnk:['Pvt','NCO'],zh:'杰出英勇奖章',en:'Conspicuous Gallantry Medal',abbr:'CGM',year:1874,from:1874,to:1993,cat:'gallantry',status:'historical',ord:32,
+ r:[['#000041',13],['#dedede',74],['#000041',13]],rdesc:'白色绶带配两侧窄深蓝边条（海军版），宽 32 mm；飞行版另有浅蓝配色。',shape:'round',metal:'silver',
+ cln:'无具名扣：再次获授加素面横条（bar），仅佩绶带时以银玫瑰表示。',
+ criteria:'海军与空军人员在对敌行动中的英勇表现（分飞行与非飞行两类）。',
+ hist:'1874 年设立，1993 年被 CGC 取代并暂停授予。',src:'https://en.wikipedia.org/wiki/Conspicuous_Gallantry_Medal'},
+{id:'dsm',bar:'rosette',pn:'DSM',svc:['N'],rnk:['Pvt','NCO'],zh:'杰出服役奖章',en:'Distinguished Service Medal',abbr:'DSM',year:1914,from:1914,to:1993,cat:'gallantry',status:'historical',ord:42,
+ r:[['#00024c',32],['#dedede',16],['#00024c',4],['#dedede',16],['#00024c',32]],rdesc:'深蓝底，中央两条等宽白条被一条窄深蓝线分隔（蓝—白—窄蓝—白—蓝），宽 32 mm。',shape:'round',metal:'silver',
+ cln:'无具名扣：再次获授加素面横条（bar），仅佩绶带时以银玫瑰表示。',
+ criteria:'海军其他军阶在对敌行动中的英勇与尽职。',
+ hist:'1914 年设立，对应军官的 DSC；1993 年起暂停授予。',src:'https://en.wikipedia.org/wiki/Distinguished_Service_Medal_(United_Kingdom)'},
+{id:'mm',bar:'rosette',pn:'MM',svc:['A','H'],rnk:['Pvt','NCO'],zh:'军事奖章',en:'Military Medal',abbr:'MM',year:1916,from:1916,to:1993,cat:'gallantry',status:'historical',ord:43,
+ r:[['#39386d',22.5],['#c3c3c3',10.5],['#a40000',12],['#c3c3c3',10],['#a40000',12],['#c3c3c3',10],['#3a396f',23]],rdesc:'深蓝色绶带，中央为五条等宽条纹：白、红、白、红、白，宽 32 mm。',shape:'round',metal:'silver',
+ cln:'无具名扣：再次获授加素面横条（bar），仅佩绶带时以银玫瑰表示。',
+ criteria:'在火力下表现出「英勇与忠于职守」，授予陆军及其他军种的委任军衔以下人员。',
+ hist:'1916 年 3 月 25 日设立（追溯至 1914 年），是 MC 对应的士兵级奖项，两次世界大战中授予量极大；1993 年暂停授予。',
+ src:'https://en.wikipedia.org/wiki/Military_Medal'},
+{id:'dfm',bar:'rosette',pn:'DFM',svc:['F'],rnk:['Pvt','NCO'],zh:'杰出飞行奖章',en:'Distinguished Flying Medal',abbr:'DFM',year:1918,from:1918,to:1993,cat:'gallantry',status:'historical',ord:44,
+ r:{diag:['#bfbfbf','#720072','#bfbfbf','#720072'],narrow:1},rdesc:'灰白与紫色相间的 1/16 英寸窄斜条纹（45°），对应 DFC 的宽斜条纹。',shape:'round',metal:'silver',
+ cln:'无具名扣：再次获授加素面横条（bar），仅佩绶带时以银玫瑰表示。',
+ criteria:'空中对敌行动中的英勇行为，授予士官与士兵。',
+ hist:'1918 年设立，对应军官的 DFC，1993 年暂停授予。',src:'https://en.wikipedia.org/wiki/Distinguished_Flying_Medal'},
+{id:'afm',bar:'rosette',pn:'AFM',svc:['F'],rnk:['Pvt','NCO'],zh:'空军奖章',en:'Air Force Medal',abbr:'AFM',year:1918,from:1918,to:1993,cat:'gallantry',status:'historical',ord:45,
+ r:{diag:['#dedede','#a10000','#dedede','#a10000'],narrow:1},rdesc:'白与红相间的 1/16 英寸窄斜条纹（45°），对应 AFC 的宽斜条纹。',shape:'round',metal:'silver',
+ cln:'无具名扣：再次获授加素面横条（bar），仅佩绶带时以银玫瑰表示。',
+ criteria:'非对敌飞行中的英勇行为，授予士官与士兵。',
+ hist:'1918 年设立，对应军官的 AFC，1993 年暂停授予。',src:'https://en.wikipedia.org/wiki/Air_Force_Medal'},
+{id:'qgm',bar:'rosette',pn:'KGM',svc:['A','N','F','H','M','C','P','S','U'],rnk:['Pvt','NCO','Off','Gen','Civ'],zh:'国王英勇奖章（原女王英勇奖章）',en:"King's Gallantry Medal (formerly Queen's Gallantry Medal)",abbr:'KGM / QGM',year:1974,from:1974,to:9999,cat:'gallantry',status:'current',ord:46,
+ r:[['#00006a',34],['#898989',14],['#de3c29',4],['#898989',14],['#00006a',34]],rdesc:'深蓝色（嘉德蓝）绶带，中央为珍珠灰条纹，灰条内含一条窄红/玫瑰色细线，宽 32 mm。',shape:'round',metal:'silver',
+ cln:'无具名扣：再次获授加素面横条（bar），仅佩绶带时以银玫瑰表示。',
+ criteria:'「典范性英勇行为」，主要授予平民；军人限于通常不授予纯军事荣誉的情形。',
+ hist:'1974 年 6 月 20 日设立，用以取代「大英帝国英勇勋章」与「大英帝国奖章（英勇版）」。2022 年后随君主更替改称国王英勇奖章（KGM），可加授 bar。',
+ src:'https://en.wikipedia.org/wiki/King%27s_Gallantry_Medal'},
+
+// ---------- 勋位 Orders ----------
+{id:'garter',pn:'KG',grades:['KG','LG'],svc:['A','N','F','C','P','S','U'],rnk:['Gen','Civ'],zh:'嘉德勋章',en:'Most Noble Order of the Garter',abbr:'KG / LG',year:1348,from:1348,to:9999,cat:'order',status:'current',ord:10,
+ r:['#2243b2'],rdesc:'纯蓝色（1950 年定为 kingfisher blue 翠鸟蓝）纯色绶带。',shape:'octagon',metal:'gold',
+ criteria:'由君主自行决定授予，英国最高骑士勋位，通常授予王室成员、首相与极少数杰出人士。',
+ hist:'1348 年 4 月 23 日由爱德华三世创立，以圣乔治与「Honi soit qui mal y pense」（心怀邪念者蒙羞）为徽训，仅限英格兰、威尔士与北爱尔兰。',
+ src:'https://en.wikipedia.org/wiki/Order_of_the_Garter'},
+{id:'thistle',pn:'KT',grades:['KT','LT'],svc:['A','N','F','C','P','S','U'],rnk:['Gen','Civ'],zh:'蓟花勋章',en:'Most Ancient and Most Noble Order of the Thistle',abbr:'KT / LT',year:1687,from:1687,to:9999,cat:'order',status:'current',ord:11,
+ r:['#3b760b'],rdesc:'纯深绿色绶带（安妮女王改定；1687 年章程原为紫蓝色）。',shape:'octagon',metal:'gold',
+ criteria:'君主自行决定授予，主要面向苏格兰人士，是苏格兰最高骑士勋位。',
+ hist:'1687 年 5 月 29 日由詹姆斯七世/二世正式创立，徽训为「Nemo me impune lacessit」（犯我者必受惩）。',
+ src:'https://en.wikipedia.org/wiki/Order_of_the_Thistle'},
+{id:'stpatrick',pn:'KP',svc:['A','N','F','C','P','S','U'],rnk:['Gen','Civ'],zh:'圣帕特里克勋章',en:'Most Illustrious Order of Saint Patrick',abbr:'KP',year:1783,from:1783,to:1922,cat:'order',status:'historical',ord:12,
+ r:['#95bcde'],rdesc:'纯天蓝色（celestial blue）绶带。',shape:'octagon',metal:'gold',
+ criteria:'历史上授予爱尔兰的骑士与贵族。',
+ hist:'1783 年创立，1922 年爱尔兰独立后停止任命，现为休眠勋位（dormant），但仍在名义佩戴顺序表中保留。',
+ src:'https://en.wikipedia.org/wiki/Order_of_St_Patrick'},
+{id:'bath',pn:'KCB',grades:['GCB','KCB','DCB','CB'],svc:['A','N','F'],rnk:['Off','Gen'],zh:'巴斯勋章',en:'Most Honourable Order of the Bath',abbr:'GCB / KCB / CB',year:1725,from:1725,to:9999,cat:'order',status:'current',ord:13,
+ r:['#dc143c'],rdesc:'纯猩红色（crimson）绶带，即「英国军事绶带」本色。',shape:'octagon',metal:'gold',
+ criteria:'高级军官与高级公务员，按政府建议由君主任命；分军事与民事两部，三级。',
+ hist:'1725 年 5 月 18 日由乔治一世创立，名称源自中世纪沐浴授骑仪式，徽训「Tria juncta in uno」（三合为一）。是英国最高军事勋位之一。',
+ src:'https://en.wikipedia.org/wiki/Order_of_the_Bath'},
+{id:'om',pn:'OM',svc:['A','N','F','C','P','S','U'],rnk:['Gen','Civ'],zh:'功绩勋章',en:'Order of Merit',abbr:'OM',year:1902,from:1902,to:9999,cat:'order',status:'current',ord:14,
+ r:[['#486473',50],['#ac4832',50]],rdesc:'蓝、红两等宽竖条组成的绶带。',shape:'octagon',metal:'gold',
+ criteria:'武装部队、科学、艺术、文学或文化推广领域的杰出服务；由君主亲自任命，不经过政府提名。',
+ hist:'1902 年由爱德华七世设立，不分等级，在世成员人数严格受限（最多 24 人，另有荣誉外籍成员）。',
+ src:'https://en.wikipedia.org/wiki/Order_of_Merit'},
+{id:'starindia',pn:'KCSI',grades:['GCSI','KCSI','CSI'],svc:['A','N','F','C','P','S','U'],rnk:['Gen','Civ'],zh:'印度之星勋章',en:'Most Exalted Order of the Star of India',abbr:'GCSI / KCSI / CSI',year:1861,from:1861,to:1947,cat:'order',status:'historical',ord:15,
+ r:[['#dedede',10],['#88b0de',80],['#dedede',10]],rdesc:'浅蓝色绶带配两侧白色边条。',shape:'octagon',metal:'gold',
+ criteria:'历史上授予印度及亚洲王公、总督、高级军政官员。',
+ hist:'1861 年创立，1947 年印度独立后停止任命，现为休眠勋位。',src:'https://en.wikipedia.org/wiki/Order_of_the_Star_of_India'},
+{id:'cmg',pn:'CMG',grades:['GCMG','KCMG','DCMG','CMG'],svc:['A','N','F','C','P','S','U'],rnk:['Off','Gen','Civ'],zh:'圣米迦勒及圣乔治勋章',en:'Most Distinguished Order of Saint Michael and Saint George',abbr:'GCMG / KCMG / CMG',year:1818,from:1818,to:9999,cat:'order',status:'current',ord:16,
+ r:[['#0033cc',32.5],['#f00000',35],['#0033cc',32.5]],rdesc:'蓝色绶带，中央一条宽红色竖条。',shape:'octagon',metal:'gold',
+ criteria:'主要在英国境外、外交与英联邦事务中作出非凡非军事服务者，三级。',
+ hist:'1818 年由摄政王乔治（后乔治四世）创立，徽训「Auspicium melioris aevi」（更美好时代的征兆）。常见于驻外使节、殖民地总督。',
+ src:'https://en.wikipedia.org/wiki/Order_of_Saint_Michael_and_Saint_George'},
+{id:'indianempire',pn:'CIE',grades:['GCIE','KCIE','CIE'],svc:['A','N','F','C','P','S','U'],rnk:['Off','Gen','Civ'],zh:'印度帝国勋章',en:'Most Eminent Order of the Indian Empire',abbr:'GCIE / KCIE / CIE',year:1878,from:1878,to:1947,cat:'order',status:'historical',ord:17,
+ r:['#312e59'],rdesc:'纯深蓝色绶带。',shape:'octagon',metal:'gold',
+ criteria:'历史上授予印度帝国行政与王室服务人员。',
+ hist:'1878 年创立，1947 年后停止任命，现为休眠勋位。',src:'https://en.wikipedia.org/wiki/Order_of_the_Indian_Empire'},
+{id:'crownindia',pn:'CI',svc:['C'],rnk:['Civ'],zh:'印度皇冠勋章',en:'Imperial Order of the Crown of India',abbr:'CI',year:1878,from:1878,to:1947,cat:'order',status:'historical',ord:18,
+ r:[['#e6e6e6',15.6],['#7eb3d8',68.8],['#dce2e5',15.6]],rdesc:'浅蓝色绶带配两侧白色边条。',shape:'octagon',metal:'gold',
+ criteria:'仅授予女性：英国王室公主、印度王公夫人及高阶官员女眷。',
+ hist:'1878 年为维多利亚女王加冕为「印度女皇」而设，1947 年停止任命。',src:'https://en.wikipedia.org/wiki/Imperial_Order_of_the_Crown_of_India'},
+{id:'rvo',pn:'CVO',grades:['GCVO','KCVO','DCVO','CVO','LVO','MVO'],svc:['A','N','F','H','M','C','P','S','U'],rnk:['Pvt','NCO','Off','Gen','Civ'],zh:'皇家维多利亚勋章',en:'Royal Victorian Order',abbr:'GCVO / KCVO / CVO / LVO / MVO',year:1896,from:1896,to:9999,cat:'order',status:'current',ord:19,
+ r:[['#bc1418',7],['#e6e2e3',7],['#c21c20',7],['#1a2172',58],['#c11519',7],['#e7e7e7',7],['#c11519',7]],rdesc:'蓝色绶带，靠近两侧各有一组红—白—红细条纹；外籍荣誉获授者另加中央白条。',shape:'octagon',metal:'gold',
+ criteria:'对君主、王室成员或君主代表作出杰出个人服务，由君主自行授予，分五级。',
+ hist:'1896 年维多利亚女王创立，徽训「Semper fidelis」（永远忠诚）。与 RVM（皇家维多利亚奖章）相关联。',
+ src:'https://en.wikipedia.org/wiki/Royal_Victorian_Order'},
+{id:'obe_c',pn:'OBE',grades:['GBE','KBE','DBE','CBE','OBE','MBE'],svc:['A','N','F','H','M','C','P','S','U'],rnk:['Pvt','NCO','Off','Gen','Civ'],zh:'大英帝国勋章（民事）',excl:'obe_m',en:'Order of the British Empire (Civil Division)',abbr:'GBE / KBE / CBE / OBE / MBE',year:1917,from:1917,to:9999,cat:'order',status:'current',ord:20,
+ r:[['#cbcbcb',8],['#a83f39',84],['#cbcbcb',8]],rdesc:'玫瑰粉底（rose pink）配两侧珍珠灰边条，宽 32 mm；1917—1937 年间为紫底。',shape:'octagon',metal:'gold',
+ criteria:'国家或地区层面的突出成就，以及艺术、科学、慈善、教育、医疗、社区与志愿工作等领域的有价值服务，分五级；民事一类按服务性质而非身份划分，不以军人 / 平民设限。',
+ hist:'1917 年 6 月 4 日由乔治五世设立，初为单一勋位（1918 年 8 月已有现役海陆军人员获授）；1918 年 12 月增设军事一类，原勋位自此改称民事。1937 年 3 月 9 日起改用玫瑰粉配珍珠灰边条；1993 年改革后 OBE 取代帝国服务勋章成为公务员主要奖赏；BEM（大英帝国奖章）1922 年从勋位奖章改名，1993 年停授、2012 年恢复，仍分民事 / 军事两类。',
+ src:'https://en.wikipedia.org/wiki/Order_of_the_British_Empire'},
+{id:'obe_m',pn:'OBE (Mil)',grades:['GBE (Mil)','KBE (Mil)','DBE (Mil)','CBE (Mil)','OBE (Mil)','MBE (Mil)'],svc:['A','N','F','H','M','C','P','S','U'],rnk:['Pvt','NCO','Off','Gen','Civ'],zh:'大英帝国勋章（军事）',excl:'obe_c',en:'Order of the British Empire (Military Division)',abbr:'MBE (Mil) / OBE (Mil)',year:1917,from:1917,to:9999,cat:'order',status:'current',ord:21,
+ r:[['#cbcbcb',8],['#a83f39',40],['#cbcbcb',4],['#a83f39',40],['#cbcbcb',8]],rdesc:'玫瑰粉底配两侧珍珠灰边条，中央另加一条珍珠灰竖条，用以区别民事；1918—1937 年间为紫底加中央红条。',shape:'octagon',metal:'gold',
+ criteria:'军事性质的服役与贡献（含未达乔治勋章标准的作战英勇），分五级；军事一类同样不以军人身份设限，二战期间警察、消防、民防与商船队人员均有获授本勋位者，两类的区别只在服务性质与绶带，徽章相同。',
+ hist:'1918 年 12 月增设，等级、名额与民事一类相同；1918—1937 年为紫底加中央红条，1937 年起改为玫瑰粉底加中央珍珠灰竖条。二战期间军事一类授勋量激增（1939—1946 年英国及帝国境内逾 33,000 人），为此后两类并行的格局定型。',
+ src:'https://en.wikipedia.org/wiki/Order_of_the_British_Empire'},
+{id:'ch',pn:'CH',svc:['A','N','F','C','P','S','U'],rnk:['Gen','Civ'],zh:'荣誉同伴勋章',en:'Order of the Companions of Honour',abbr:'CH',year:1917,from:1917,to:9999,cat:'order',status:'current',ord:22,
+ r:[['#c86844',2],['#bd3325',96],['#c86844',2]],rdesc:'猩红色绶带配金色细边。',shape:'octagon',metal:'gold',
+ criteria:'艺术、科学、政治、工业、宗教等领域作出的杰出贡献；君主按政府建议授予，在世成员限 65 人。',
+ hist:'1917 年与 OBE 同日由乔治五世设立，不分等级，佩戴顺序紧随 GBE 之后。',
+ src:'https://en.wikipedia.org/wiki/Order_of_the_Companions_of_Honour'},
+{id:'dso',bar:'rosette',pn:'DSO',svc:['A','N','F'],rnk:['Off','Gen'],rnkHist:['Off','Gen'],zh:'杰出服务勋章',en:'Distinguished Service Order',abbr:'DSO',year:1886,from:1886,to:9999,cat:'order',status:'current',ord:23,
+ r:[['#434166',15],['#9f4f44',70],['#434166',15]],rdesc:'红色绶带配两侧深蓝色窄边条，宽 1.125 英寸（28.6 mm）。',shape:'cross',metal:'gold',
+ cln:'无具名扣：再次获授加素面横条（bar），仅佩绶带时以银玫瑰表示。',
+ criteria:'1993 年起授予在积极作战行动中表现出「高度成功的指挥与领导」者；1993 年前为作战英勇奖。',
+ hist:'1886 年维多利亚女王设立，原授予军官；1993 年改革后转为领导才能奖，同时 CGC 承接其英勇奖职能。可加授 bar，勋表上以银玫瑰表示。',
+ src:'https://en.wikipedia.org/wiki/Distinguished_Service_Order'},
+{id:'iso',pn:'ISO',svc:['C'],rnk:['Civ'],zh:'帝国服务勋章',en:'Imperial Service Order',abbr:'ISO',year:1902,from:1902,to:9999,cat:'order',status:'current',ord:24,
+ r:[['#bd0000',33],['#001086',34],['#bd0000',33]],rdesc:'猩红色绶带，中央一条蓝色竖条。',shape:'octagon',metal:'silver',
+ criteria:'通常需 25 年（不健康气候地区可缩至 16 年）忠诚而优异的帝国公务员行政或文书服务，退休时授予。',
+ hist:'1902 年爱德华七世设立，仅设 Companion 一级。英国本土于 1993 年停止新授，但名义上仍存在（现仅巴布亚新几内亚沿用）。相关奖章为帝国服务奖章（ISM）。',
+ src:'https://en.wikipedia.org/wiki/Imperial_Service_Order'},
+{id:'ktbatch',pn:'',svc:['A','N','F','C','P','S','U'],rnk:['Off','Gen','Civ'],zh:'骑士学士',en:'Knight Bachelor',abbr:'Kt',year:1200,from:1200,to:9999,cat:'order',status:'current',ord:25,
+ r:[['#dede2d',12.5],['#b90000',75],['#dede2d',12.5]],rdesc:'红色绶带配两侧黄色边条。',shape:'octagon',metal:'gold',
+ criteria:'授予男性，获「Sir」称号，无专属姓名后缩写；女性对应通常为 DBE。',
+ hist:'源于中世纪骑士传统，并非正式的骑士勋位团；佩戴顺序低于各勋位团的 Knight，高于 Commander 及以下等级。',
+ src:'https://en.wikipedia.org/wiki/Knight_Bachelor'},
+{id:'stjohn',pn:'OStJ',grades:['GCStJ','KStJ','DStJ','CStJ','OStJ','MStJ'],svc:['A','N','F','H','M','C','P','S','U'],rnk:['Pvt','NCO','Off','Gen','Civ'],zh:'圣约翰勋章',en:'Most Venerable Order of the Hospital of St John of Jerusalem',abbr:'GCStJ / KStJ / CStJ / OStJ / MStJ',year:1888,from:1888,to:9999,cat:'order',status:'current',ord:41,
+ r:['#121212'],rdesc:'纯黑波纹丝绸绶带，宽 38 mm，所有等级通用；略勋（undress ribbon）中央加缀一枚小银马耳他十字（1947 年起），用以在纯黑底上标示该团。',shape:'octagon',metal:'gold',
+ criteria:'对圣约翰救护机构及慈善医疗服务的贡献；由君主担任最高首领，但不赋予官方礼仪优先地位。',
+ hist:'1888 年获皇家特许状，全部等级共用一条纯黑绶带（Bailiff/Dame Grand Cross 另配深色绶带斜挎）。虽非英国国家荣誉体系正式组成部分，但其勋章常与英国勋章一同佩戴于勋表上；1947 年起在略勋纯黑绶带中央加缀小银马耳他十字，以便与纯黑底区分。',
+ src:'https://en.wikipedia.org/wiki/Order_of_St_John'},
+
+// ---------- 战役与作战奖章 ----------
+{id:'star1914',bar:'rose1914',pn:'',svc:['A','N','M'],rnk:['Pvt','NCO','Off','Gen'],zh:'1914 年星章',en:'1914 Star',abbr:'1914 Star',year:1917,from:1914,to:1919,cat:'campaign',status:'historical',ord:50,
+ r:{grad:['#e3001b','#dc8d96','#dad4d4','#c9cedb','#0f65f9']},rdesc:'红、白、蓝三色渐变水波状丝带，宽 32 mm（与 1914–15 星章同绶带）。',shape:'star',metal:'bronze',
+ cl:['5th Aug.–22nd Nov. 1914'],
+ cln:'仅授予 1914 年 8 月 5 日至 11 月 22 日在炮火下服役或进入敌方机动炮兵射程内者；略勋上的红玫瑰即此扣标记。',
+ criteria:'1914 年 8 月 5 日至 11 月 22 日在法国或比利时战区服役的英国及帝国部队人员。',
+ hist:'俗称「蒙斯星章」（Mons Star），1917 年设立；常与「1914–15 星章」择一授予，不兼得。',
+ src:'https://en.wikipedia.org/wiki/1914_Star'},
+{id:'star1415',pn:'',svc:['A','N','F','M'],rnk:['Pvt','NCO','Off','Gen'],zh:'1914–15 年星章',en:'1914–15 Star',abbr:'1914–15 Star',year:1918,from:1914,to:1918,cat:'campaign',status:'historical',ord:51,
+ r:{grad:['#e3001b','#dc8d96','#dad4d4','#c9cedb','#0f65f9']},rdesc:'英国国旗的红、白、蓝三色渐变水波状条纹，宽 32 mm。',shape:'star',metal:'bronze',
+ criteria:'1914 年 8 月 5 日至 1915 年 12 月 31 日在任一战区服役，且未获 1914 星章者。',
+ hist:'1918 年 12 月设立，是第一次世界大战三大战役奖章之一，通常与英国战争奖章、胜利奖章合称「一战三章」。',
+ src:'https://en.wikipedia.org/wiki/1914%E2%80%9315_Star'},
+{id:'bwm',pn:'',svc:['A','N','F','M'],rnk:['Pvt','NCO','Off','Gen'],zh:'英国战争奖章（1914–20）',en:'British War Medal 1914–20',abbr:'BWM',year:1919,from:1914,to:1920,cat:'campaign',status:'historical',ord:52,
+ r:[['#006ad7',9.5],['#373330',6],['#d7d5d5',9.5],['#fe9e00',50],['#d9dbdf',9.5],['#353433',6],['#006cdd',9.5]],rdesc:'波纹绸：中央宽橙色带，两侧依次为白、黑、皇家蓝窄条，宽 32 mm。',shape:'round',metal:'silver',
+ criteria:'1914 年 8 月 5 日至 1918 年 11 月 11 日完成规定动员服役（陆军/空军通常需海外或战区服役 28 天；海军 28 天；商船队 6 个月）。',
+ hist:'1919 年 7 月 26 日设立，共授予约 650 万枚，是英帝国一战参与面最广的服役奖章。',
+ src:'https://en.wikipedia.org/wiki/British_War_Medal'},
+{id:'vic1919',oak:1,pn:'',svc:['A','N','F','M'],rnk:['Pvt','NCO','Off','Gen'],zh:'胜利奖章（1914–19）',en:'Victory Medal 1914–19',abbr:'Victory Medal',year:1919,from:1914,to:1920,cat:'campaign',status:'historical',ord:53,
+ r:{grad:['#6d0374','#2b2bb2','#e0cc00','#e00b00','#e0cc00','#2b2bb2','#6d0374']},rdesc:'著名的「彩虹绶带」——由外向内为紫、蓝、黄、红、黄、蓝、紫渐变融合，由协约国共同商定。',shape:'round',metal:'bronze',
+ cln:'不设扣条；绶带上的橡叶表示战报嘉奖（MiD）。',
+ criteria:'在第一次世界大战中完成作战服役并符合 British War Medal 资格者。',
+ hist:'1919 年由协约国共同采用统一设计（各国仅文字与君主头像不同），彩虹象征胜利与和平。亦有「MINGY」俗称（取自法文铭文）。',
+ src:'https://en.wikipedia.org/wiki/Victory_Medal_(United_Kingdom)'},
+{id:'star3945',bar:'rosette',pn:'',svc:['A','N','F','H','M','U'],rnk:['Pvt','NCO','Off','Gen'],zh:'1939–45 年星章',en:'1939–45 Star',abbr:'1939–45 Star',year:1945,from:1939,to:1945,cat:'campaign',status:'historical',ord:54,
+ r:[['#26266b',33],['#982628',34],['#487a98',33]],rdesc:'深蓝、红、浅蓝三条等宽竖条，分别代表皇家海军/商船队、陆军与皇家空军。',shape:'star',metal:'bronze',
+ cl:['Battle of Britain','Bomber Command'],
+ cln:'每枚星章只佩一枚扣，取最先获得者。',
+ criteria:'1939 年 9 月 3 日至 1945 年 5 月 8 日海外作战服役：陆军与空军地勤 180 天、空勤 60 天、海军海上 180 天；获英勇勋奖或阵亡者不受期限限制。',
+ hist:'八枚二战战役星章中的第一枚，据信绶带配色由乔治六世亲自设计，象征三军协同。',
+ src:'https://en.wikipedia.org/wiki/1939%E2%80%9345_Star'},
+{id:'atlantic',bar:'rosette',pn:'',svc:['N','F','M'],rnk:['Pvt','NCO','Off','Gen'],zh:'大西洋星章',en:'Atlantic Star',abbr:'Atlantic Star',year:1945,from:1939,to:1945,cat:'campaign',status:'historical',ord:55,
+ r:{grad:['#103f7d','#5b92c9','#bde1e1','#75a467','#3a6e40']},rdesc:'蓝、白、绿渐变，象征大西洋的海浪、泡沫与苍白天色。',shape:'star',metal:'bronze',
+ cl:['Air Crew Europe','France and Germany'],
+ cln:'每枚星章只佩一枚扣，取最先获得者。',
+ criteria:'须先获 1939–45 星章，并于 1939 年 9 月 3 日至 1945 年 5 月 8 日在大西洋与本土水域作战服役 180 天（或海上 6 个月）；空军地勤海上 180 天、空勤 60 天。',
+ hist:'二战八星之一，可加授「France & Germany」「U-boats」等横杠（clasp），勋表上每枚横杠以一枚银玫瑰表示。',
+ src:'https://en.wikipedia.org/wiki/Atlantic_Star'},
+{id:'ace',bar:'rosette',pn:'',svc:['F'],rnk:['Pvt','NCO','Off','Gen'],zh:'欧洲空战星章',en:'Air Crew Europe Star',abbr:'Air Crew Europe Star',year:1945,from:1939,to:1945,cat:'campaign',status:'historical',ord:56,
+ r:[['#332626',13],['#cbbf00',7],['#5972bf',60],['#cbbf00',7],['#332626',13]],rdesc:'浅蓝（天空）为底，两侧配黑色（夜航）与窄黄色（探照灯）条纹。',shape:'star',metal:'bronze',
+ cl:['Atlantic','France and Germany'],
+ cln:'每枚星章只佩一枚扣，取最先获得者。',
+ criteria:'须先获 1939–45 星章，并于 1939 年 9 月 3 日至 1944 年 6 月 5 日自英国基地飞越欧洲完成 60 天作战飞行（陆海空勤均同）。',
+ hist:'主要授予皇家空军空勤，是二战八星之一；最多可加授「Atlantic」「France & Germany」两枚横杠。',
+ src:'https://en.wikipedia.org/wiki/Air_Crew_Europe_Star'},
+{id:'africa',bar:'rosette',pn:'',svc:['A','N','F','M','U'],rnk:['Pvt','NCO','Off','Gen'],zh:'非洲星章',en:'Africa Star',abbr:'Africa Star',year:1945,from:1939,to:1945,cat:'campaign',status:'historical',ord:57,
+ r:[['#bcb564',13.5],['#05054c',7],['#bcb564',14.5],['#ac2818',30],['#bcb564',14.5],['#5b85b9',7],['#bcb564',13.5]],rdesc:'沙色（北非沙漠）底，中央宽红条代表陆军，两侧配三军色条与沙色间隔。',shape:'star',metal:'bronze',
+ cl:['North Africa 1942–43','8th Army','1st Army'],
+ cln:'8th Army 与 1st Army 扣在勋表上分别以阿拉伯数字 8 / 1 表示，North Africa 1942–43 扣以银玫瑰表示；每枚星章只佩一枚扣。',
+ criteria:'1940 年 6 月 10 日至 1943 年 5 月 12 日在北非、马耳他或埃及：陆军与空军地勤 1 天、空勤 1 次作战架次、海军地中海海上 1 天。',
+ hist:'可加授「North Africa 1942–43」「8th Army」「1st Army」横杠；一人最多领取一枚战役星章并配以横杠。',
+ src:'https://en.wikipedia.org/wiki/Africa_Star'},
+{id:'pacific',bar:'rosette',pn:'',svc:['A','N','F','M'],rnk:['Pvt','NCO','Off','Gen'],zh:'太平洋星章',en:'Pacific Star',abbr:'Pacific Star',year:1945,from:1939,to:1945,cat:'campaign',status:'historical',ord:58,
+ r:[['#a00000',18],['#00004a',10],['#1c6345',18],['#b1a054',10],['#1c6345',18],['#909ea9',10],['#a10000',16]],rdesc:'红、深蓝、绿、沙、绿、银灰、红相间条纹，象征太平洋战区与三军协同。',shape:'star',metal:'bronze',
+ cl:['Burma'],
+ cln:'每枚星章只佩一枚扣，取最先获得者。',
+ criteria:'须先获 1939–45 星章，并于 1941 年 12 月 8 日至 1945 年 9 月 2 日在马来亚、新加坡、中国香港或苏门答腊服役 1 天（或 1 架次）；与缅甸星章不可兼得。',
+ hist:'可加授「Burma」「Defence」横杠。',src:'https://en.wikipedia.org/wiki/Pacific_Star'},
+{id:'burma',bar:'rosette',pn:'',svc:['A','N','F','M'],rnk:['Pvt','NCO','Off','Gen'],zh:'缅甸星章',en:'Burma Star',abbr:'Burma Star',year:1945,from:1939,to:1945,cat:'campaign',status:'historical',ord:59,
+ r:[['#8b3832',2.5],['#2b323c',10],['#9d8028',11],['#2b323c',10],['#8b3933',33],['#2b323c',10],['#9d8028',11],['#2b323c',10],['#873933',2.5]],rdesc:'深蓝配红边，中央宽红条，两组橙黄色条代表东方烈日；红与蓝象征英联邦军队。',shape:'star',metal:'bronze',
+ cl:['Pacific'],
+ cln:'每枚星章只佩一枚扣，取最先获得者。',
+ criteria:'须先获 1939–45 星章，并于 1941 年 12 月 11 日至 1945 年 9 月 2 日在缅甸及孟加拉、阿萨姆等指定区域服役 1 天（或 1 架次）；与太平洋星章不可兼得。',
+ hist:'可加授「Defence」「Burma 1945」横杠。',src:'https://en.wikipedia.org/wiki/Burma_Star'},
+{id:'italy',pn:'',svc:['A','N','F','M'],rnk:['Pvt','NCO','Off','Gen'],zh:'意大利星章',en:'Italy Star',abbr:'Italy Star',year:1945,from:1939,to:1945,cat:'campaign',status:'historical',ord:60,
+ r:[['#953f38',20.5],['#c3c3c3',20.5],['#2f6a49',18],['#c3c3c3',20.5],['#984139',20.5]],rdesc:'红、白、绿、白、红对称条纹，取自意大利国旗。',shape:'star',metal:'bronze',
+ cln:'本勋章不设扣条，绶带亦不加任何饰物。',
+ criteria:'须先获 1939–45 星章，并于 1943 年 7 月 11 日至 1945 年 5 月 8 日在西西里或意大利（及南斯拉夫、希腊、科西嘉、撒丁岛特定时段）服役 1 天（或 1 架次）。',
+ hist:'二战八星之一，不设横杠。',src:'https://en.wikipedia.org/wiki/Italy_Star'},
+{id:'fg',bar:'rosette',pn:'',svc:['A','N','F','M'],rnk:['Pvt','NCO','Off','Gen'],zh:'法国与德国星章',en:'France and Germany Star',abbr:'France & Germany Star',year:1945,from:1939,to:1945,cat:'campaign',status:'historical',ord:61,
+ r:[['#090942',20.5],['#aeafb2',20],['#990606',19],['#b6b8b7',20],['#0b0b51',20.5]],rdesc:'蓝、白、红、白、蓝对称条纹，取自法国、英国与荷兰国旗。',shape:'star',metal:'bronze',
+ cl:['Atlantic'],
+ cln:'每枚星章只佩一枚扣，取最先获得者。',
+ criteria:'须先获 1939–45 星章，并于 1944 年 6 月 6 日至 1945 年 5 月 8 日在法国、比利时、卢森堡、荷兰或德国服役 1 天（或 1 架次）；与大西洋、欧洲空战星章不可兼得。',
+ hist:'二战八星之一。',src:'https://en.wikipedia.org/wiki/France_and_Germany_Star'},
+{id:'defence',pn:'',svc:['A','N','F','H','M','C','P','S','U'],rnk:['Pvt','NCO','Off','Gen','Civ'],zh:'国防奖章',en:'Defence Medal',abbr:'Defence Medal',year:1945,from:1939,to:1945,cat:'campaign',status:'historical',ord:62,
+ r:[['#12621f',12],['#14191b',5.5],['#12621f',12.5],['#b26120',40],['#136320',12.5],['#14191b',5.5],['#136320',12]],rdesc:'绿色代表英国乡野，中央宽橙色条象征敌军空袭引发的火光，两侧两条窄黑带象征灯火管制。',shape:'round',metal:'silver',
+ criteria:'非作战服役满足其一：1939-09-03 至 1945-05-08 在英国境内 1080 天（3 年）；本土防卫军 1940-05-14 至 1944-12-31 达 1080 天；海外非作战 360 天；在受威胁/空袭区 180 天。',
+ hist:'1945 年设立，不设横杠，是二战最常见奖章之一。',src:'https://en.wikipedia.org/wiki/Defence_Medal'},
+{id:'warm45',oak:1,pn:'',svc:['A','N','F','H','M','U'],rnk:['Pvt','NCO','Off','Gen'],zh:'1939–45 年战争奖章',en:'War Medal 1939–1945',abbr:'War Medal',year:1945,from:1939,to:1945,cat:'campaign',status:'historical',ord:63,
+ r:[['#e80101',20],['#0101e8',21],['#e9e9e9',6],['#e80101',6],['#e9e9e9',6],['#0101e8',21],['#e80101',20]],rdesc:'取自英国国旗：红、蓝、白、红、白、蓝、红对称排列，宽 32 mm。',shape:'round',metal:'silver',
+ cln:'不设扣条；绶带上的橡叶表示战报嘉奖（MiD）。',
+ criteria:'1939 年 9 月 3 日至 1945 年 9 月 2 日全职服役满 28 天（地点不限）的英联邦武装部队或商船队人员。',
+ hist:'1945 年 8 月 16 日设立，是二战服役证明章，常与国防奖章、战役星章并列佩戴。',
+ src:'https://en.wikipedia.org/wiki/War_Medal_1939%E2%80%931945'},
+{id:'unkorea',oak:1,pn:'',svc:['A','N','F'],rnk:['Pvt','NCO','Off','Gen'],zh:'联合国韩国奖章',en:'United Nations Korea Medal',abbr:'UN Korea',year:1951,from:1950,to:1954,cat:'campaign',status:'historical',ord:64,
+ r:[['#5b92e5',5.88],['#ffffff',5.88],['#5b92e5',5.88],['#ffffff',5.88],['#5b92e5',5.88],['#ffffff',5.88],['#5b92e5',5.88],['#ffffff',5.88],['#5b92e5',5.88],['#ffffff',5.88],['#5b92e5',5.88],['#ffffff',5.88],['#5b92e5',5.88],['#ffffff',5.88],['#5b92e5',5.88],['#ffffff',5.88],['#5b92e5',6.04]],rdesc:'联合国蓝与白色相间的 17 条等宽细条（9 蓝 8 白），每条宽 2 mm，总宽 32 mm。',shape:'round',metal:'bronze',
+ cln:'不设扣条；绶带上的橡叶表示战报嘉奖（MiD）。',
+ criteria:'1950 年 6 月 27 日至 1954 年 7 月 27 日在朝鲜半岛为联合国军服役至少 30 天者。',
+ hist:'1950 年 12 月设立，是首枚获英国批准佩戴的联合国奖章；与英国 Korea Medal 同时佩戴。',
+ src:'https://en.wikipedia.org/wiki/United_Nations_Korea_Medal'},
+{id:'gsm62',bar:'rosette',oak:1,pn:'',svc:['A','N','F'],rnk:['Pvt','NCO','Off','Gen'],zh:'一般服役奖章（1962）',en:'General Service Medal 1962',abbr:'GSM 1962',year:1962,from:1962,to:2007,cat:'campaign',status:'historical',ord:65,
+ r:[['#116411',13],['#452b59',74],['#116411',13]],rdesc:'紫色绶带配两侧深绿色条纹，宽 32 mm。',shape:'round',metal:'silver',
+ cl:['Cyprus 1963–64','Borneo','Radfan','South Arabia','Malay Peninsula','South Vietnam','Northern Ireland','Dhofar','Lebanon','Mine Clearance, Gulf of Suez','Gulf','Kuwait','N. Iraq & S. Turkey','Air Operations Iraq'],
+ cln:'本勋章必带扣授予；多枚扣按获得时间先后排列（最多见 6 枚）。',
+ criteria:'1962—2007 年陆军、皇家空军、皇家海军及陆战队参与次要战役/行动（北爱尔兰、婆罗洲、塞浦路斯、南阿拉伯、马来半岛、佐法尔、海湾等 14 类），须附对应横杠；从不单独授予。',
+ hist:'1962 年 10 月 6 日设立，从不单独授予（必带 clasp），2007 年后由作战服役奖章（OSM）取代；2015 年另设 GSM 2008。',
+ src:'https://en.wikipedia.org/wiki/General_Service_Medal_(1962)'},
+{id:'osmsl',oak:1,pn:'',svc:['A','N','F'],rnk:['Pvt','NCO','Off','Gen'],zh:'作战服役奖章（塞拉利昂）',en:'Operational Service Medal for Sierra Leone',abbr:'OSM (SL)',year:2000,from:2000,to:2002,cat:'campaign',status:'historical',ord:66,
+ r:[['#007400',12],['#259dc3',12],['#00004b',13],['#c30000',26],['#00004b',13],['#259dc3',12],['#007700',12]],rdesc:'中央宽红条（陆军），两侧依次为深蓝（海军）、浅蓝（空军），外缘为绿色（塞拉利昂地貌）。',shape:'round',metal:'silver',
+ cln:'OSM 系列不设扣条，每次行动分别以不同勋章授予；绶带上的橡叶表示战报嘉奖 / 嘉奖。',
+ criteria:'2000-05-05 至 2002-07-31 在塞拉利昂或联合作战区：Op Barras / Maidenley 1 天、Op Palliser 14 天、Op Basillica / Silkman 30 天；前两项可加银玫瑰。',
+ hist:'1999 年设立的作战服役奖章（OSM）按不同战区发行同章异绶带版本，此为首个版本。',
+ src:'https://en.wikipedia.org/wiki/Operational_Service_Medal_for_Sierra_Leone'},
+{id:'osmafg',oak:1,pn:'',svc:['A','N','F'],rnk:['Pvt','NCO','Off','Gen'],zh:'作战服役奖章（阿富汗）',en:'Operational Service Medal for Afghanistan',abbr:'OSM (Afg)',year:2003,from:2001,to:2021,cat:'campaign',status:'historical',ord:67,
+ r:[['#c0aa88',12],['#709daf',12],['#101927',13],['#c30000',26],['#101927',13],['#709daf',12],['#c0aa88',12]],rdesc:'中央宽红条，两侧深蓝与浅蓝代表三军，外缘浅棕色代表阿富汗地貌。',shape:'round',metal:'silver',
+ cln:'OSM 系列不设扣条，每次行动分别以不同勋章授予；绶带上的橡叶表示战报嘉奖 / 嘉奖。',
+ criteria:'2001-09-11 起在阿富汗或支援行动中连续 30 天或累计 45 天（Zone 1 加扣）；2021-08-14 至 28 日参加 Op Pitting 5 天或 3 架次者加 Op Pitting 扣。',
+ hist:'设「Afghanistan」与「Operation Pitting」（2021 年撤军）两种横杠；勋表以银玫瑰表示横杠。',
+ src:'https://en.wikipedia.org/wiki/Operational_Service_Medal_for_Afghanistan'},
+{id:'osmdrc',oak:1,pn:'',svc:['A','N','F'],rnk:['Pvt','NCO','Off','Gen'],zh:'作战服役奖章（刚果民主共和国）',en:'Operational Service Medal for the Democratic Republic of Congo',abbr:'OSM (DRC)',year:2003,from:2003,to:9999,cat:'campaign',status:'current',ord:68,
+ r:[['#6a3125',12],['#709daf',12],['#101927',13],['#9e2122',26],['#101927',13],['#709daf',12],['#6b3226',12]],rdesc:'中央暗红条与三军色条居中，外缘为棕红色（刚果地貌）。',shape:'round',metal:'silver',
+ cln:'OSM 系列不设扣条，每次行动分别以不同勋章授予；绶带上的橡叶表示战报嘉奖 / 嘉奖。',
+ criteria:'2003-06-14 至 09-10 在刚果民主共和国伊图里省布尼亚服役 25 天（或空军 5 次作战架次），附 DROC 扣。',
+ hist:'OSM 系列的第三个战区版本。',src:'https://en.wikipedia.org/wiki/Operational_Service_Medal_for_the_Democratic_Republic_of_Congo'},
+{id:'osmiq',oak:1,pn:'',svc:['A','N','F'],rnk:['Pvt','NCO','Off','Gen'],zh:'作战服役奖章（伊拉克与叙利亚）',en:'Operational Service Medal Iraq and Syria',abbr:'OSM (Iraq & Syria)',year:2014,from:2014,to:9999,cat:'campaign',status:'current',ord:69,
+ r:[['#757378',12],['#2ab3dd',12.5],['#00006e',12.5],['#dc0009',26],['#00006e',12.5],['#2ab3dd',12.5],['#757378',12]],rdesc:'中央宽红条，两侧依次为深蓝与浅蓝，外缘中性灰。',shape:'round',metal:'silver',
+ cln:'OSM 系列不设扣条，每次行动分别以不同勋章授予；绶带上的橡叶表示战报嘉奖 / 嘉奖。',
+ criteria:'2014 年 8 月 9 日起在伊拉克与叙利亚参加 Operation SHADER 等经批准行动：境内部队连续 30 天或累计 45 天（附 Iraq and Syria 扣），或按 RPAS 飞行时数、指定支援地点连续 45 天/累计 60 天。',
+ hist:'OSM 系列的现行版本，2017 年首次颁发；与 2003—2011 年的 Iraq Medal 是两枚不同勋章。',src:'https://en.wikipedia.org/wiki/Operational_Service_Medal_Iraq_and_Syria'},
+{id:'natomedal',pn:'',svc:['A','N','F'],rnk:['Pvt','NCO','Off','Gen'],zh:'北约奖章',en:'NATO Medal',abbr:'NATO Medal',year:1991,from:1991,to:9999,cat:'campaign',status:'current',ord:70,
+ r:[['#001173',18],['#e6e6e6',5],['#969696',5],['#e6e6e6',5],['#00127c',36],['#e6e6e6',5],['#969696',5],['#e6e6e6',5],['#00127c',16]],rdesc:'北约蓝底，配两组白—银—白细条纹（非第五条行动版本）。',shape:'round',metal:'silver',
+ criteria:'参加北约批准行动（如前方部署、和平支持行动）达规定期限者，须附对应行动横杠。',
+ hist:'1991 年后获准在英国勋表中佩戴，按不同行动发行不同绶带与横杠。',
+ src:'https://en.wikipedia.org/wiki/NATO_Medal'},
+
+// ---------- 长期服务、极地与王室纪念 ----------
+{id:'polar',pn:'',svc:['A','N','F','C'],rnk:['Pvt','NCO','Off','Gen','Civ'],zh:'极地奖章',en:'Polar Medal',abbr:'Polar Medal',year:1904,from:1904,to:9999,cat:'service',status:'current',ord:81,
+ r:['#dedede'],rdesc:'纯白色绶带，象征冰雪；1904 年设立时曾为白色配黑边。',shape:'octagon',metal:'silver',
+ criteria:'在北极或南极地区完成规定的艰苦探索、科研或服役任务者。',
+ hist:'1904 年由爱德华七世设立（初名 Antarctic Medal），1969 年与北极奖章合并为现行 Polar Medal；是英国少数纯白绶带奖章。',
+ src:'https://en.wikipedia.org/wiki/Polar_Medal'},
+{id:'ism',pn:'ISM',svc:['C'],rnk:['Civ'],zh:'帝国服务奖章',en:'Imperial Service Medal',abbr:'ISM',year:1902,from:1902,to:9999,cat:'service',status:'current',ord:82,
+ r:[['#bd0000',33],['#001086',34],['#bd0000',33]],rdesc:'与帝国服务勋章（ISO）相同：红、蓝、红三条等宽竖条；女性获授者以蝴蝶结形式佩戴。',shape:'round',metal:'silver',
+ criteria:'退休时完成 25 年忠诚而优异的公务员服务。',
+ hist:'1902 年与 ISO 同时设立，是 ISO 对应的奖章级荣誉。',
+ src:'https://en.wikipedia.org/wiki/Imperial_Service_Medal'},
+{id:'lsgc',pn:'',svc:['A'],rnk:['Pvt','NCO'],zh:'长期服役与品行优良奖章（陆军）',en:'Long Service and Good Conduct Medal',abbr:'LS&GCM',year:1830,from:1830,to:9999,cat:'service',status:'current',ord:83,
+ r:[['#dad9d9',9.5],['#831c2a',81],['#dbdbdb',9.5]],rdesc:'深红（绯红）色绶带配两侧 3 mm 白色边条（1916 年起）；此前为纯深红色。',shape:'round',metal:'silver',
+ criteria:'陆军士官与士兵完成 15 年无不良记录的服役（不同时期年限有所调整）。',
+ hist:'1830 年设立，是最早的英国长期服役奖章之一；各军种后续分设各自版本。',
+ src:'https://en.wikipedia.org/wiki/Long_Service_and_Good_Conduct_Medal'},
+{id:'rnlsgc',pn:'',svc:['N'],rnk:['Pvt','NCO'],zh:'皇家海军长期服役与品行优良奖章',en:'Royal Naval Long Service and Good Conduct Medal',abbr:'RN LS&GCM',year:1848,from:1848,to:9999,cat:'service',status:'current',ord:84,
+ r:[['#dad9d9',20],['#090040',60],['#e0dfde',20]],rdesc:'海军蓝绶带配两侧白色边条（1874 年起为各 6½ mm，1848 年版为各 7 mm）。',shape:'round',metal:'silver',
+ criteria:'皇家海军与皇家海军陆战队人员完成 15 年品行优良服役。',
+ hist:'1848 年设立，海军版长期服役章。',src:'https://en.wikipedia.org/wiki/Royal_Naval_Long_Service_and_Good_Conduct_Medal'},
+{id:'raflsgc',pn:'',svc:['F'],rnk:['Pvt','NCO'],zh:'皇家空军长期服役与品行优良奖章',en:'RAF Long Service and Good Conduct Medal',abbr:'RAF LS&GCM',year:1919,from:1919,to:9999,cat:'service',status:'current',ord:84.1,
+ r:[['#dad9d9',9.5],['#0c0042',40.5],['#89241b',40.5],['#dcdede',9.5]],rdesc:'两侧各 3 mm 白边，中央为 13 mm 深蓝与 13 mm 深红两条等宽带，宽 32 mm。',shape:'round',metal:'silver',
+ criteria:'皇家空军士官与士兵完成 15 年品行优良服役。',
+ hist:'1919 年随皇家空军成立而设。',src:'https://en.wikipedia.org/wiki/Royal_Air_Force_Long_Service_and_Good_Conduct_Medal'},
+{id:'jub1977',pn:'',svc:['A','N','F','H','M','C','P','S','U'],rnk:['Pvt','NCO','Off','Gen','Civ'],zh:'伊丽莎白二世银禧奖章',en:'Queen Elizabeth II Silver Jubilee Medal',abbr:'SJM',year:1977,from:1977,to:1977,cat:'service',status:'historical',ord:75,
+ r:[['#ba1418',6],['#dedede',32],['#102173',10],['#ba1418',4],['#102173',10],['#dedede',32],['#ba1418',6]],rdesc:'红边、宽白条、蓝条与中央细红条对称排列。',shape:'round',metal:'silver',
+ criteria:'纪念伊丽莎白二世登基 25 周年，授予英国及英联邦特定群体与服役人员。',
+ hist:'1977 年颁发，英国本土约 30,000 枚，英联邦各国另有各自版本。',
+ src:'https://en.wikipedia.org/wiki/Queen_Elizabeth_II_Silver_Jubilee_Medal'},
+{id:'jub2002',pn:'',svc:['A','N','F','H','M','C','P','S','U'],rnk:['Pvt','NCO','Off','Gen','Civ'],zh:'伊丽莎白二世金禧奖章',en:'Queen Elizabeth II Golden Jubilee Medal',abbr:'GJM',year:2002,from:2002,to:2002,cat:'service',status:'historical',ord:78,
+ r:[['#ba1418',6],['#1e206b',32],['#dedede',10],['#ba1418',5],['#dedede',10],['#102173',32],['#ba1418',5]],rdesc:'红边、深蓝宽带、白条与中央细红条对称排列，宽 32 mm。',shape:'round',metal:'gold',
+ criteria:'2002 年 2 月 6 日在役且已满 5 年可计入服役（1997-02-07 前入伍）的正规/预备役与学员部队人员；预备役须持 5 张年度训练证书。',
+ hist:'2002 年颁发，英国本土约 40 万枚。',src:'https://en.wikipedia.org/wiki/Queen_Elizabeth_II_Golden_Jubilee_Medal'},
+{id:'jub2012',pn:'',svc:['A','N','F','H','M','C','P','S','U'],rnk:['Pvt','NCO','Off','Gen','Civ'],zh:'伊丽莎白二世钻禧奖章',en:'Queen Elizabeth II Diamond Jubilee Medal',abbr:'DJM',year:2012,from:2012,to:2012,cat:'service',status:'historical',ord:79,
+ r:[['#063d9e',6],['#7d0827',33],['#d5d5d5',8],['#7d0827',6],['#d5d5d5',8],['#7d0827',33],['#063d9e',6]],rdesc:'蓝边、深红宽带、白条与中央细深红条对称排列，宽 32 mm。',shape:'round',metal:'silver',
+ criteria:'2012 年 2 月 6 日在役且已满 5 年可计入服役（2007-02-07 前入伍）的正规/预备役与学员部队人员；预备役须持 5 张年度训练证书。',
+ hist:'2012 年颁发，英国约 45 万枚，另有加拿大等英联邦版本。',
+ src:'https://en.wikipedia.org/wiki/Queen_Elizabeth_II_Diamond_Jubilee_Medal'},
+{id:'jub2022',pn:'',svc:['A','N','F','H','M','C','P','S','U'],rnk:['Pvt','NCO','Off','Gen','Civ'],zh:'伊丽莎白二世白金禧奖章',en:'Queen Elizabeth II Platinum Jubilee Medal',abbr:'PJM',year:2022,from:2022,to:2022,cat:'service',status:'current',ord:80,
+ r:[['#c3c3c3',11],['#942330',24],['#2b4b9b',30],['#942330',24],['#c3c3c3',11]],rdesc:'银白外缘（象征银禧），内侧红条（取自钻禧章），中央宽蓝条（取自金禧章），宽 32 mm。',shape:'round',metal:'silver',
+ criteria:'2022 年 2 月 6 日在役且已满 5 年可计入服役（2017-02-07 前入伍），或预备役在此五年间取得 4 张年度训练证书者。',
+ hist:'2022 年颁发，是伊丽莎白二世在位期间最后一枚纪念章。',
+ src:'https://en.wikipedia.org/wiki/Queen_Elizabeth_II_Platinum_Jubilee_Medal'},
+{id:'coron53',pn:'',svc:['A','N','F','H','M','C','P','S','U'],rnk:['Pvt','NCO','Off','Gen','Civ'],zh:'伊丽莎白二世加冕奖章',en:'Queen Elizabeth II Coronation Medal',abbr:'Coronation Medal',year:1953,from:1953,to:1953,cat:'service',status:'historical',ord:77,
+ r:[['#c3c3c3',5],['#8d212e',31],['#213c81',11.5],['#8d212e',5],['#213c81',11.5],['#892231',30],['#c3c3c3',5.5]],rdesc:'银白边、宽红条、蓝条与中央窄红条对称排列。',shape:'round',metal:'silver',
+ criteria:'纪念 1953 年 6 月 2 日加冕典礼，授予军人、公务员、英联邦代表等。',
+ hist:'英国加冕与禧年纪念章在 1918 年 11 月后佩戴顺序调整至战役奖章之后、长期服役奖章之前。',
+ src:'https://en.wikipedia.org/wiki/Queen_Elizabeth_II_Coronation_Medal'},
+{id:'coron37',pn:'',svc:['A','N','F','H','M','C','P','S','U'],rnk:['Pvt','NCO','Off','Gen','Civ'],zh:'乔治六世加冕奖章',en:'King George VI Coronation Medal',abbr:'Coronation Medal',year:1937,from:1937,to:1937,cat:'service',status:'historical',ord:76,
+ r:[['#dedede',5],['#bd0000',10],['#dedede',4],['#212155',62],['#dedede',4],['#bd0000',10],['#dedede',5]],rdesc:'深蓝为主色，配红、白细条纹对称镶边。',shape:'round',metal:'silver',
+ criteria:'纪念 1937 年 5 月 12 日乔治六世加冕典礼。',
+ hist:'1937 年颁发，约 15 万枚。',src:'https://en.wikipedia.org/wiki/King_George_VI_Coronation_Medal'},
+{id:'stjohnsm',pn:'',svc:['C','P','S','U'],rnk:['Civ'],zh:'圣约翰勋章服役奖章',en:'Service Medal of the Order of St John',abbr:'St John SM',year:1902,from:1902,to:9999,cat:'service',status:'current',ord:86,
+ r:[['#121212',20],['#f2f2f2',20],['#121212',20],['#f2f2f2',20],['#121212',20]],rdesc:'黑、白、黑、白、黑五条等宽相间，宽 38 mm；50 年纪念版在中央黑条上加金线。',shape:'round',metal:'silver',
+ criteria:'在圣约翰救护队/护理服务满 5 年（及长期服务加授横杠）者。',
+ hist:'1902 年设立，常与英国官方奖章一同排列于勋表。',
+ src:'https://en.wikipedia.org/wiki/Service_Medal_of_the_Order_of_St_John'},
+
+// ---------- 警察、消防与民防 ----------
+{id:'kpm',bar:'rosette',pn:'KPM',svc:['P'],rnk:['Civ'],zh:'国王警察英勇勋章',en:"King's Police Medal for Gallantry",abbr:'KPM',year:1909,from:1909,to:9999,cat:'civil',status:'current',ord:34,
+ r:[['#d7d7d7',8],['#b40000',3],['#d7d7d7',8],['#00003f',22],['#d7d7d7',7],['#b00000',3],['#d7d7d7',8],['#00003f',22],['#d7d7d7',8],['#b40000',3],['#d7d7d7',8]],rdesc:'深蓝与银白条纹交替，银白条内含细红线（英勇版标记），宽 35 mm。',shape:'round',metal:'silver',
+ cln:'再次获授加银质横条，仅佩绶带时以银玫瑰表示。',
+ criteria:'警察在履职中表现出非凡英勇行为。',
+ hist:'1909 年设立，1974 年分拆为警察英勇勋章（现 KPM）与警察功绩勋章（KPM for Distinguished Service）。',
+ src:'https://en.wikipedia.org/wiki/King%27s_Police_Medal'},
+{id:'kfsm',bar:'rosette',pn:'KFSM',svc:['S'],rnk:['Civ'],zh:'国王消防英勇勋章',en:"King's Fire Service Medal for Gallantry",abbr:'KFSM',year:1954,from:1954,to:9999,cat:'civil',status:'current',ord:35,
+ r:[['#c3c300',8],['#000041',3],['#c3c300',8],['#bd0000',22],['#c3c300',7],['#000041',3],['#c3c300',8],['#bd0000',22],['#c3c300',8],['#000041',3],['#c3c300',8]],rdesc:'红与黄条纹交替，黄条内含深蓝细线（英勇版标记），宽 35 mm。',shape:'round',metal:'silver',
+ cln:'再次获授加横条，仅佩绶带时以银玫瑰表示。',
+ criteria:'消防人员在履职中表现出非凡英勇行为。',
+ hist:'1954 年设立，与警察英勇勋章平行，另有「杰出服务」版本。',
+ src:'https://en.wikipedia.org/wiki/King%27s_Fire_Service_Medal'},
+{id:'qpm',bar:'rosette',pn:'QPM',svc:['P'],rnk:['Civ'],zh:'国王警察杰出服务勋章',en:"King's Police Medal for Distinguished Service",abbr:'QPM / KPM',year:1974,from:1974,to:9999,cat:'civil',status:'current',ord:87,
+ r:[['#dedede',2],['#eeeeee',17],['#000052',22],['#eeeeee',18],['#000052',22],['#eeeeee',17],['#dedede',2]],rdesc:'深蓝与银白条纹交替（杰出服务版无红线），宽 35 mm。',shape:'round',metal:'silver',
+ cln:'再次获授加银质横条，仅佩绶带时以银玫瑰表示。',
+ criteria:'警察队伍中表现出杰出服务与领导才能者。',
+ hist:'1974 年由原警察奖章分设，2022 年前称 QPM（Queen\'s Police Medal），现称 KPM。',
+ src:'https://en.wikipedia.org/wiki/Queen%27s_Police_Medal'},
+{id:'civildef',bar:'rosette',pn:'',svc:['C'],rnk:['Civ'],zh:'民防奖章',en:'Civil Defence Medal',abbr:'CDM',year:1961,from:1961,to:2007,cat:'civil',status:'historical',ord:91.5,
+ r:[['#2b3d6d',18],['#ffff00',10],['#2b3d6d',17],['#c00000',10],['#2b3d6d',18],['#008000',10],['#2b3d6d',17]],rdesc:'深蓝底（约 #2b3d6d），等距排布黄、红、绿三条窄色条，各约 3 mm（占带宽 10%），带宽 32 mm；黄条在距左肩最远的一侧，即正视时的最左端。',shape:'round',metal:'silver',
+ cl:['LONG SERVICE'],
+ cln:'每再满 12 年加一枚刻有“LONG SERVICE”的横条扣。',
+ criteria:'在民防总队（CD）、辅助消防队（AFS）、全国医院服务预备队（NHSR）、英国警报与监测组织（UKWMO）等民防志愿组织中连续业余服役满 15 年者；1963 年起适用范围扩大至直布罗陀、香港与马耳他。',
+ hist:'1961 年 3 月由伊丽莎白二世设立。1968 年 CD、AFS、NHSR 解散，本土仅余 UKWMO 成员可获授，1992 年 UKWMO 解散后本土停止授予；海峡群岛至 2007 年 6 月停止，香港至 1997 年；马恩岛民防队成员至今仍可获授及加扣，奖章本身并未废止。佩戴顺序在皇家观察团奖章之后、救护车服务（紧急勤务）长期服役奖章之前。',
+ src:'https://en.wikipedia.org/wiki/Civil_Defence_Medal'},
+
+// ---------- 补录：参考 fandom 英国勋章总目与 GOV.UK 发放条件补充 ----------
+{id:'rvm',bar:'rosette',pn:'RVM',svc:['A','N','F','H','M','C','P','S','U'],rnk:['Pvt','NCO','Off','Gen','Civ'],zh:'皇家维多利亚奖章',en:'Royal Victorian Medal',abbr:'RVM',year:1896,from:1896,to:9999,cat:'service',status:'current',ord:19.6,
+ r:[['#bc1418',7],['#e6e2e3',7],['#c21c20',7],['#1a2172',58],['#c11519',7],['#e7e7e7',7],['#c11519',7]],rdesc:'与皇家维多利亚勋章同款：深蓝底，靠近两侧各一组红—白—红细条纹；外籍获授者另加中央白条。',shape:'round',metal:'silver',
+ cln:'铜 / 银 / 金三级各自可加横条表示再次获授，仅佩绶带时以银玫瑰表示。',
+ criteria:'为君主或王室提供个人服务者（按金、银、铜三级颁发），由君主亲自授予，可加 bar。',
+ hist:'1896 年 4 月设立，是皇家维多利亚勋章的附属奖章，独立授予，佩戴次序紧随 RVO 之后。',
+ src:'https://en.wikipedia.org/wiki/Royal_Victorian_Medal'},
+{id:'bem',pn:'BEM',svc:['A','N','F','H','M','C','P','S','U'],rnk:['Pvt','NCO','Off','Gen','Civ'],zh:'大英帝国奖章',en:'British Empire Medal',abbr:'BEM',year:1917,from:1917,to:9999,cat:'service',status:'current',ord:21.5,
+ r:[['#cbcbcb',8],['#db3f5f',84],['#cbcbcb',8]],rdesc:'玫瑰粉底（rose-pink）配两侧珍珠灰边条，宽 32 mm；军事中央另加一条珍珠灰竖条；1917—1937 年间为紫底（军事加红条）。',shape:'round',metal:'silver',
+ criteria:'在当地社区或工作中作出长期杰出贡献者，含平民、警察、消防、急救与护理人员，以及武装部队成员（军事）；由君主授予，1993 年后由 MBE 承接。',
+ hist:'1917 年随大英帝国勋章一同设立；1993 年停止授予以 MBE 取代，2012 年恢复，现为英国荣誉体系最低的奖章级荣誉。',
+ src:'https://en.wikipedia.org/wiki/British_Empire_Medal'},
+{id:'burmaorder',pn:'OB',svc:['A','N','F'],rnk:['Off','Gen'],zh:'缅甸勋章',en:'Order of Burma',abbr:'OB',year:1940,from:1940,to:1948,cat:'order',status:'historical',ord:26,
+ r:[['#8fbfe0',10],['#1b4430',80],['#8fbfe0',10]],rdesc:'深绿色颈绶，两侧浅蓝窄边，宽 38 mm。',shape:'octagon',metal:'gold',
+ criteria:'长期忠诚服役的缅甸军官；仅授予 24 人。',
+ hist:'1940 年设立，1948 年缅甸独立后停授，由缅甸联邦勋章取代。',
+ src:'https://en.wikipedia.org/wiki/Order_of_Burma'},
+{id:'obi',pn:'OBI',svc:['A','C'],rnk:['Off','Gen'],zh:'不列颠印度勋章',en:'Order of British India',abbr:'OBI',year:1837,from:1837,to:1947,cat:'order',status:'historical',ord:27,
+ r:[['#932b28',45],['#7a9ab1',10],['#932b28',45]],rdesc:'深红底，1939 年起第二级中央加一条浅蓝竖条、第一级为靠中央两条浅蓝细条；1838—1939 年间为纯深红（1837—38 为天蓝）。',shape:'octagon',metal:'gold',
+ criteria:'英属印度军队中持总督委任状的印度军官之长期、忠诚而光荣的服务；分两级，第一级称 Sardar Bahadur、第二级称 Bahadur。',
+ hist:'1837 年由东印度公司设立，1859 年并入英国荣誉体系，1947 年印巴分治后停授。',
+ src:'https://en.wikipedia.org/wiki/Order_of_British_India'},
+{id:'iom',pn:'IOM',svc:['A'],rnk:['Pvt','NCO','Off'],zh:'印度功绩勋章',en:'Indian Order of Merit',abbr:'IOM',year:1837,from:1837,to:1947,cat:'gallantry',status:'historical',ord:28,
+ r:[['#b22222',17],['#101a5e',66],['#b22222',17]],rdesc:'深蓝底，两侧各一条约六分之一宽的猩红边条。',shape:'star',metal:'silver',
+ criteria:'印度军队（1902—1939 年另设民事）人员在作战中的英勇行为，原分三级、后减为两级，1944 年并为一级。',
+ hist:'1837 年设立，是 1911 年 VC 向印度士兵开放前印度本土军人所能获得的最高勇敢奖；1947 年停授。',
+ src:'https://en.wikipedia.org/wiki/Indian_Order_of_Merit'},
+{id:'kih',pn:'',svc:['C'],rnk:['Civ'],zh:'印度皇帝奖章',en:'Kaisar-i-Hind Medal',abbr:'KIH',year:1900,from:1900,to:1947,cat:'civil',status:'historical',ord:29,
+ r:['#0a1f5c'],rdesc:'纯深蓝绶带，无条纹。',shape:'round',metal:'gold',
+ criteria:'在印度为公众利益作出重要贡献的平民（不限种族、职业、地位或性别），分金、银、铜三级。',
+ hist:'1900 年设立，由印度总督或国务大臣推荐授予，无姓名后缀，1947 年后停授。',
+ src:'https://en.wikipedia.org/wiki/Kaisar-i-Hind_Medal'},
+{id:'arctic',oak:1,pn:'',svc:['A','N','F','M'],rnk:['Pvt','NCO','Off','Gen'],zh:'北极星章',en:'Arctic Star',abbr:'Arctic Star',year:2012,from:1939,to:1945,cat:'campaign',status:'historical',ord:55.5,
+ r:[['#a8dff4',10.5],['#020578',19],['#f80105',12],['#111111',1],['#fcfcfc',15],['#111111',1],['#f80105',12],['#020578',19],['#a8dff4',10.5]],rdesc:'自外向内：空军浅蓝—海军深蓝—商船红—黑细线—中央白条（象征北极），对称排列，宽 32 mm。',shape:'star',metal:'bronze',
+ cln:'不设扣条；绶带上的橡叶表示战报嘉奖（MiD）。',
+ criteria:'1939-09-03 至 1945-05-08 在北极圈以北（任何时长）参加北极护航等作战服役的陆海空及商船队人员。',
+ hist:'2012 年设立、2013 年首次颁发；2013 年 Holmes 复核后成为唯一可作第六枚佩戴的二战星章。',
+ src:'https://en.wikipedia.org/wiki/Arctic_Star'},
+{id:'india45',pn:'',svc:['A','N','F'],rnk:['Pvt','NCO','Off','Gen'],zh:'印度服役奖章（1939–45）',en:'India Service Medal 1939–1945',abbr:'India Service Medal',year:1945,from:1939,to:1945,cat:'campaign',status:'historical',ord:63.1,
+ r:[['#272547',20.5],['#6a94b1',20.5],['#272547',6],['#6a94b1',6],['#272547',6],['#6a94b1',20.5],['#272547',20.5]],rdesc:'深蓝与浅蓝相间（深蓝—浅蓝—深蓝—浅蓝—深蓝—浅蓝—深蓝），宽 32 mm；取印度之星与印度帝国勋章绶带之色。',shape:'round',metal:'silver',
+ criteria:'1939-09-03 至 1945-09-02 在印度及东南亚为英属印度武装部队服役者，表彰非作战的长期服役。',
+ hist:'1945 年设立，与 1939–45 系列星章及战争奖章并行，1947 年后随印度独立停授。',
+ src:'https://en.wikipedia.org/wiki/India_Service_Medal'},
+{id:'gsm18',bar:'rosette',oak:1,pn:'',svc:['A','F'],rnk:['Pvt','NCO','Off','Gen'],zh:'一般服役奖章（1918）',en:'General Service Medal 1918',abbr:'GSM 1918',year:1923,from:1918,to:1962,cat:'campaign',status:'historical',ord:63.2,
+ r:[['#532a73',33.3],['#007500',33.4],['#532a73',33.3]],rdesc:'三条等宽竖条：紫—深绿—紫，宽 32 mm。',shape:'round',metal:'silver',
+ cl:['S. Persia','Kurdistan','Iraq','N.W. Persia','Southern Desert Iraq','Northern Kurdistan','Palestine','S.E. Asia 1945–46','Bomb and Mine Clearance 1945–49','Bomb and Mine Clearance 1945–56','Palestine 1945–48','Berlin Airlift','Malaya','Canal Zone','Cyprus','Near East','Arabian Peninsula','Brunei'],
+ cln:'多枚扣可并列；绶带上的铜橡叶表示战报嘉奖或国王/女王嘉奖。',
+ criteria:'1918—1962 年陆军与皇家空军在 18 个次要战役/地区（巴勒斯坦、马来亚、塞浦路斯、肯尼亚、运河区等）服役，须附对应横杠；获多个地区资格只加扣不重发。',
+ hist:'1923 年 1 月 19 日设立以表彰 1918 年后次要战役，1962 年由 GSM 1962 接替。',
+ src:'https://en.wikipedia.org/wiki/General_Service_Medal_(1918)'},
+{id:'korea',oak:1,pn:'',svc:['A','N','F'],rnk:['Pvt','NCO','Off','Gen'],zh:'朝鲜奖章',en:'Korea Medal',abbr:'Korea Medal',year:1951,from:1950,to:1953,cat:'campaign',status:'historical',ord:63.5,
+ r:[['#e4c328',20],['#0e3a9a',20],['#e4c328',20],['#0e3a9a',20],['#e4c328',20]],rdesc:'黄、蓝相间五条等宽竖条（黄—蓝—黄—蓝—黄），宽 31.8 mm；蓝色代表联合国。',shape:'round',metal:'silver',
+ cln:'不设扣条；绶带上的橡叶表示战报嘉奖（MiD）。',
+ criteria:'1950-07-02 至 1953-07-27 在朝鲜参战：朝鲜陆上 1 天、空勤 1 次作战架次，或朝鲜沿海舰艇上 28 天。',
+ hist:'1951 年设立，为英联邦国家版本，与联合国韩国奖章同时佩戴（后者绶带为 17 条蓝白细条）。',
+ src:'https://en.wikipedia.org/wiki/Korea_Medal'},
+{id:'sam',bar:'rosette',pn:'',svc:['A','N','F','M'],rnk:['Pvt','NCO','Off','Gen'],zh:'南大西洋奖章',en:'South Atlantic Medal',abbr:'South Atlantic Medal',year:1982,from:1982,to:1982,cat:'campaign',status:'historical',ord:65.2,
+ r:[['#2a4f9c',25],['#f4f4f4',9.4],['#2f8f7a',31.2],['#f4f4f4',9.4],['#2a4f9c',25]],rdesc:'中央海绿（sea green）宽条，两侧白细条，外缘帝国蓝（empire blue），蓝绿作水波纹处理，宽 32 mm。',shape:'round',metal:'silver',
+ cln:'不设扣条：绶带上的银玫瑰表示在作战区内（35°–60° S）服役满 1 天或完成一次阿森松岛以南作战出动，并非扣条。',
+ criteria:'1982-04-02 至 06-14 在福克兰群岛、属地及南大西洋服役。带玫瑰：6 月 14 日前在南纬 35° 以南、60° 以北服役 1 天，或阿森松岛以南 1 次作战架次；无玫瑰：南纬 7° 以南、60° 以上服役 30 天以上且于 1982-10-21 前完成。',
+ hist:'1982 年设立，约 33,000 枚；绶带由伊丽莎白二世设计，参照其父设计的大西洋星章。',
+ src:'https://en.wikipedia.org/wiki/South_Atlantic_Medal'},
+{id:'gulf',bar:'rosette',pn:'',svc:['A','N','F'],rnk:['Pvt','NCO','Off','Gen'],zh:'海湾奖章',en:'Gulf Medal',abbr:'Gulf Medal',year:1992,from:1990,to:1991,cat:'campaign',status:'historical',ord:65.4,
+ r:[['#202b49',9.7],['#621b29',9.7],['#417197',9.7],['#d2ae50',41.8],['#417197',9.7],['#621b29',9.7],['#202b49',9.7]],rdesc:'中央沙色宽条（象征沙漠），两侧依次为浅蓝、深红、深蓝（三军），深蓝在最外缘，宽 32 mm。',shape:'round',metal:'silver',
+ cl:['2 Aug 1990','16 Jan–28 Feb 1991'],
+ cln:'无扣者仅授奖章本体。',
+ criteria:'1990-08-02 至 1991-03-07 在海湾作战区连续服役 30 天；加扣「16 Jan to 28 Feb 1991」需该期间连续 7 天，加扣「2 Aug 1990」为当日科威特联络组成员。',
+ hist:'1992 年批准设立，表彰海湾战争（Operation Granby）服务，发出约 61,000 枚。',
+ src:'https://en.wikipedia.org/wiki/Gulf_Medal'},
+{id:'iraqmedal',bar:'rosette',pn:'',svc:['A','N','F'],rnk:['Pvt','NCO','Off','Gen'],zh:'伊拉克奖章',en:'Iraq Medal',abbr:'Iraq Medal',year:2004,from:2003,to:2011,cat:'campaign',status:'historical',ord:65.6,
+ r:[['#d9b98a',37.7],['#2b2b2b',8.2],['#e8e8e8',8.2],['#b51f1f',8.2],['#d9b98a',37.7]],rdesc:'沙色底，中央三条窄条为黑、白、红（伊拉克国旗色），宽 32 mm。',shape:'round',metal:'silver',
+ cl:['19 Mar–28 Apr 2003'],
+ cln:'银玫瑰表示获此扣；2003 年 4 月 28 日之后服役者仅授奖章本体。',
+ criteria:'2003-01-20 至 2011-05-22 参加 Operation Telic：1 月 19 日—4 月 28 日 Zone One 连续 7 天或空勤 2 架次者带扣；仅奖章需 Zone One/Two 连续 30 天、空勤 10 架次等（分区截止日期不同）。',
+ hist:'2004-02-23 设立，表彰伊拉克战争及后续行动；2014 年起由 OSM（伊拉克与叙利亚）接续。',
+ src:'https://en.wikipedia.org/wiki/Iraq_Medal_(United_Kingdom)'},
+{id:'acsm',bar:'rosette',pn:'',svc:['A','N','F'],rnk:['Pvt','NCO','Off','Gen'],zh:'累积战役服役奖章',en:'Accumulated Campaign Service Medal',abbr:'ACSM',year:1994,from:1994,to:9999,cat:'campaign',status:'current',ord:69.3,
+ r:[['#006a00',16],['#4f1391',19],['#ab7342',10],['#4f1391',10],['#ab7342',10],['#4f1391',19],['#006a00',16]],rdesc:'GSM 1962 的紫绿绶带加中央金条：绿边、紫底，2011 版为两条中央金条（1994 版为一条）。',shape:'round',metal:'silver',
+ cln:'无具名扣：每再满一个累计服役周期加一枚素面横条，仅佩绶带时每枚以银玫瑰表示、4 枚以一枚金玫瑰表示。',
+ criteria:'经批准的战役服役累计：1994 版需在 2008-01-01 前累计 1,080 天；2011 版需 720 天且 2008-01-01 后在役；每再满 720 天加一扣。',
+ hist:'1994 年设立、2011 年修订门槛，用于奖励未达单枚战役奖章资格的累计作战服役。',
+ src:'https://en.wikipedia.org/wiki/Accumulated_Campaign_Service_Medal'},
+{id:'gsm08',bar:'rosette',pn:'',svc:['A','N','F'],rnk:['Pvt','NCO','Off','Gen'],zh:'一般服役奖章（2008）',en:'General Service Medal 2008',abbr:'GSM 2008',year:2015,from:2008,to:9999,cat:'campaign',status:'current',ord:69.4,
+ r:[['#006900',17],['#4f1390',18.5],['#006900',29],['#4f1390',18],['#006900',17.5]],rdesc:'深绿底，靠近两侧各一条紫色竖条，宽 32 mm。',shape:'round',metal:'silver',
+ cl:['Southern Asia','Arabian Peninsula','Northern Africa','Western Africa','Eastern Africa','Gulf of Aden','Global Operations'],
+ cln:'按行动地域命名，可追加；本版绶带无独立扣条徽记。',
+ criteria:'2008-01-01 起在非洲、阿拉伯半岛、南亚、亚丁湾及全球行动等地区服役，附对应地区扣（东非、西非、北非、南亚、阿拉伯半岛、亚丁湾、全球行动）。',
+ hist:'2015 年设立、2016 年 6 月首次颁发，与 GSM 1918/1962 构成通用服役章序列，由 PJHQ 判定资格。',
+ src:'https://en.wikipedia.org/wiki/General_Service_Medal_(2008)'},
+{id:'ebola',pn:'',svc:['A','N','F','C'],rnk:['Pvt','NCO','Off','Gen','Civ'],zh:'埃博拉奖章',en:'Ebola Medal for Service in West Africa',abbr:'Ebola Medal',year:2015,from:2014,to:2016,cat:'campaign',status:'historical',ord:69.6,
+ r:[['#18a42b',10],['#bd0000',9.5],['#18a42b',9.5],['#cdcdcd',9.5],['#3144bd',9.5],['#c3c300',4],['#3144bd',9.5],['#cdcdcd',9.5],['#18a42b',9.5],['#bd0000',9.5],['#18a42b',10]],rdesc:'中央细黄条，两侧蓝、白，外为绿—红—绿相间，取西非疫区国家国旗色，宽 32 mm。',shape:'round',metal:'silver',
+ criteria:'2014-03-23 至 2016-03-29 在西非（塞拉利昂、利比里亚、几内亚等）参加埃博拉疫情防控的军民人员。',
+ hist:'2015 年设立，表彰西非埃博拉疫情应对；2021 年后停止受理申请。',
+ src:'https://en.wikipedia.org/wiki/Ebola_Medal'},
+{id:'nuclear',pn:'',svc:['A','N','F','C'],rnk:['Pvt','NCO','Off','Gen','Civ'],zh:'核试验奖章',en:'Nuclear Test Medal',abbr:'Nuclear Test Medal',year:2022,from:1952,to:1967,cat:'campaign',status:'current',ord:69.7,
+ r:[['#0086c9',13],['#cb0001',15.5],['#0a0a0a',3],['#d9c509',11],['#dedcde',13],['#d9c509',11],['#0a0a0a',3],['#cb0001',15.5],['#0086c9',13]],rdesc:'中央白条，向外依次为黄、黑、红，最外缘天蓝（象征太平洋天空与海洋），宽 32 mm。',shape:'round',metal:'silver',
+ criteria:'1952—1958 年参加英国核试验（Hurricane、Totem、Mosaic、Buffalo、Grapple、Antler）及 1963—1967 年清理行动（Clean-up、Hercules、Brumby）的军民人员，含参与的外国人员。',
+ hist:'2022-11-21 宣布设立、2023 年 7 月公布设计，表彰英国核试验计划参与者；2023 年 10 月起改用查理三世头像。',
+ src:'https://en.wikipedia.org/wiki/Nuclear_Test_Medal'},
+{id:'coron23',pn:'',svc:['A','N','F','H','M','C','P','S','U'],rnk:['Pvt','NCO','Off','Gen','Civ'],zh:'查理三世加冕奖章',en:'King Charles III Coronation Medal',abbr:'Coronation Medal',year:2023,from:2023,to:2023,cat:'service',status:'current',ord:80.5,
+ r:[['#c8102e',12.5],['#0a1f5c',18.75],['#f4f4f4',12.5],['#c8102e',12.5],['#f4f4f4',12.5],['#0a1f5c',18.75],['#c8102e',12.5]],rdesc:'红边、深蓝、白、中央红条，对称排列，宽 32 mm；设计取自 1902 年爱德华七世加冕奖章绶带。',shape:'round',metal:'silver',
+ criteria:'2023-05-06 参与加冕典礼与后续活动（Operation GOLDEN ORB / GOLDEN SCEPTRE）的军人与公务员；或 6 月 6 日前已满 5 整年服役且当日仍在役的军人。',
+ hist:'2023 年设立，纪念查理三世与卡米拉王后加冕，约发出 40 万枚；为英国迄今最新的加冕纪念章。',
+ src:'https://en.wikipedia.org/wiki/King_Charles_III_Coronation_Medal'},
+{id:'vrsm',pn:'',svc:['A','N','F','H'],rnk:['Pvt','NCO','Off','Gen'],zh:'志愿预备役服役奖章',en:'Volunteer Reserves Service Medal',abbr:'VRSM',year:1999,from:1999,to:9999,cat:'service',status:'current',ord:84.6,
+ r:[['#003121',21.5],['#c3c300',3],['#0a0947',17],['#cc2839',17],['#85a9ac',17],['#c3c300',3],['#003121',21.5]],rdesc:'两侧深绿宽带（预备役），中央依次为深蓝、猩红、浅蓝（三军），以细黄线分隔，宽 32 mm。',shape:'round',metal:'silver',
+ criteria:'志愿预备役军官与士兵完成 10 年合格服役（其中 9 年取得训练 bounty，并在第 9 个 bounty 年度完成整年训练）；每再服役 5 年加扣。',
+ hist:'1999-04-01 起取代各预备役部队原有勋奖（TD、RNR Decoration、Air Efficiency Award 等）。',
+ src:'https://en.wikipedia.org/wiki/Volunteer_Reserves_Service_Medal'},
+{id:'msm',pn:'',svc:['A','N','F'],rnk:['NCO','Off','Gen'],zh:'功绩服役奖章',en:'Meritorious Service Medal',abbr:'MSM',year:1845,from:1845,to:9999,cat:'service',status:'current',ord:85.6,
+ r:[['#fbfafa',11],['#620060',34.5],['#fbfafa',9],['#620060',34.5],['#fbfafa',11]],rdesc:'深红（crimson，图录常呈紫红调）底，白色边条与中央白条，宽 32 mm；1977 年后三军统一。',shape:'round',metal:'silver',
+ criteria:'由指挥官推荐的长期优异服役士官（通常须已获 LS&GC 且任中士以上），军官委任后亦可获考虑；不可自行申请，每年 4 月与 10 月审议。',
+ hist:'1845 年设立，原为陆军长期服役奖章；海军、海军陆战队与空军先后采用，1977 年统一为现行绶带。',
+ src:'https://en.wikipedia.org/wiki/Meritorious_Service_Medal_(United_Kingdom)'},
+{id:'cfm',pn:'',svc:['A','N','F'],rnk:['Pvt','NCO','Off','Gen','Civ'],zh:'学员部队奖章',en:'Cadet Forces Medal',abbr:'CFM',year:1950,from:1950,to:9999,cat:'service',status:'current',ord:85.8,
+ r:[['#c49a2d',14],['#000055',10],['#950000',5],['#40483c',42],['#950000',5],['#64706f',10],['#c49a2d',14]],rdesc:'绿色底，黄色边，叠加窄深蓝、红、浅蓝条纹，宽 32 mm。',shape:'round',metal:'silver',
+ criteria:'受国防部资助的学员部队（陆军、皇家海军、皇家空军学员）穿制服的成年志愿者，完成 12 年合格服役；每多 6 年加扣。',
+ hist:'1950 年设立，由学员部队依 JSP 814 推荐；正规军或预备役服役最多 3 年可折算。',
+ src:'https://en.wikipedia.org/wiki/Cadet_Forces_Medal'},
+{id:'plsgc',pn:'',svc:['P'],rnk:['Civ'],zh:'警察长期服役与品行优良奖章',en:'Police Long Service and Good Conduct Medal',abbr:'Police LS&GC',year:1950,from:1950,to:9999,cat:'civil',status:'current',ord:89,
+ r:[['#f3f3f3',8],['#233c7d',8.5],['#f3f3f3',8],['#233c7d',51],['#f3f3f3',8],['#233c7d',8.5],['#f3f3f3',8]],rdesc:'深蓝底，靠近两侧各两条细白条，宽 32 mm。',shape:'round',metal:'silver',
+ criteria:'英国警察完成 20 年模范服务（部分警队后为 22 年）；2022 年起设 30 年、40 年加扣。',
+ hist:'1950 年设立（乔治六世时期），授予正规警察部队警员，1956 年扩展至部分英联邦警队。',
+ src:'https://en.wikipedia.org/wiki/Police_Long_Service_and_Good_Conduct_Medal'},
+{id:'fblsgc',pn:'',svc:['S'],rnk:['Civ'],zh:'消防与救援服务长期服役奖章',en:'Fire and Rescue Service Long Service and Good Conduct Medal',abbr:'Fire LS&GC',year:1954,from:1954,to:9999,cat:'civil',status:'current',ord:90,
+ r:[['#f7d117',7.5],['#e01b1b',9],['#f7d117',6.5],['#e01b1b',54],['#f7d117',6.5],['#e01b1b',9],['#f7d117',7.5]],rdesc:'红底，靠近两侧各一条黄条（黄条中夹红细条），宽 32 mm。',shape:'round',metal:'silver',
+ criteria:'英国、马恩岛及海峡群岛消防与救援人员完成 20 年模范服务（全职或兼职）；30 年、40 年加扣。',
+ hist:'1954-06-01 设立，原称消防队长期服役与品行优良奖章，2022 年后改称 Fire and Rescue Service LS&GC。',
+ src:'https://en.wikipedia.org/wiki/Fire_Brigade_Long_Service_and_Good_Conduct_Medal'},
+{id:'slsgc',pn:'',svc:['P'],rnk:['Civ'],zh:'特别警队长期服役奖章',en:'Special Constabulary Long Service Medal',abbr:'Special Constabulary LS',year:1919,from:1919,to:9999,cat:'civil',status:'current',ord:91,
+ r:[['#e7e7e7',11.5],['#000000',10.5],['#e7e7e7',11.5],['#cc2839',33],['#e7e7e7',11.5],['#000000',10.5],['#e7e7e7',11.5]],rdesc:'红色中央条，两侧白条中各夹一条黑条，宽 35 mm（1⅜ 英寸）。',shape:'round',metal:'silver',
+ criteria:'特别警队（Special Constabulary）成员完成 9 年合格服务；2022 年后每 5 年加扣；另有一战服役扣。',
+ hist:'1919-08-30 设立，授予英格兰与威尔士特别警队成员。',
+ src:'https://en.wikipedia.org/wiki/Special_Constabulary_Long_Service_Medal'},
+{id:'aslsgc',pn:'',svc:['C','U'],rnk:['Civ'],zh:'救护车服务长期服役与品行优良奖章',en:'Ambulance Service (Emergency Duties) Long Service and Good Conduct Medal',abbr:'Ambulance LS&GC',year:1995,from:1995,to:9999,cat:'civil',status:'current',ord:92,
+ r:[['#f2f2f2',7],['#0f7a3d',3],['#f2f2f2',7],['#0f7a3d',66],['#f2f2f2',7],['#0f7a3d',3],['#f2f2f2',7]],rdesc:'绿色底，两侧白色边条中各夹一条窄绿条，宽 32 mm。',shape:'round',metal:'silver',
+ criteria:'英国救护车服务（NHS 及苏格兰救护车服务）临床人员完成 20 年模范服务；30 年、40 年加扣。',
+ hist:'1995-07-05 设立，2024 年 10 月修订皇家令状扩大适用岗位范围。',
+ src:'https://en.wikipedia.org/wiki/Ambulance_Service_(Emergency_Duties)_Long_Service_and_Good_Conduct_Medal'},
+// ---------- 补录：长期服役与效率奖章（义勇 / 预备役体系与民事、海岸警卫队） ----------
+{id:'erd',bar:'rosette',pn:'ERD',svc:['A'],rnk:['Off','Gen'],zh:'紧急预备队勋饰',en:'Emergency Reserve Decoration',abbr:'ERD',year:1952,from:1952,to:1967,cat:'service',status:'historical',ord:84.20,
+ r:[['#14146e',40],['#f2e600',20],['#14146e',40]],rdesc:'深蓝底，中央一条黄色宽条，宽 32 mm。',shape:'cross',metal:'gold',
+ cln:'每再满 6 年授一枚银扣（最多 4 枚）；仅佩绶带时以银玫瑰表示已获扣条。',
+ criteria:'陆军紧急预备队（Army Emergency Reserve）或陆军补充预备队（Army Supplementary Reserve）军官合格服役满 12 年者；战时双倍、行伍服役折半计算。',
+ hist:'1952-11-17 设立，1953 年首次颁发；1967 年组建地方与陆军志愿预备役（TAVR）后停授，由带 “T.& A.V.R.” 铭文的效率勋饰取代。佩戴顺序在香港纪律部队奖章之下、义勇军官勋饰之上。',
+ src:'https://en.wikipedia.org/wiki/Emergency_Reserve_Decoration'},
+
+{id:'vd',pn:'VD',svc:['A'],rnk:['Off','Gen'],zh:'义勇军官勋饰',en:"Volunteer Officers' Decoration",abbr:'VD',year:1892,from:1892,to:1908,cat:'service',status:'historical',ord:84.21,
+ r:[['#0f3b26',100]],rdesc:'深绿（墨绿）色素面绶带，无条纹，宽 32 mm。',shape:'cross',metal:'gold',
+ criteria:'义勇部队（Volunteer Force）委任军官服役满 20 年且表现优异者；英国本土于 1908 年由本土防卫勋饰（TD）取代，部分王室属地延续至 1930 年。',
+ hist:'1892 年设立；1894 年另设「印度与殖民地义勇军官勋饰」。义勇部队并入本土防卫部队后本土停授。佩戴顺序在紧急预备队勋饰之下、义勇长期服役奖章之上。',
+ src:'https://en.wikipedia.org/wiki/Volunteer_Officers%27_Decoration'},
+
+{id:'vlsm',pn:'',svc:['A'],rnk:['Pvt','NCO'],zh:'义勇长期服役奖章',en:'Volunteer Long Service Medal',abbr:'Volunteer LSM',year:1894,from:1894,to:1908,cat:'service',status:'historical',ord:84.22,
+ r:[['#166b1f',100]],rdesc:'纯绿色素面绶带，无条纹，宽 32 mm。',shape:'round',metal:'silver',
+ criteria:'英国义勇部队其他军阶（以及曾在行伍中服役的军官）服役满 20 年者；1908 年义勇部队并入本土防卫部队后由本土防卫部队效率奖章（TFEM）取代。',
+ hist:'1894 年 6 月设立；获授义勇军官勋饰（VD）者须交还此章。1896 年另设印度与殖民地版。',
+ src:'https://en.wikipedia.org/wiki/Volunteer_Long_Service_Medal'},
+
+{id:'militia',pn:'',svc:['A'],rnk:['Pvt','NCO'],zh:'民兵长期服役奖章',en:'Militia Long Service Medal',abbr:'Militia LSM',year:1904,from:1904,to:1930,cat:'service',status:'historical',ord:84.23,
+ r:[['#7c8798',100]],rdesc:'石板灰蓝色素面绶带，织物呈横向罗纹，宽 32 mm。',shape:'round',metal:'silver',
+ criteria:'民兵（Militia）士兵与士官服役满 18 年并出席 15 次年度训练营者；正规军全职服役不计，其他兼职部队服役可计入，但授奖前须有 5 年民兵服役。',
+ hist:'1904 年爱德华七世陆军第 211 号命令设立；1906 年扩展至百慕大、马耳他等海外民兵。1908 年因民兵改制停授、1921 年恢复，1930 年由效率奖章（配 “Militia” 扣）取代。',
+ src:'https://en.wikipedia.org/wiki/Militia_Long_Service_Medal'},
+
+{id:'iylsm',pn:'',svc:['A'],rnk:['Pvt','NCO'],zh:'皇家义勇骑兵长期服役奖章',en:'Imperial Yeomanry Long Service Medal',abbr:'IY LSM',year:1904,from:1904,to:1908,cat:'service',status:'historical',ord:84.24,
+ r:[['#e6b64a',100]],rdesc:'浅黄色（金黄）素面绶带，宽 32 mm，带织物横罗纹。',shape:'round',metal:'silver',
+ criteria:'皇家义勇骑兵（Imperial Yeomanry）士兵与士官服役满 10 年并出席 10 次年度训练营者；此前在其他义勇或辅助部队的服役可计入，但授奖前 5 年须在义勇骑兵。',
+ hist:'1904 年陆军第 211 号命令设立，共授 1,674 枚；1908 年义勇骑兵并入本土防卫部队后由本土防卫部队效率奖章取代。佩戴顺序在民兵长期服役奖章之下、本土防卫勋饰之上。',
+ src:'https://en.wikipedia.org/wiki/Imperial_Yeomanry_Long_Service_Medal'},
+
+{id:'td',pn:'TD',svc:['A'],rnk:['Off','Gen'],zh:'本土防卫勋饰',en:'Territorial Decoration',abbr:'TD',year:1908,from:1908,to:1930,cat:'service',status:'historical',ord:84.25,
+ r:[['#0f6b1a',41],['#e8d21a',18],['#0f6b1a',41]],rdesc:'深绿底，中央一条黄色宽条（约占带宽 1/5），宽 32 mm。',shape:'cross',metal:'gold',
+ criteria:'本土防卫部队（Territorial Force）及后来的本土军（Territorial Army）委任军官服役满 20 年者；后减至 12 年，行伍服役折半、战时双倍计算。',
+ hist:'1908-09-29 设立，取代义勇军官勋饰；1930 年由效率勋饰取代，但本土军军官此后仍沿用 TD 后缀。佩戴顺序在皇家义勇骑兵长期服役奖章之下、本土防卫部队效率奖章之上。',
+ src:'https://en.wikipedia.org/wiki/Territorial_Decoration'},
+
+{id:'tfem',bar:'rosette',pn:'',svc:['A'],rnk:['Pvt','NCO'],zh:'本土防卫部队效率奖章',en:'Territorial Force Efficiency Medal',abbr:'TFEM',year:1908,from:1908,to:1921,cat:'service',status:'historical',ord:84.26,
+ r:[['#0a4a1e',38],['#e0c61a',24],['#0a4a1e',38]],rdesc:'深绿底，中央一条黄色宽条约占带宽 1/4，宽 32 mm。',shape:'round',metal:'silver',
+ cl:['每再满 12 年'],
+ cln:'每再满 12 年服役授一枚横条。',
+ criteria:'本土防卫部队其他军阶服役满 12 年并出席 12 次年度训练营者；此前在其他兼职部队的服役可计入，战时双倍计算。',
+ hist:'1908 年设立，1921 年本土防卫部队升格为本土军时由本土效率奖章（TEM）取代。',
+ src:'https://en.wikipedia.org/wiki/Territorial_Force_Efficiency_Medal'},
+
+{id:'ed',pn:'ED',svc:['A'],rnk:['Off','Gen'],zh:'效率勋饰',en:'Efficiency Decoration',abbr:'ED',year:1930,from:1930,to:1999,cat:'service',status:'historical',ord:84.27,
+ r:[['#1f4638',40],['#d9c268',19],['#1f4638',41]],rdesc:'暗绿底，中央一条较窄的暗黄条，宽 32 mm。',shape:'cross',metal:'gold',
+ criteria:'本土军及英帝国各辅助军事队的兼职委任军官服役满 20 年且表现优异者。',
+ hist:'1930 年设立，取代义勇军官勋饰、殖民地辅助部队军官勋饰与本土防卫勋饰；在英国于 1999-04-01 由志愿预备役服役奖章（VRSM）取代。本土军军官沿用 TD 后缀，辅助部队军官用 ED。',
+ src:'https://en.wikipedia.org/wiki/Efficiency_Decoration'},
+
+{id:'tem',pn:'',svc:['A'],rnk:['Pvt','NCO'],zh:'本土效率奖章',en:'Territorial Efficiency Medal',abbr:'TEM',year:1921,from:1921,to:1930,cat:'service',status:'historical',ord:84.28,
+ r:[['#c9a227',10],['#0f3b26',80],['#c9a227',10]],rdesc:'深绿底，两侧各一条窄黄边条，宽 32 mm。',shape:'round',metal:'silver',
+ criteria:'本土军其他军阶长期高效服役并出席年度训练营者，承袭本土防卫部队效率奖章的 12 年制。',
+ hist:'1921 年本土防卫部队升格为本土军时设立，1930 年由效率奖章（EM）取代。佩戴顺序在效率勋饰之下、效率奖章之上。',
+ src:'https://en.wikipedia.org/wiki/Territorial_Efficiency_Medal'},
+
+{id:'em',bar:'rosette',pn:'',svc:['A'],rnk:['Pvt','NCO'],zh:'效率奖章',en:'Efficiency Medal',abbr:'EM',year:1930,from:1930,to:1999,cat:'service',status:'historical',ord:84.29,
+ r:[['#e9d259',15],['#305549',71],['#e9d259',14]],rdesc:'灰绿底，两侧各一条黄色边条，宽 32 mm。',shape:'round',metal:'silver',
+ cl:['每再满 6 年'],
+ cln:'每再满 6 年加一枚扣条（clasp）。',
+ criteria:'民兵或本土军（及英帝国其他辅助军事队）的兼职准尉、士官与士兵高效服役满 12 年者；战时服役双倍计算。',
+ hist:'1930 年设立，吸收义勇长期服役奖章、殖民地辅助部队长期服役奖章、民兵长期服役奖章、特别预备队长服章与本土效率奖章等；在英国于 1999 年由 VRSM 取代。1967—1982 年的 TAVR 版另用蓝绿两色新绶带。',
+ src:'https://en.wikipedia.org/wiki/Efficiency_Medal'},
+
+{id:'aerem',pn:'',svc:['A'],rnk:['Pvt','NCO'],zh:'陆军紧急预备队效率奖章',en:'Army Emergency Reserve Efficiency Medal',abbr:'AEREM',year:1953,from:1953,to:1967,cat:'service',status:'historical',ord:84.30,
+ r:[['#0d0d4f',28],['#d9d000',11],['#0d0d4f',5],['#d9d000',11],['#0d0d4f',6],['#d9d000',11],['#0d0d4f',28]],rdesc:'深蓝底，中央三条等距的黄色细条，宽 32 mm。',shape:'round',metal:'silver',
+ criteria:'陆军紧急预备队与陆军补充预备队士官兵长期高效服役者；军官对应紧急预备队勋饰（ERD）。',
+ hist:'1953 年 9 月设立，其前身可追溯至 1924 年起的陆军补充预备队年资；1967 年组建 TAVR 后与 ERD 同时停授，由带 “T.& A.V.R.” 滚边的效率奖章取代。绶带为深蓝底三条黄细条，与 ERD 的蓝底黄中条不同。',
+ src:'https://en.wikipedia.org/wiki/Efficiency_Medal'},
+
+{id:'srs',pn:'',svc:['A'],rnk:['Pvt','NCO'],zh:'特别预备队长服与品行优良奖章',en:'Special Reserve Long Service and Good Conduct Medal',abbr:'SRS LS&GC',year:1908,from:1908,to:1930,cat:'service',status:'historical',ord:84.31,
+ r:[['#1c2440',38],['#f2f2f2',24],['#1c2440',38]],rdesc:'深蓝黑底，中央一条白色宽条约占带宽 1/4，宽 32 mm。',shape:'round',metal:'silver',
+ criteria:'特别预备队（Special Reserve）士兵与士官服役满 15 年并出席 15 次年度训练者（两个爱尔兰骑兵团为 10 年 / 10 次）；最后 5 年须在民兵或特别预备队，正规军服役不计。',
+ hist:'1908 年 6 月由爱德华七世设立，与本土防卫部队效率奖章不可兼得；共授 1,078 枚，1930 年由效率奖章取代。佩戴顺序在效率奖章之下、皇家海军预备队军官勋饰之上。',
+ src:'https://en.wikipedia.org/wiki/Special_Reserve_Long_Service_and_Good_Conduct_Medal'},
+
+{id:'rd',pn:'RD',svc:['N'],rnk:['Off','Gen'],zh:'皇家海军预备队军官勋饰',en:'Decoration for Officers of the Royal Naval Reserve',abbr:'RD',year:1908,from:1908,to:1999,cat:'service',status:'historical',ord:84.32,
+ r:[['#ffffff',12],['#1b3c4a',77],['#ffffff',12]],rdesc:'深蓝绿底，两侧各一条白色边条，宽 32 mm。',shape:'cross',metal:'gold',
+ criteria:'皇家海军预备队（RNR）军官服役满 15 年者。',
+ hist:'1908 年设立；在英国于 1999 年由志愿预备役服役奖章（VRSM）取代。佩戴顺序在特别预备队长服章之下、皇家海军志愿预备队军官勋饰之上。',
+ src:'https://en.wikipedia.org/wiki/Decoration_for_Officers_of_the_Royal_Naval_Reserve'},
+
+{id:'vrd',pn:'VRD',svc:['N'],rnk:['Off','Gen'],zh:'皇家海军志愿预备队军官勋饰',en:'Decoration for Officers of the Royal Naval Volunteer Reserve',abbr:'VRD',year:1908,from:1908,to:1999,cat:'service',status:'historical',ord:84.33,
+ r:[['#1b2456',30],['#c8102e',10],['#1f4553',20],['#c8102e',10],['#1b2456',30]],rdesc:'深蓝底，中央为深蓝绿区段，其两侧各一条红色条纹，宽 32 mm。',shape:'cross',metal:'gold',
+ criteria:'皇家海军志愿预备队（RNVR）兼职委任军官服役满 20 年且表现优异者。',
+ hist:'1908 年设立，1947 年前与义勇军官勋饰共用 VD 后缀，其后改用 VRD；1999 年由 VRSM 取代。佩戴顺序在皇家海军预备队军官勋饰之下、皇家海军志愿预备队长服章之上。',
+ src:'https://en.wikipedia.org/wiki/Decoration_for_Officers_of_the_Royal_Naval_Volunteer_Reserve'},
+
+{id:'rnrlsgc',pn:'',svc:['N'],rnk:['Pvt','NCO'],zh:'皇家海军预备队长期服役与品行优良奖章',en:'Royal Naval Reserve Long Service and Good Conduct Medal',abbr:'RNR LS&GC',year:1908,from:1908,to:1999,cat:'service',status:'historical',ord:84.34,
+ r:[['#160a70',22],['#c8102e',9],['#0a5a12',38],['#c8102e',9],['#1c0a6a',22]],rdesc:'深蓝底，中央一条绿色宽带，绿带两侧各一条红色窄条，宽 32 mm。',shape:'round',metal:'silver',
+ criteria:'皇家海军预备队（RNR）士官与士兵服役满 15 年且品行优良者。',
+ hist:'1908 年设立，属海军预备队长期服役奖章系列（同系列另有 RNVR、ASBR、RFR、RNWAR 各枚，要求 12 或 15 年）；1999 年由 VRSM 取代。',
+ src:'https://en.wikipedia.org/wiki/Reserve_Long_Service_and_Good_Conduct_Medal'},
+
+{id:'rnvrlsgc',pn:'',svc:['N'],rnk:['Pvt','NCO'],zh:'皇家海军志愿预备队长期服役与品行优良奖章',en:'Royal Naval Volunteer Reserve Long Service and Good Conduct Medal',abbr:'RNVR LS&GC',year:1908,from:1908,to:1999,cat:'service',status:'historical',ord:84.35,
+ r:[['#1b2456',20],['#c8102e',10],['#1f4553',40],['#c8102e',10],['#1b2456',20]],rdesc:'深蓝底，中央一条深蓝绿宽带，其两侧各一条红色条纹，宽 32 mm。',shape:'round',metal:'silver',
+ criteria:'皇家海军志愿预备队（RNVR）兼职士官与士兵服役满 12 年且品行优良者。',
+ hist:'1908 年设立，初名 RNVR Long Service Medal；亦可授予自治领与殖民地海军志愿预备队人员。1999 年由 VRSM 取代。',
+ src:'https://en.wikipedia.org/wiki/Royal_Naval_Volunteer_Reserve_Long_Service_and_Good_Conduct_Medal'},
+
+{id:'rfr',pn:'',svc:['N'],rnk:['Pvt','NCO'],zh:'皇家舰队预备队长期服役与品行优良奖章',en:'Royal Fleet Reserve Long Service and Good Conduct Medal',abbr:'RFR LS&GC',year:1909,from:1909,to:2000,cat:'service',status:'historical',ord:84.36,
+ r:[['#ffffff',12],['#bd1928',10],['#0a0a44',57],['#bd1928',10],['#ffffff',12]],rdesc:'深蓝底，两侧各一组白—红—白窄条，宽 32 mm。',shape:'round',metal:'silver',
+ criteria:'皇家舰队预备队（Royal Fleet Reserve）士官与士兵，现役与预备役合计服役满 15 年者。',
+ hist:'1908—1909 年间随海军预备队系列设立；2000-04-01 停授，以与陆、空两军的认可方式统一，改由 VRSM 覆盖。',
+ src:'https://en.wikipedia.org/wiki/Reserve_Long_Service_and_Good_Conduct_Medal'},
+
+{id:'asbr',pn:'',svc:['N','U'],rnk:['Pvt','NCO'],zh:'皇家海军辅助病床预备队长服与品行优良奖章',en:'Royal Naval Auxiliary Sick Berth Reserve Long Service and Good Conduct Medal',abbr:'ASBR LS&GC',year:1909,from:1909,to:1999,cat:'service',status:'historical',ord:84.37,
+ r:[['#d4d4d4',12],['#142629',32],['#d4d4d4',12],['#142629',33],['#d4d4d4',12]],rdesc:'白色与深蓝黑（近墨色）相间，中央一条白条，宽 32 mm。',shape:'round',metal:'silver',
+ criteria:'皇家海军辅助病床预备队（RN Auxiliary Sick Berth Reserve）士官与士兵服役满 12 年且品行优良者。',
+ hist:'1908—1909 年间设立，属海军预备队长期服役奖章系列，1999 年由 VRSM 取代。',
+ src:'https://en.wikipedia.org/wiki/Reserve_Long_Service_and_Good_Conduct_Medal'},
+
+{id:'rnas',bar:'rosette',pn:'',svc:['N'],rnk:['Pvt','NCO','Off','Gen','Civ'],zh:'皇家海军辅助勤务队长期服役奖章',en:'Royal Naval Auxiliary Service Long Service Medal',abbr:'RNAS LSM',year:1965,from:1965,to:1999,cat:'service',status:'historical',ord:84.38,
+ r:[['#ffffff',8],['#001a1a',6],['#ffffff',7],['#010034',60],['#ffffff',7],['#001a1a',6],['#ffffff',8]],rdesc:'深蓝底，两侧各一组白—墨绿—白窄条，宽 32 mm。',shape:'round',metal:'silver',
+ cl:['每再满 12 年'],
+ cln:'每再满 12 年授一枚横条。',
+ criteria:'皇家海军辅助勤务队（Royal Naval Auxiliary Service）成员服役满 12 年者。',
+ hist:'1965 年 7 月设立；1999 年由志愿预备役服役奖章（VRSM）取代。佩戴顺序在海军无线预备队长服章之下、空军效率奖章之上。',
+ src:'https://en.wikipedia.org/wiki/Royal_Naval_Auxiliary_Service_Long_Service_Medal'},
+
+{id:'ae',bar:'rosette',pn:'AE',svc:['F'],rnk:['Pvt','NCO','Off','Gen'],zh:'空军效率奖章',en:'Air Efficiency Award',abbr:'AE',year:1942,from:1942,to:1999,cat:'service',status:'historical',ord:84.39,
+ r:[['#253322',35],['#7fa3a3',10],['#253322',10],['#7fa3a3',10],['#253322',35]],rdesc:'暗橄榄绿底，中央两条淡蓝灰窄条，宽 32 mm。',shape:'round',metal:'silver',
+ cl:['每再满 10 年'],
+ cln:'每再满 10 年授一枚横条。',
+ criteria:'皇家辅助空军（及自治领领土空军、空军预备役）兼职军官、空勤与地勤人员服役满 10 年者。',
+ hist:'1942 年设立；1999-04-01 在英国由 VRSM 取代（新西兰沿用至 1975 年后自有体系）。佩戴顺序在皇家海军辅助勤务队长服章之下、志愿预备役服役奖章之上。',
+ src:'https://en.wikipedia.org/wiki/Air_Efficiency_Award'},
+
+{id:'udr',bar:'rosette',pn:'UD',svc:['A'],rnk:['Pvt','NCO','Off','Gen'],zh:'阿尔斯特防卫团奖章',en:'Ulster Defence Regiment Medal',abbr:'UDR Medal',year:1982,from:1982,to:1992,cat:'service',status:'historical',ord:84.65,
+ r:[['#12402a',40],['#c32031',3],['#d9c400',14],['#c32031',3],['#12402a',40]],rdesc:'深绿底，中央一条黄色宽带，黄带两侧各一条细红边，宽 32 mm。',shape:'round',metal:'silver',
+ cl:['每再满 6 年'],
+ cln:'每再满 6 年授一枚横条。',
+ criteria:'阿尔斯特防卫团（Ulster Defence Regiment）兼职成员服役满 12 年且表现优良者；全职成员另授「长期服役与品行优良奖章（UDR）」。',
+ hist:'1982 年设立，1992 年由北爱尔兰本土服役奖章取代；获授军官可用后缀 UD。佩戴顺序在志愿预备役服役奖章之下、北爱尔兰本土服役奖章之上。',
+ src:'https://en.wikipedia.org/wiki/Ulster_Defence_Regiment_Medal'},
+
+{id:'nihsm',bar:'rosette',pn:'',svc:['A'],rnk:['Pvt','NCO','Off','Gen'],zh:'北爱尔兰本土服役奖章',en:'Northern Ireland Home Service Medal',abbr:'NIHSM',year:1992,from:1992,to:9999,cat:'service',status:'current',ord:84.70,
+ r:[['#12402a',34],['#2a34a8',31],['#12402a',34]],rdesc:'深绿底，中央一条宝蓝色宽带，宽 32 mm。',shape:'round',metal:'silver',
+ cl:['每再满 6 年'],
+ cln:'每再满 6 年授一枚横条。',
+ criteria:'阿尔斯特防卫团及其后继皇家爱尔兰团（Royal Irish Regiment）兼职成员服役满 12 年者。',
+ hist:'1992 年设立，接替阿尔斯特防卫团奖章；佩戴顺序在该团奖章之下。',
+ src:'https://en.wikipedia.org/wiki/Northern_Ireland_Home_Service_Medal'},
+
+{id:'hmcg',bar:'rosette',pn:'',svc:['C'],rnk:['Civ'],zh:'皇家海岸警卫队长期服役与品行优良奖章',en:'H.M. Coastguard Long Service and Good Conduct Medal',abbr:'Coastguard LS&GC',year:1911,from:1911,to:9999,cat:'civil',status:'current',ord:90.6,
+ r:[['#cf101a',12],['#71c6f9',8],['#cf101a',15],['#71c6f9',30],['#cf101a',15],['#71c6f9',8],['#cf101a',12]],rdesc:'红底，中央一条天蓝宽带，两侧各一条天蓝窄条（2012 年起的现行绶带）；此前为红底中央一条宽天蓝条。',shape:'round',metal:'silver',
+ cl:['LONG SERVICE'],
+ cln:'每再满 10 年加一枚刻有 “LONG SERVICE” 的横条；仅佩绶带时以银玫瑰表示。',
+ criteria:'皇家海岸警卫队、海岸警卫队救援服务、马恩岛海岸警卫队及辅助海岸警卫队成员，全职或兼职服役满 20 年者。',
+ hist:'1911 年由贸易部设立，初名 Board of Trade Rocket Apparatus Long Service Medal；1954 年改称 Coast Life Saving Corps LS Medal，1997 年称 Coastguard Auxiliary LS Medal，2012 年扩及正规海岸警卫队军官并改为现名。佩戴顺序在特别警队长服章之上、皇家观察团奖章之下。',
+ src:'https://en.wikipedia.org/wiki/H.M._Coastguard_Long_Service_and_Good_Conduct_Medal'},
+
+{id:'roc',bar:'rosette',pn:'',svc:['C'],rnk:['Civ'],zh:'皇家观察团奖章',en:'Royal Observer Corps Medal',abbr:'ROC Medal',year:1950,from:1950,to:1995,cat:'civil',status:'historical',ord:91.2,
+ r:[['#a8d2e8',25],['#2f3a6e',11],['#e6d7b8',28],['#2f3a6e',11],['#a8d2e8',25]],rdesc:'浅天蓝底，中央一条米黄色宽带，两侧各一条深蓝条，宽 32 mm。',shape:'round',metal:'silver',
+ cl:['每再满 12 年'],
+ cln:'每再满 12 年授一枚横条。',
+ criteria:'皇家观察团（Royal Observer Corps）成员服役满 12 年者。',
+ hist:'1950 年由乔治六世设立，授予至 1995 年 12 月皇家观察团解散为止。佩戴顺序在民防奖章之上。',
+ src:'https://en.wikipedia.org/wiki/Royal_Observer_Corps_Medal'},
+
+{id:'rfa',pn:'',svc:['M'],rnk:['Pvt','NCO','Off','Gen','Civ'],zh:'皇家舰队辅助队服役奖章',en:'Royal Fleet Auxiliary Service Medal',abbr:'RFA Service Medal',year:2001,from:2001,to:9999,cat:'service',status:'current',ord:92.2,
+ r:[['#5b2e7e',7],['#cea44f',6],['#275872',6],['#2366b0',61],['#275872',6],['#cea44f',6],['#5b2e7e',7]],rdesc:'亮蓝底，两侧依次为深青蓝窄条、浅棕黄条与紫色边条，宽 32 mm。',shape:'round',metal:'silver',
+ criteria:'皇家舰队辅助队（RFA）军官、军士与水兵服役满 20 年者；RFA 船员属平民身份，故不适用皇家海军长期服役奖章。',
+ hist:'2001 年颁布皇家令状设立，2003 年首次颁发，首批约 400 人符合资格。佩戴顺序在救护车服务（紧急勤务）长服章之下、监狱系统（执勤）长服章之上。',
+ src:'https://en.wikipedia.org/wiki/Royal_Fleet_Auxiliary_Service_Medal'},
+
+{id:'prisonop',pn:'',svc:['C'],rnk:['Civ'],zh:'监狱系统（执勤）长期服役与品行优良奖章',en:'Prison Services (Operational Duties) Long Service and Good Conduct Medal',abbr:'Prison LS&GC',year:2010,from:2010,to:9999,cat:'civil',status:'current',ord:92.4,
+ r:[['#dcdcdc',8],['#353535',8],['#dcdcdc',8],['#353535',51],['#dcdcdc',8],['#353535',8],['#dcdcdc',8]],rdesc:'浅灰底与黑条相间：中央一条宽黑条，两侧各隔一条浅灰条再夹一黑条，最外为浅灰边。',shape:'round',metal:'silver',
+ criteria:'英国各监狱系统（英格兰与威尔士、苏格兰、北爱尔兰及皇家属地）执勤人员服役满 20 年者；不设扣条。',
+ hist:'2010-12-17 皇家令状设立，适用于一线执勤岗位。佩戴顺序在皇家舰队辅助队服役奖章之下、国家犯罪调查局长服章之上。',
+ src:'https://en.wikipedia.org/wiki/Prison_Services_(Operational_Duties)_Long_Service_and_Good_Conduct_Medal'},
+
+{id:'nca',pn:'',svc:['P'],rnk:['Civ'],zh:'国家犯罪调查局长期服役与品行优良奖章',en:'National Crime Agency Long Service and Good Conduct Medal',abbr:'NCA LS&GC',year:2017,from:2017,to:9999,cat:'civil',status:'current',ord:92.6,
+ r:[['#e6e6e6',8],['#f2e21a',8],['#e6e6e6',8],['#004080',54],['#e6e6e6',8],['#f2e21a',8],['#e6e6e6',7]],rdesc:'深蓝底，两侧各一组灰—黄—灰窄条，宽 32 mm。',shape:'round',metal:'silver',
+ criteria:'国家犯罪调查局（NCA）全职警官累计服役满 20 年者；HMRC、SOCA、NCIS、NCS 等前身机构年资可合并计算。不设扣条。',
+ hist:'2017 年 3 月设立。',
+ src:'https://en.wikipedia.org/wiki/National_Crime_Agency_Long_Service_and_Good_Conduct_Medal'},
+
+{id:'ruc',pn:'',svc:['P'],rnk:['Civ'],zh:'皇家阿尔斯特警察服务奖章',en:'Royal Ulster Constabulary Service Medal',abbr:'RUC Service Medal',year:1982,from:1982,to:2001,cat:'civil',status:'historical',ord:92.8,
+ r:[['#8fd095',30],['#3f5145',13],['#2c2c2c',13],['#c52e4d',13],['#8fd095',30]],rdesc:'浅绿底，中央区段（约占带宽 2/5）由暗绿、黑、暗红三段并列组成。',shape:'round',metal:'silver',
+ criteria:'皇家阿尔斯特警察（RUC）及其预备队（RUC Reserve）成员；1982 年设立、1985 年首次颁发，2001 年 11 月改组建制为北爱尔兰警察局（PSNI）后停授。',
+ hist:'表彰在北爱尔兰「动乱」期间执勤的警员；2001-11-04 RUC 依帕滕报告改名为 PSNI。',
+ src:'https://en.wikipedia.org/wiki/Royal_Ulster_Constabulary_Service_Medal'},
+
+{id:'niprison',pn:'',svc:['C'],rnk:['Civ'],zh:'北爱尔兰监狱署奖章',en:'Northern Ireland Prison Service Medal',abbr:'NI Prison Medal',year:2002,from:2002,to:9999,cat:'civil',status:'current',ord:93.0,
+ r:[['#559b77',20],['#171d57',22],['#bddeef',17],['#171d57',22],['#559b77',20]],rdesc:'灰绿底，内侧各一条深蓝条，中央一条浅天蓝条，宽 32 mm。',shape:'round',metal:'silver',
+ criteria:'北爱尔兰监狱署人员（狱警、警监及部分非执勤人员）服役满 5 年者；不设扣条。',
+ hist:'2002-01-15 皇家令状设立，表彰「动乱」期间于北爱监狱系统服役者——其间有 28 名狱方人员被谋杀、多人受伤或被迫迁居。',
+ src:'https://en.wikipedia.org/wiki/Northern_Ireland_Prison_Service_Medal'},
+
+{id:'jerhp',bar:'rosette',pn:'',svc:['P'],rnk:['Civ'],zh:'泽西名誉警察长期服役与品行优良奖章',en:'Jersey Honorary Police Long Service and Good Conduct Medal',abbr:'Jersey HP LS&GC',year:2014,from:2014,to:9999,cat:'civil',status:'current',ord:93.2,
+ r:[['#dcdcdc',6],['#1d316e',6],['#d59005',6],['#cf1611',67],['#d59005',6],['#1d316e',6],['#dcdcdc',6]],rdesc:'红底，两侧各一组白—深蓝—金黄细条，宽 32 mm。',shape:'round',metal:'silver',
+ cl:['每再满 9 年'],
+ cln:'每再满 9 年授一枚横条。',
+ criteria:'泽西岛各教区名誉警察（Honorary Police）服役满 12 年且品行优良者；须在 2012-01-01 之后仍在服役。',
+ hist:'2014-12-01 皇家令状设立，可与英国其他勋章同时佩戴；服务可跨教区、跨职务累计。',
+ src:'https://en.wikipedia.org/wiki/Jersey_Honorary_Police_Long_Service_and_Good_Conduct_Medal'},
+
+{id:'vms',bar:'rosette',pn:'',svc:['C'],rnk:['Civ'],zh:'志愿医疗服务奖章',en:'Voluntary Medical Service Medal',abbr:'VMS Medal',year:1932,from:1932,to:9999,cat:'civil',status:'current',ord:93.4,
+ r:[['#7a1418',9],['#c07825',20],['#7a1418',16],['#a89e90',11],['#7a1418',16],['#c07825',20],['#7a1418',9]],rdesc:'暗红底，两侧各一条橙黄宽带，中央一条灰白条，宽 32 mm。',shape:'round',metal:'silver',
+ cl:['每再满 5 年'],
+ cln:'每再满 5 年授一枚横条。',
+ criteria:'英国红十字会或圣安德鲁急救组织（St Andrew\u2019s First Aid）志愿者服务满 15 年者。',
+ hist:'1932 年设立；现由圣安德鲁急救组织颁发，英国红十字会系统此后另设自有奖项。',
+ src:'https://en.wikipedia.org/wiki/Voluntary_Medical_Service_Medal'},
+
+{id:'wrvs',bar:'rosette',pn:'',svc:['C'],rnk:['Civ'],zh:'皇家妇女志愿服务奖章',en:"Women's Royal Voluntary Service Medal",abbr:'WRVS Medal',year:1961,from:1961,to:9999,cat:'civil',status:'current',ord:93.6,
+ r:[['#c30133',16],['#f0f2f1',9],['#0d640d',50],['#e1e3de',10],['#c2002f',15]],rdesc:'绿色底，两侧各一组红—白窄条，宽 32 mm。',shape:'round',metal:'silver',
+ cl:['每再满 12 年'],
+ cln:'每再满 12 年授一枚横条。',
+ criteria:'皇家志愿服务组织（原妇女志愿救援队 WRVS，今 Royal Voluntary Service）志愿者服务满 15 年者。',
+ hist:'1961 年设立，初名 Women\u2019s Voluntary Service Medal；1966 年女王授予 “Royal” 前缀后改为现名。',
+ src:'https://en.wikipedia.org/wiki/Women%27s_Royal_Voluntary_Service_Medal'},
+
+{id:'osmber',pn:'',svc:['A'],rnk:['Pvt','NCO','Off','Gen'],zh:'作战服役奖章（百慕大）',en:'Operational Service Medal (Bermuda)',abbr:'OSM Bermuda',year:2024,from:1965,to:9999,cat:'campaign',status:'current',ord:69.75,
+ r:[['#1e2d49',25],['#a02a22',20],['#5879a6',10],['#a02a22',20],['#1e2d49',25]],rdesc:'深蓝底，两侧各一条宽红条，中央一条浅蓝条，宽 32 mm。',shape:'round',metal:'silver',
+ criteria:'皇家百慕大军团（Royal Bermuda Regiment）成员，参加经百慕大总督批准动员的指定行动者；追认至 1965 年 9 月该团成立之时。',
+ hist:'2024 年 11 月由百慕大政府宣布设立，是英国海外领土自行颁发的作战服役奖章，须经总督批准并列入合格行动清单。',
+ src:'https://en.wikipedia.org/wiki/Operational_Service_Medal_(Bermuda)'},
+];
+
+/* 资格档案标签：军种/身份 与 军衔 */
+const SERVICE_GROUPS=[
+  {name:'军中',items:[
+    {id:'A',name:'陆军',en:'Army'},
+    {id:'N',name:'皇家海军',en:'Royal Navy'},
+    {id:'F',name:'皇家空军',en:'RAF'},
+    {id:'H',name:'本土防卫军',en:'Home Guard'},
+    {id:'M',name:'商船队',en:'Merchant Navy'}
+  ]},
+  {name:'非军中 / 民事',items:[
+    {id:'C',name:'平民',en:'Civilian'},
+    {id:'P',name:'警察',en:'Police'},
+    {id:'S',name:'消防',en:'Fire Service'},
+    {id:'U',name:'护理',en:'Nursing'}
+  ]}
+];
+const SERVICE_NAME=Object.fromEntries(SERVICE_GROUPS.flatMap(g=>g.items).map(x=>[x.id,x.name]));
+const RANK_TAGS=[
+  {id:'Pvt',name:'士兵',en:'Other Ranks'},
+  {id:'NCO',name:'士官 / 准尉',en:'NCO / WO'},
+  {id:'Off',name:'军官',en:'Officer'},
+  {id:'Gen',name:'将军 / 将官',en:'General / Flag'},
+  {id:'Civ',name:'无军衔（平民）',en:'Civilian'}
+];
+const RANK_NAME=Object.fromEntries(RANK_TAGS.map(x=>[x.id,x.name]));
+
+/* 具体军衔称谓库：按「军种 × 军衔档位」联动，中英对照 */
+const ARMY_RANKS={
+  Pvt:['列兵 Private'],
+  NCO:['代理下士 Lance Corporal','下士 Corporal','中士 Sergeant','上士 Staff Sergeant','准尉二级 Warrant Officer Class 2','准尉一级 Warrant Officer Class 1'],
+  Off:['少尉 Second Lieutenant','中尉 Lieutenant','上尉 Captain','少校 Major','中校 Lieutenant Colonel','上校 Colonel'],
+  Gen:['准将 Brigadier','少将 Major-General','中将 Lieutenant-General','上将 General','元帅 Field Marshal']
+};
+const NAVY_RANKS={
+  Pvt:['新兵 Ordinary Seaman','一等水兵 Able Seaman'],
+  NCO:['水兵长 Leading Seaman','下士 Petty Officer','上士 Chief Petty Officer','准尉 Warrant Officer'],
+  Off:['见习军官 Midshipman','少尉 Sub-Lieutenant','中尉 Lieutenant','少校 Lieutenant Commander','中校 Commander','上校 Captain'],
+  Gen:['准将 Commodore','少将 Rear-Admiral','中将 Vice-Admiral','上将 Admiral','元帅 Admiral of the Fleet']
+};
+const RAF_RANKS={
+  Pvt:['列兵 Aircraftman','上等列兵 Leading Aircraftman'],
+  NCO:['下士 Corporal','中士 Sergeant','上士 Flight Sergeant','技术军士 Chief Technician','准尉 Warrant Officer'],
+  Off:['少尉 Pilot Officer','中尉 Flying Officer','上尉 Flight Lieutenant','少校 Squadron Leader','中校 Wing Commander','上校 Group Captain'],
+  Gen:['准将 Air Commodore','少将 Air Vice-Marshal','中将 Air Marshal','上将 Air Chief Marshal','元帅 Marshal of the RAF']
+};
+const MN_RANKS={
+  Pvt:['甲板见习生 Deck Boy','普通水手 Ordinary Seaman','熟练水手 Able Seaman'],
+  NCO:['水手长 Boatswain','事务长 Chief Steward'],
+  Off:['三副 Third Officer','二副 Second Officer','大副 Chief Officer','船长 Master'],
+  Gen:['船长 Master']
+};
+const CIVIL_RANKS={
+  C:{Civ:['无军衔（平民）'],Pvt:['无军衔（平民）'],NCO:['无军衔（平民）'],Off:['无军衔（平民）'],Gen:['无军衔（平民）']},
+  P:{Civ:['警员 Constable','警长 Sergeant','督察 Inspector','总督察 Chief Inspector','警司 Superintendent','总警司 Chief Superintendent']},
+  S:{Civ:['消防员 Firefighter','班长 Leading Firefighter','副站长 Sub-Officer','站长 Station Officer']},
+  U:{Civ:['护士 Staff Nurse','护士长 Charge Nurse','总护士长 Matron']}
+};
+const RANK_BOOK={
+  A:ARMY_RANKS,
+  H:{Pvt:ARMY_RANKS.Pvt,NCO:ARMY_RANKS.NCO,Off:ARMY_RANKS.Off,Gen:['准将 Brigadier']},
+  N:NAVY_RANKS,
+  F:RAF_RANKS,
+  M:MN_RANKS,
+  ...CIVIL_RANKS
+};
+function rankOptions(svc,rnk){
+  const book=RANK_BOOK[svc]||{};
+  return (book[rnk]||book.Civ||['无军衔（平民）']).slice();
+}
+
+
+/* =========================================================
+   渲染工具
+   ========================================================= */
+/* 规范佩戴顺位：按 ord 的相对次序重排为连续整数，避免新增勋章产生小数位 */
+MEDALS.slice().sort((a,b)=>a.ord-b.ord).forEach((m,i)=>{m.ord=i+1;});
+const BY_ID = Object.fromEntries(MEDALS.map(m=>[m.id,m]));
+
+/* VC / GC 官方略勋素材（取自 Wikimedia Commons 官方 SVG 的抠图与绶带纹理，透明底 PNG 以 data URI 内嵌） */
+const RIBBON_IMG={vc:'data:image/png;base64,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',gc:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbQAAAB4CAIAAAAVC5BqAAAFGUlEQVR42u3d3W4U2RlA0V3VHUIYjMFiZiDzTnn/RyATZH5nAMvdJxflajoGX+EJAtYSEvKVrVZrq07VV+dM9a96VvsAqJrrybaqXe1q8pEAP7xRm2pbo6a6J44ANeqixvboMlIcAcby37Y29aROxRGgRr2qzXLleKfuiiNAjXpX+yWO+9qLI0CNZXpnieOmtuIIsD6t3m1rXy/qnTgC1Kg/6nQZ5XlTH8QRYB3leWBZDXAtjrvWe467uhRHgOM4zvW4TsQRYL3TOC+r6ZM6E0eA9Q2ZnWU1wOeX1XkgA3AUx6s5x1FvbTwBsMbxbd1dhsD/U6/EEWCdc/zNshrgWhzNOQLcHMep7tsJHGCN4581LUPgP5tzBFjjeG7OEeDGZXU1G+UBWOM4H3YCv6wLcQSoUZfLu9W7elbn4ghQoz7Uk+36w/CRABx6KI4AN8ZxW3csqwGOn1Zv6mk9EkeAGvXicOU4rf8AmGrMPgaAT22PSunKEeBjHPf1vN6II8C68cTj7TrxOMQRYN3sdhweyHi3GqDDleL26Ge4dZOvFt9gHFviONcvderKEaBGvVo2npjqbv0kjtzmFeM0xpjcy+bbjOOHw5Zl+9r5EnOb3y+Lab7hOO5b7zk6fRDgEMfNckzCvl7Z7BZgjePbOtmudx/fiSNfaJq+8mp6mqZhPc8txPGi7ltWc3vfqfGj/wF8L3H8eMCW0wcBrsdxrkd1Io4ANerNYc7xYZ2JI8Dx02rLaoDPLKurTW3EEeD4ynHZvMzTaoDWJN5ZhsB/r5fiCLDOOf5zWVbPltUAaxznjuYcbTwB0PEDmanu1T1xBFgfyEyHzW7NOQIscTw/7Oe47F8mjgBjOSnBudUAn2EncIBrV4775Z7jrv5d5+IIsJ4h8+vhytE9R4DDlWOzTwLgU4c3ZGZXjgDHb8hs6mk9EkeAGvVieSCTd6sB/vfKcWyPfgbgKoZLHCf3HAHWOE7LleO+ntdbcQRYN7s9O+wE7g0ZgNYh8EfOkAG4FsdN3q0G+CSO+yWOy36OD8QRoEa9rvmwE/iJOALUqMvlaNacIQNwFMerM2SqjXOrAdY4bpYrx1EvXTkCrHF8U/eXIfAX9Yc4AtSoi7pnWQ1wLY4f7znu6lIc+ULTNI0xvuJvr6/4+/kO4zjVad0XR770OzV+9D+A7yWOb5f9HOc6qzNx5BtP8/Ad5pbieH4852hZzTe6lnfNyF+1rM5O4PwVzfq/BGtUY/jqcrtfqrn2y5zje6M83PYi93v7RfxIcXxff1vmHH+vl+IIsM45Pj2cITOJI8DBdi3lXhwBaiz3spc5x7/XPXEEWA/Yuppz/NWcI8Aax3PnVgN8Gseq2ScB8KnDAxlXjgAdP5DZmXMEOIrju/pluXK8rAtxBFgP2LpaVk+GwAFWkzgC3BjHTT2tU3EEqFGval6uHLd1RxwBatR22bKs2nu3GmCN4771nqPTBwEOcdwsxyTs69xmtwBrHP+sh9v1qC1zjgCtm92eWlYDXIvjxwO2nD4IcD2Oc/1cD8QRoEa9XuYcp7pfD8URYB3l2VlWA3x+WZ0HMgBHcbyacxz1phJHgDWJ/1iGwJ/Xa3EEWOccf7OsBrgWR3OOADfHcaqT+kkcAWose00sQ+CP60wcAWrUuTlHgBuX1dVcszgC1Kj5sBP4Rb0XR4B1lGe7rV09q5fiCFCj3tfT7fqzM2QAljjWOsqzbAsujgDLu9XT4Q0ZZQRYzNV/AXfKixF+tFF7AAAAAElFTkSuQmCC'};
+const EMBLEM={vc:{cross:'data:image/png;base64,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'},gc:{cross:'data:image/png;base64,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'}};
+function ribbonBg(m){
+  const im=(m&&!m.custom)?RIBBON_IMG[m.id]:null;
+  return im?`url('${im}') center/100% 100% no-repeat`:ribbonCss(m.r);
+}
+const $ = s=>document.querySelector(s);
+const $$ = s=>Array.from(document.querySelectorAll(s));
+let svgUid = 0;
+let toastTimer = null;
+
+function toast(msg){
+  const t=$('#toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),2200);
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function parts(r){return (Array.isArray(r)?r:[]).map(v=>Array.isArray(v)?v:[v,1]);}
+function stopsCss(r){
+  const p=parts(r), total=p.reduce((s,x)=>s+x[1],0);
+  let acc=0;
+  return p.map(([c,w])=>{const a=acc/total*100,b=(acc+w)/total*100;acc+=w;return `${c} ${a.toFixed(2)}% ${b.toFixed(2)}%`;}).join(',');
+}
+function ribbonCss(r){
+  if(!r) return '#888';
+  if(r.grad) return `linear-gradient(90deg, ${r.grad.join(', ')})`;
+  if(r.diag){
+    const a=Array.isArray(r.diag)?r.diag:[r.diag], px=r.narrow?3.5:10;
+    return `repeating-linear-gradient(45deg, ${a.map((c,i)=>`${c} ${i*px}px ${(i+1)*px}px`).join(', ')})`;
+  }
+  return `linear-gradient(90deg, ${stopsCss(r)})`;
+}
+function ribbonSvg(r,x,y,w,h){
+  const uid=++svgUid;
+  if(r.grad){
+    const gid='rg'+uid;
+    return `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="0">${r.grad.map((c,i)=>`<stop offset="${(i/(r.grad.length-1)*100).toFixed(1)}%" stop-color="${c}"/>`).join('')}</linearGradient></defs>`+
+      `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${gid})"/>`;
+  }
+  if(r.diag){
+    const pid='rp'+uid, a=Array.isArray(r.diag)?r.diag:[r.diag], px=r.narrow?3.5:10, pw=a.length*px;
+    return `<defs><pattern id="${pid}" width="${pw}" height="${pw}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">`+
+      a.map((c,i)=>`<rect x="${i*px}" y="0" width="${px}" height="${pw}" fill="${c}"/>`).join('')+`</pattern></defs>`+
+      `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${pid})"/>`;
+  }
+  const p=parts(r), total=p.reduce((s,v)=>s+v[1],0);
+  let cx=x;
+  return p.map(([c,wt])=>{const ww=w*wt/total;const s=`<rect x="${cx.toFixed(2)}" y="${y}" width="${(ww+.35).toFixed(2)}" height="${h}" fill="${c}"/>`;cx+=ww;return s;}).join('');
+}
+/* =========================================================
+   状态与持久化
+   ========================================================= */
+const LS_KEY='british_honours_studio_v4';
+const state={
+  svc:'A', rnk:'NCO', lastMilRank:'NCO', rankSel:'', year:'', showLocked:true,
+  items:[], name:'', gender:'M', showAbbr:false, showNames:true, perRow:6,
+  search:'', cat:'all', sort:'order', onlyCurrent:false, onlyAdded:false,
+  customStripes:['#b4182b','#f6f3e9','#122c70'],
+  saved:[]
+};
+let dragIndex=-1;
+
+/* 橡叶与玫瑰互斥：兼容旧存档/分享链接中同时存在的饰物 */
+function normalizeItem(it){
+  if(it&&!it.custom&&(it.oak||it.clasp)&&+it.rosette>0)it.rosette=0;
+  return it;
+}
+/* 互斥勋章（如大英帝国勋位民事 / 军事）：同一份略勋中只保留先出现的一枚 */
+function normalizeList(items){
+  const seen=new Set();
+  return (items||[]).filter(it=>{
+    const m=!it.custom&&BY_ID[it.id];
+    if(!m)return true;
+    const key=m.excl?[it.id,m.excl].sort().join('|'):null;
+    if(!key)return true;
+    if(seen.has(key))return false;
+    seen.add(key);return true;
+  }).map(normalizeItem);
+}
+function itemData(it){
+  if(it.custom) return {zh:it.customData.name,en:it.customData.en||'Custom Award',abbr:it.customData.abbr||'—',
+    r:it.customData.r||['#888'],ord:999,custom:true,pn:'',grades:null,
+    rdesc:'用户自定义绶带配色',year:'—',cat:'custom',status:'current',criteria:'DIY 自定义虚拟勋章，用于设定或收藏展示。',
+    hist:'由略勋工坊的自定义绶带编辑器创建，不属于英国官方荣誉体系。',src:''};
+  return BY_ID[it.id]||null;
+}
+function persist(){
+  try{localStorage.setItem(LS_KEY,JSON.stringify({
+    svc:state.svc,rnk:state.rnk,lastMilRank:state.lastMilRank,rankSel:state.rankSel,year:state.year,showLocked:state.showLocked,
+    items:state.items,name:state.name,gender:state.gender,
+    showAbbr:state.showAbbr,showNames:state.showNames,perRow:state.perRow,
+    saved:state.saved,customStripes:state.customStripes
+  }));}catch(e){}
+}
+function restore(){
+  try{
+    const raw=localStorage.getItem(LS_KEY);
+    if(raw){const d=JSON.parse(raw);Object.assign(state,d);}
+  }catch(e){}
+  if(state.gender!=='F')state.gender='M';
+  if(!SERVICE_NAME[state.svc])state.svc='A';
+  if(!RANK_NAME[state.rnk])state.rnk='NCO';
+  if(!RANK_NAME[state.lastMilRank]||state.lastMilRank==='Civ')state.lastMilRank='NCO';
+  state.items=normalizeList(state.items);
+  const opts=rankOptions(state.svc,state.rnk);
+  if(!opts.includes(state.rankSel))state.rankSel=opts[0];
+}
+function readHash(){
+  try{
+    const h=location.hash.slice(1);
+    if(!h.startsWith('s='))return;
+    const d=JSON.parse(decodeURIComponent(escape(atob(h.slice(2)))));
+    if(Array.isArray(d.items)) state.items=normalizeList(d.items);
+    if(d.name!==undefined)state.name=d.name;
+    if(d.gender==='F'||d.gender==='M')state.gender=d.gender;
+    if(d.year!==undefined)state.year=String(d.year);
+    if(SERVICE_NAME[d.svc])state.svc=d.svc;
+    if(RANK_NAME[d.rnk])state.rnk=d.rnk;
+    if(typeof d.rankSel==='string')state.rankSel=d.rankSel;
+  }catch(e){}
+}
+
+/* 军衔下拉与自动姓名后缀（post-nominal letters） */
+function renderRankSelect(){
+  const opts=rankOptions(state.svc,state.rnk);
+  if(!opts.includes(state.rankSel))state.rankSel=opts[0];
+  const sel=$('#rankSelect');
+  sel.innerHTML=opts.map(o=>`<option value="${esc(o)}">${esc(o)}</option>`).join('');
+  sel.value=state.rankSel;
+  sel.title=SERVICE_NAME[state.svc]+' · '+RANK_NAME[state.rnk];
+}
+function itemPostNom(it){
+  const m=itemData(it);
+  if(!m||m.custom)return '';
+  if(m.grades&&m.grades.includes(it.grade))return it.grade;
+  return m.pn||'';
+}
+function postNominals(){
+  return state.items
+    .map(it=>({pn:itemPostNom(it),ord:itemData(it)?.ord??999}))
+    .filter(x=>x.pn)
+    .sort((a,b)=>a.ord-b.ord)
+    .map(x=>x.pn);
+}
+function rankEn(s){
+  if(!s)return '';
+  const i=s.indexOf(' ');
+  return i<0?'':s.slice(i+1).trim();
+}
+/* 姓名前称谓（pre-nominal）：骑士级勋位与骑士学士自动加 Sir / Dame，女士勋级自动加 Lady */
+const KNIGHT_GRADES=/^(GCB|KCB|DCB|GCMG|KCMG|DCMG|GCVO|KCVO|DCVO|GBE|KBE|DBE|KG|LG|KT|LT|KP|GCSI|KCSI|GCIE|KCIE)$/;
+function knighthoodGrade(it){
+  const m=itemData(it);
+  if(!m||m.custom||m.cat!=='order')return '';
+  if(m.id==='ktbatch')return 'Kt';
+  if(m.id==='stjohn')return ''; // 圣约翰团各级不赋予 Sir / Dame 称谓
+  const raw=(m.grades&&m.grades.includes(it.grade))?it.grade:(m.pn||'');
+  const g=raw.replace(/ \(Mil\)$/,'');
+  return KNIGHT_GRADES.test(g)?g:'';
+}
+function preNominal(){
+  const ordered=state.items.map((it,i)=>({g:knighthoodGrade(it),ord:itemData(it)?.ord??999,i}))
+    .filter(x=>x.g).sort((a,b)=>a.ord-b.ord||a.i-b.i);
+  for(const x of ordered){
+    const g=x.g;
+    if(g==='LG'||g==='LT')return 'Lady';
+    if(/^D/.test(g))return 'Dame';
+    if(g==='Kt')return state.gender==='F'?'':'Sir';
+    return state.gender==='F'?'Dame':'Sir';
+  }
+  return '';
+}
+function displayFullName(){
+  return [rankEn(state.rankSel),preNominal(),(state.name||'').trim(),postNominals().join(' ')].filter(Boolean).join(' ');
+}
+function barType(it){const m=itemData(it);return (m&&!m.custom)?(m.bar||''):'';}
+/* 可加饰物（玫瑰 / 橡叶）的勋章：勋位 Orders 不开放，其余可饰勋章两者皆可选且互斥 */
+function canOak(m){return !!(m&&!m.custom&&(m.oak||m.bar));}
+function rosetteCount(it){
+  const t=barType(it);
+  if(t==='cross'||t==='rose1914')return it.rosette?1:0;
+  return Math.min(3,Math.max(0,+it.rosette||0));
+}
+/* 银玫瑰：多层褶皱花瓣 + 中心圆扣，居中放置；直径约 5mm（10mm 高勋表的一半） */
+function rosetteSvgContent(red){
+  let outer='',inner='';
+  const oFill=red?'#b83a34':'#cfd7dc', oLine=red?'#7b221e':'#7d888e';
+  const iFill=red?'#e06b5c':'#eef2f5', iLine=red?'#a13b31':'#94a0a6';
+  const cFill=red?'#f0a08d':'#f7fafb';
+  for(let i=0;i<10;i++){
+    outer+=`<ellipse cx="50" cy="24" rx="11.5" ry="19" transform="rotate(${i*36} 50 50)" fill="${oFill}" stroke="${oLine}" stroke-width="1.8"/>`;
+    inner+=`<ellipse cx="50" cy="31" rx="7" ry="13" transform="rotate(${i*36+18} 50 50)" fill="${iFill}" stroke="${iLine}" stroke-width="1.1"/>`;
+  }
+  return outer+inner+
+    `<circle cx="50" cy="50" r="10" fill="${cFill}" stroke="${oLine}" stroke-width="1.8"/>`+
+    `<circle cx="46.5" cy="46.5" r="3.2" fill="#fff" opacity=".9"/>`;
+}
+function rosetteSvg(red){return `<svg class="rosette-mark" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${rosetteSvgContent(red)}</svg>`;}
+function rosetteMarks(n,red){
+  if(!n)return '';
+  return `<span class="rosette-group">${rosetteSvg(red).repeat(n)}</span>`;
+}
+/* 圣约翰团（Order of St John）略勋徽记：纯黑绶带中央的小银马耳他十字（1947 年起使用） */
+function malteseContent(){
+  let arms='';
+  for(let i=0;i<4;i++){
+    arms+=`<path d="M44 50 L31 8 L50 26 L69 8 L56 50 Z" transform="rotate(${i*90} 50 50)" fill="#f5f8fa" stroke="#8b969d" stroke-width="2" stroke-linejoin="round"/>`;
+  }
+  return arms+`<circle cx="50" cy="50" r="7" fill="#dfe6ea" stroke="#8b969d" stroke-width="1.4"/>`;
+}
+function barMarks(m,rn){
+  if(!m||m.custom)return '';
+  if(m.id==='stjohn')return `<span class="rosette-group"><svg class="rosette-mark" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${malteseContent()}</svg></span>`;
+  if(!rn)return '';
+  if(m.bar==='cross')return `<span class="rosette-group"><img class="rosette-mark cross-mark" src="${EMBLEM[m.id].cross}" alt="" aria-hidden="true"></span>`;
+  if(m.bar==='rose1914')return rosetteMarks(1,true);
+  return rosetteMarks(rn);
+}
+/* 橡叶：战报嘉奖（MiD）徽章，1914–20 铜橡叶枝、1920–93 单枚铜橡叶、1993 起单枚银橡叶 */
+function oakSilver(m){
+  if(state.year)return +state.year>=1993;
+  return !!(m&&m.from&&m.from>=1993);
+}
+function oakLeafContent(silver){
+  const fill=silver?'#d9e0e4':'#b48246';
+  const stroke=silver?'#737f86':'#6d4820';
+  const vein=silver?'#f4f8fa':'#e2c08d';
+  const leaf='M10 20 C14 12 20 10 24 14 C27 7 34 5 38 11 C42 4 50 4 54 10 C58 4 66 4 70 10 C74 5 82 6 86 12 C90 8 98 10 100 16 C105 16 109 18 116 20 C109 22 105 24 100 24 C98 30 90 32 86 28 C82 34 74 35 70 29 C66 35 58 35 54 29 C50 35 42 34 38 28 C34 33 26 31 24 26 C20 30 14 28 10 20 Z';
+  return `<path d="${leaf}" fill="${fill}" stroke="${stroke}" stroke-width="1.8" stroke-linejoin="round"/>`+
+    `<path d="M14 20 H116 M30 20 L38 12 M44 20 L52 10 M60 20 L68 10 M76 20 L84 12 M30 20 L38 28 M44 20 L52 30 M60 20 L68 30 M76 20 L84 28" fill="none" stroke="${vein}" stroke-width="1.2" opacity=".78"/>`;
+}
+function oakLeafSvg(silver){
+  return `<svg viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${oakLeafContent(silver)}</svg>`;
+}
+function oakLeafHtml(silver){return `<i class="oak-emblem">${oakLeafSvg(silver)}</i>`;}
+
+/* =========================================================
+   资格档案与阻断校验
+   ========================================================= */
+function rankSummary(arr){
+  const mil=['Pvt','NCO','Off','Gen'];
+  if(arr.length===1&&arr[0]==='Civ')return '无军衔（平民）';
+  if(mil.every(x=>arr.includes(x))&&arr.includes('Civ'))return '所有军衔 / 平民';
+  if(mil.every(x=>arr.includes(x)))return '所有军衔';
+  return arr.map(x=>RANK_NAME[x]||x).join(' / ');
+}
+function checkElig(m){
+  if(!m||m.custom||!m.svc)return {ok:true,reason:''};
+  const why=[];
+  const y=parseInt(state.year,10), hist=(y>=1200&&y<1993);
+  const rnkArr=(hist&&m.rnkHist)?m.rnkHist:m.rnk;
+  if(!m.svc.includes(state.svc))why.push('军种限 '+m.svc.map(x=>SERVICE_NAME[x]||x).join(' / '));
+  if(!rnkArr.includes(state.rnk))why.push('军衔限 '+rankSummary(rnkArr)+(hist&&m.rnkHist?'（1993 年前规则）':''));
+  if(y>=1200){
+    const est=m.year||m.from;
+    if(est&&y<est)why.push(y+' 年尚未设立（设立于 '+est+' 年，不能获得）');
+  }
+  return {ok:!why.length,reason:why.join('；')};
+}
+function ineligibleItems(){return state.items.filter(it=>!it.custom&&!checkElig(BY_ID[it.id]).ok);}
+function guardEligibility(action){
+  const bad=ineligibleItems();if(!bad.length)return true;
+  const names=bad.map(it=>BY_ID[it.id]?.zh||it.id).join('、');
+  const prof=SERVICE_NAME[state.svc]+' · '+RANK_NAME[state.rnk]+(state.year?' · '+state.year+' 年':'');
+  return confirm('当前略勋包含 '+bad.length+' 枚不符合「'+prof+'」档案的勋章：\n'+names+'\n\n确定仍要'+action+'吗？建议先剔除不合规勋章。');
+}
+function renderEligPanel(){
+  const isCivSvc=['C','P','S','U'].includes(state.svc);
+  $('#serviceTags').innerHTML=SERVICE_GROUPS.map((g,gi)=>
+    (gi?'<span class="elig-divider"></span>':'')+
+    g.items.map(x=>`<button type="button" class="etag ${['C','P','S','U'].includes(x.id)?'civil':''} ${state.svc===x.id?'active':''}" data-svc="${x.id}" title="${x.en}">${x.name}</button>`).join('')
+  ).join('')+
+  `<span style="font-size:10.5px;color:var(--ink-faint);align-self:center;margin-left:4px">当前：${SERVICE_NAME[state.svc]}</span>`;
+  $$('#serviceTags [data-svc]').forEach(b=>b.onclick=()=>{
+    const id=b.dataset.svc, civ=['C','P','S','U'].includes(id);
+    if(civ){if(state.rnk!=='Civ')state.lastMilRank=state.rnk;state.rnk='Civ';}
+    else{state.rnk=(state.rnk==='Civ')?state.lastMilRank:state.rnk;}
+    state.svc=id;refreshAll();
+  });
+  $('#rankTags').innerHTML=RANK_TAGS.map(x=>
+    `<button type="button" class="etag ${x.id==='Civ'?'civil':''} ${state.rnk===x.id?'active':''}" data-rnk="${x.id}" title="${x.en}">${x.name}</button>`
+  ).join('')+
+  `<span style="font-size:10.5px;color:var(--ink-faint);align-self:center;margin-left:4px">${isCivSvc?'民事身份默认无军衔':'军中身份可选士兵至将官'}</span>`;
+  $$('#rankTags [data-rnk]').forEach(b=>b.onclick=()=>{
+    const id=b.dataset.rnk;state.rnk=id;
+    if(id!=='Civ')state.lastMilRank=id;
+    else if(!['C','P','S','U'].includes(state.svc)){state.svc='C';toast('平民无军衔，身份已切换为「平民」');}
+    refreshAll();
+  });
+  const okCount=MEDALS.filter(m=>checkElig(m).ok).length;
+  $('#eligStatus').innerHTML=`当前档案：<b>${SERVICE_NAME[state.svc]} · ${RANK_NAME[state.rnk]}${state.year?' · '+esc(state.year)+' 年':''}</b> &nbsp;→&nbsp; 图鉴中可授 <b>${okCount}</b> / ${MEDALS.length} 枚，已按资格锁定 <b>${MEDALS.length-okCount}</b> 枚。`;
+  $('#showLocked').checked=state.showLocked;
+  renderRankSelect();
+}
+function renderEligWarn(){
+  const bad=ineligibleItems(), el=$('#eligWarn');
+  if(!bad.length){el.classList.remove('show');el.innerHTML='';return;}
+  el.classList.add('show');
+  el.innerHTML=`<span>⚠ 当前略勋中有 <b>${bad.length}</b> 枚不符合「${SERVICE_NAME[state.svc]} · ${RANK_NAME[state.rnk]}${state.year?' · '+esc(state.year)+' 年':''}」档案：${bad.map(it=>esc(BY_ID[it.id]?.zh||it.id)).join('、')}</span>
+    <button type="button" id="pruneBtn">剔除不合规勋章</button>`;
+  $('#pruneBtn').onclick=()=>{
+    const badIds=new Set(ineligibleItems());
+    state.items=state.items.filter(it=>!badIds.has(it));
+    refreshAll();toast('已剔除 '+badIds.size+' 枚不合规勋章');
+  };
+}
+
+/* =========================================================
+   图鉴渲染
+   ========================================================= */
+function renderChips(){
+  const counts={};
+  MEDALS.forEach(m=>counts[m.cat]=(counts[m.cat]||0)+1);
+  $('#catChips').innerHTML=CATS.map(c=>{
+    const n=c.id==='all'?MEDALS.length:(counts[c.id]||0);
+    return `<button type="button" class="chip ${state.cat===c.id?'active':''}" data-cat="${c.id}">${c.name}<span class="n">${n}</span></button>`;
+  }).join('');
+  $$('#catChips .chip').forEach(b=>b.onclick=()=>{state.cat=b.dataset.cat;renderChips();renderCatalog();});
+}
+function filteredMedals(){
+  const q=state.search.trim().toLowerCase();
+  const chosen=new Set(state.items.map(i=>i.id));
+  let list=MEDALS.filter(m=>{
+    if(state.cat!=='all'&&m.cat!==state.cat)return false;
+    if(state.onlyCurrent&&m.status!=='current')return false;
+    if(state.onlyAdded&&!chosen.has(m.id))return false;
+    if(!state.showLocked&&!checkElig(m).ok)return false;
+    if(!q)return true;
+    return [m.zh,m.en,m.abbr,m.criteria,String(m.year),m.rdesc,m.hist,(m.cl||[]).join(' '),m.cln].join(' ').toLowerCase().includes(q);
+  });
+  if(state.sort==='year') list.sort((a,b)=>(a.year||9999)-(b.year||9999));
+  else if(state.sort==='name') list.sort((a,b)=>a.zh.localeCompare(b.zh,'zh-CN'));
+  else list.sort((a,b)=>a.ord-b.ord||a.year-b.year);
+  return list;
+}
+function renderCatalog(){
+  const list=filteredMedals(), chosen=new Set(state.items.map(i=>i.id));
+  $('#resultCount').textContent=list.length+' 条';
+  if(!list.length){$('#medalList').innerHTML='<div class="empty-note">未找到匹配的勋章，换个关键词或资格档案试试。</div>';return;}
+  $('#medalList').innerHTML=list.map(m=>{
+    const e=checkElig(m), locked=!e.ok, added=chosen.has(m.id);
+    const rival=(m.excl&&chosen.has(m.excl))?m.excl:null;
+    return `<div class="medal-card ${added?'selected-row':''} ${locked?'locked':''}" data-id="${m.id}">
+      <div class="ribbon" style="background:${ribbonBg(m)}" title="${esc(m.rdesc)}"></div>
+      <div class="medal-main">
+        <div class="medal-name">${esc(m.zh)} <span class="abbr">${esc(m.abbr)}</span></div>
+        <div class="medal-en">${esc(m.en)}</div>
+        <div class="medal-tags"><span class="tag-dot"></span>${m.year} 年 · ${CAT_NAME[m.cat].split(' ')[0]}${m.status==='historical'?' <span class="tag-hist">历史/暂停</span>':''}${m.excl?' <span class="tag-excl">互斥</span>':''}</div>
+        ${locked?`<div class="lock-reason" title="${esc(e.reason)}">🔒 不符合档案：${esc(e.reason)}</div>`:(rival?`<div class="lock-reason swap-note" title="民事与军事互斥，一份略勋只能择一">⇄ 已选「${esc(BY_ID[rival]?.zh||rival)}」，点击 + 将替换为本枚</div>`:'')}
+      </div>
+      <button type="button" class="add-btn ${added?'added':''}" data-add="${m.id}" ${locked?'disabled':''} title="${locked?'该勋章不适合当前佩戴者档案':(added?'已在略勋中，点击移除':(rival?'与已选勋章互斥，点击替换':'加入略勋'))}">${locked?'🔒':(added?'✓':'+')}</button>
+    </div>`;
+  }).join('');
+  $$('#medalList .medal-card').forEach(el=>{
+    el.onclick=e=>{if(e.target.closest('[data-add]'))return;openDetail(el.dataset.id);};
+  });
+  $$('#medalList [data-add]').forEach(b=>{
+    b.onclick=e=>{e.stopPropagation();if(!b.disabled)toggleItem(b.dataset.add);};
+  });
+}
+
+/* =========================================================
+   详情弹窗
+   ========================================================= */
+function openDetail(id){
+  const m=BY_ID[id]; if(!m)return;
+  const e=checkElig(m), added=state.items.some(i=>i.id===id);
+  $('#modalRibbon').style.background=ribbonBg(m);
+  $('#modalTitle').textContent=m.zh;
+  $('#modalEn').textContent=m.en+'  ·  '+m.abbr;
+  const eligBox=$('#modalElig');
+  if(!e.ok){
+    eligBox.classList.add('show');
+    eligBox.innerHTML=`<strong>🔒 资格限制：当前档案「${SERVICE_NAME[state.svc]} · ${RANK_NAME[state.rnk]}」不可获授此勋章</strong><br>${esc(e.reason)}。可授范围：${m.svc.map(x=>SERVICE_NAME[x]).join(' / ')}；${rankSummary(m.rnk)}。`;
+  }else eligBox.classList.remove('show');
+  $('#modalMeta').innerHTML=[
+    ['设立年份',m.year+' 年'],['类别',CAT_NAME[m.cat].split(' ')[0]],
+    ['佩戴顺序','第 '+m.ord+' 位'],['状态',m.status==='current'?'现行 / 可授':'历史 / 暂停授予'],
+    ['姓名后缀',m.pn||'无'],
+    ['附加饰物',([m.bar==='cross'?'微型十字章（再次获授）':m.bar==='rose1914'?'红玫瑰（1914 炮火服役）':m.bar==='rosette'?'银玫瑰（扣条 / 再次获授，0–3）':'',canOak(m)?'橡叶（战报嘉奖，0/1）':''].filter(Boolean).join(' · ')||'无')+(canOak(m)&&m.bar&&m.bar!=='cross'?'（橡叶与玫瑰互斥）':'')],
+    m.grades?['可选等级',m.grades.join(' / ')]:['可授年份',(m.from||'—')+' — '+(m.to===9999?'至今':m.to||'—')]
+  ].map(([k,v])=>`<div class="meta-cell"><div class="k">${k}</div><div class="v">${esc(v)}</div></div>`).join('')+
+  (m.excl?`<div class="meta-cell" style="grid-column:1/-1"><div class="k">互斥</div><div class="v">与「${esc(BY_ID[m.excl]?.zh||m.excl)}」互斥，一份略勋中只能择一；加入本枚时另一枚会被自动替换。</div></div>`:'');
+  $('#modalCriteria').textContent=m.criteria;
+  const cl=m.cl||[];
+  $('#modalClasps').innerHTML=cl.length
+    ? `<div class="clasp-chips">${cl.map(c=>`<span class="clasp-chip">${esc(c)}</span>`).join('')}</div>`+
+      `<p class="clasp-note">共 ${cl.length} 种扣条${m.bar==='rosette'?'，仅佩绶带时以银玫瑰表示已获扣条':''}。${esc(m.cln||'')}</p>`
+    : `<p>${esc(m.cln||'本勋章不设绶带扣（Clasp），亦无再次获授横条。')}</p>`;
+  $('#modalHist').textContent=m.hist;
+  $('#modalRibbonDesc').textContent=m.rdesc;
+  const a=$('#modalSource');
+  a.href=m.src; a.style.display=m.src?'':'none';
+  const btn=$('#modalAddBtn');
+  btn.disabled=!e.ok;
+  btn.textContent=!e.ok?'🔒 不符合当前档案':(added?'✓ 已在略勋中（点击移除）':'+ 加入略勋');
+  btn.onclick=()=>{if(!e.ok)return;toggleItem(id);openDetail(id);};
+  $('#detailMask').classList.add('open');
+}
+function closeDetail(){$('#detailMask').classList.remove('open');}
+
+/* =========================================================
+   略勋操作与舞台渲染
+   ========================================================= */
+function toggleItem(id){
+  const idx=state.items.findIndex(i=>i.id===id);
+  if(idx>=0){state.items.splice(idx,1);refreshAll();toast('已从略勋移除');return;}
+  const m=BY_ID[id], e=checkElig(m);
+  if(!e.ok){toast('已阻断：'+e.reason);return;}
+  let swapped='';
+  if(m&&m.excl){
+    const j=state.items.findIndex(i=>i.id===m.excl);
+    if(j>=0){swapped=BY_ID[m.excl]?.zh||m.excl;state.items.splice(j,1);}
+  }
+  const it={id,rosette:0,oak:false};
+  if(m.grades)it.grade=m.pn;
+  state.items.push(it);
+  toast(swapped?('已替换「'+swapped+'」→ '+(m?.zh||id)):('已加入略勋：'+(m?.zh||id)));
+  refreshAll();
+}
+function ensureRows(items,perRow){
+  const rows=[];for(let i=0;i<items.length;i+=perRow)rows.push(items.slice(i,i+perRow));
+  return rows;
+}
+function renderStage(){
+  const stage=$('#stageContent');
+  $('#stageYear').textContent=state.year||'';
+  const rows=ensureRows(state.items,state.perRow);
+  if(!state.items.length){
+    stage.innerHTML='<div class="stage-empty">从左侧图鉴选择符合资格的勋章<br><span style="font-size:12px;opacity:.7">按佩戴者档案过滤后，逐一拼装勋表</span></div>';
+    return;
+  }
+  const rowsHtml=rows.map(row=>`<div class="ribbon-row">${row.map(it=>{
+    const m=itemData(it); if(!m)return '';
+    const isOrder=m.cat==='order', rn=rosetteCount(it), hasOak=canOak(m)&&!!(it.oak||it.clasp);
+    const cls=(rn?' has-rosette':'')+(hasOak?' has-oak':'');
+    const cap=state.showAbbr?esc(itemPostNom(it)||m.abbr):(state.showNames?esc(m.zh):'');
+    return `<div class="bar-item" data-uid="${it.uid||''}" data-id="${esc(it.id||'')}">
+      <div class="ribbon ${cls}" style="background:${ribbonBg(m)}" title="${esc(m.zh)}">${barMarks(m,rn)+(hasOak?oakLeafHtml(oakSilver(m)):'')}</div>
+      ${cap?`<div class="bar-caption">${cap}</div>`:''}
+    </div>`;
+  }).join('')}</div>`).join('');
+  const full=displayFullName();
+  const np=full?`<div class="stage-nameplate"><div class="np-name">${esc(full)}</div></div>`:'';
+  stage.innerHTML=`<div class="ribbon-rows">${rowsHtml}</div>${np}`;
+  $$('#stageContent [data-id]').forEach(el=>{
+    el.onclick=()=>{const d=el.dataset.id;if(d&&BY_ID[d])openDetail(d);};
+  });
+}
+function renderSelected(){
+  $('#selCount').textContent='已选 '+state.items.length+' 枚';
+  $('#selTabN').textContent='('+state.items.length+')';
+  const list=$('#selectedList');
+  if(!state.items.length){list.innerHTML='<div class="empty-note" style="padding:20px">尚未选择勋章</div>';return;}
+  list.innerHTML=state.items.map((it,i)=>{
+    const m=itemData(it); if(!m)return '';
+    const e=checkElig(m), isOrder=m.cat==='order', pn=itemPostNom(it), rn=rosetteCount(it);
+    const bt=m.bar||'', hasOak=canOak(m)&&!!(it.oak||it.clasp);
+    const gradeSel=m.grades?`<select class="grade-sel" data-grade="${i}" title="选择勋位等级，缩写自动接在姓名后">${m.grades.map(g=>`<option value="${esc(g)}" ${g===(it.grade||m.pn)?'selected':''}>${esc(g)}</option>`).join('')}</select>`:'';
+    const rosTitle=bt==='cross'?'微型十字章：VC/GC 再次获授（居中，0/1；高约为绶带高度的 83%）'
+      :bt==='rose1914'?'红玫瑰：1914 Star 在炮火下服役标记（居中，0/1）'
+      :(m.cl&&m.cl.length?'银玫瑰：表示已获绶带扣'+(m.cl.length<=4?'（'+m.cl.join(' / ')+'）':'（共 '+m.cl.length+' 种）')+'，居中，最多 3 枚':'银玫瑰：再次获授（bar），居中，最多 3 枚');
+    const barBtn=bt?`<button type="button" class="op-btn ${rn?'on':''}" data-op="rosette" title="${rosTitle}；与橡叶互斥">${bt==='cross'?'✝ 十字章':bt==='rose1914'?'✿ 红玫瑰':'✿ 玫瑰'+(rn?' '+rn:'')}</button>`:'';
+    const oakBtn=canOak(m)?`<button type="button" class="op-btn ${hasOak?'on':''}" data-op="oak" title="橡叶：战报嘉奖（MiD），与绶带内缘成 60° 斜置于中央，每枚仅一枚；与玫瑰互斥${m.oak?'（史实明确可佩 MiD 橡叶的战役章）':'（DIY 模式开放，史实上 MiD 橡叶仅见于特定战役章）'}">❧ 橡叶</button>`:'';
+    return `<div class="sel-item ${e.ok?'':'ineligible'} ${isOrder?'is-order':''} ${rn?'has-rosette':''}" draggable="true" data-index="${i}">
+      <div class="drag-handle" title="拖拽排序">⋮⋮</div>
+      <div class="ribbon ${hasOak?'has-oak':''}" style="background:${ribbonBg(m)}">${barMarks(m,rn)+(hasOak?oakLeafHtml(oakSilver(m)):'')}</div>
+      <div style="min-width:0">
+        <div class="sel-title">${esc(m.zh)}</div>
+        <div class="sel-sub">${isOrder?'勋位':'勋章'} · ${esc(m.abbr)} · ${m.year} 年${pn?' · 后缀 '+esc(pn):''}${it.custom?' · 自定义虚拟章':''}${e.ok?'':` · <span style="color:#8e2f21">⚠ ${esc(e.reason)}</span>`}</div>
+      </div>
+      <div class="sel-ops">
+        ${gradeSel}${barBtn}${oakBtn}
+        <button type="button" class="op-btn" data-op="up" title="左移">←</button>
+        <button type="button" class="op-btn" data-op="del" title="移除">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+  $$('#selectedList [data-grade]').forEach(sel=>sel.onchange=()=>{
+    state.items[+sel.dataset.grade].grade=sel.value;
+    if(/^D/.test(sel.value)||sel.value==='LG'||sel.value==='LT')state.gender='F';
+    syncControls();refreshAll();toast('勋位等级已设为 '+sel.value+'，称谓与后缀已更新');
+  });
+  $$('#selectedList .sel-item').forEach(el=>{
+    const i=+el.dataset.index;
+    el.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>{
+      const op=b.dataset.op;
+      if(op==='rosette'){
+        const it=state.items[i];
+        it.rosette=(rosetteCount(it)+1)%(barType(it)==='rosette'?4:2);
+        if(it.rosette&&(it.oak||it.clasp)){it.oak=false;it.clasp=false;toast('橡叶与玫瑰互斥，已取消橡叶');}
+      }
+      if(op==='oak'){
+        const it=state.items[i];
+        it.oak=!it.oak;
+        if(it.oak&&it.rosette){it.rosette=0;toast('橡叶与玫瑰互斥，已取消玫瑰');}
+        if(it.oak)it.clasp=false;
+      }
+      if(op==='up'&&i>0){[state.items[i-1],state.items[i]]=[state.items[i],state.items[i-1]];}
+      if(op==='del')state.items.splice(i,1);
+      refreshAll();
+    });
+    el.addEventListener('dragstart',e=>{dragIndex=i;e.dataTransfer.effectAllowed='move';});
+    el.addEventListener('dragover',e=>{e.preventDefault();el.classList.add('drag-over');});
+    el.addEventListener('dragleave',()=>el.classList.remove('drag-over'));
+    el.addEventListener('drop',e=>{
+      e.preventDefault();el.classList.remove('drag-over');
+      if(dragIndex<0||dragIndex===i)return;
+      const [moved]=state.items.splice(dragIndex,1);
+      state.items.splice(i,0,moved);dragIndex=-1;refreshAll();
+    });
+    el.addEventListener('dragend',()=>{dragIndex=-1;});
+  });
+}
+function renderSaved(){
+  const el=$('#savedList');
+  if(!state.saved.length){el.innerHTML='<div class="empty-note" style="padding:20px">还没有保存的方案</div>';return;}
+  el.innerHTML=state.saved.map((s,i)=>`<div class="sel-item" style="grid-template-columns:1fr auto">
+    <div><div class="sel-title">${esc(s.name)}</div><div class="sel-sub">${s.items.length} 枚 · ${esc(s.date||'')}${s.svc?' · '+(SERVICE_NAME[s.svc]||'')+' / '+(RANK_NAME[s.rnk]||''):''}</div></div>
+    <div class="sel-ops"><button type="button" class="op-btn" data-s="load" data-i="${i}">载入</button><button type="button" class="op-btn" data-s="del" data-i="${i}">✕</button></div>
+  </div>`).join('');
+  $$('#savedList [data-s]').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i;
+    if(b.dataset.s==='load'){
+      state.items=JSON.parse(JSON.stringify(state.saved[i].items)).map(normalizeItem);
+      if(SERVICE_NAME[state.saved[i].svc])state.svc=state.saved[i].svc;
+      if(RANK_NAME[state.saved[i].rnk])state.rnk=state.saved[i].rnk;
+      if(typeof state.saved[i].rankSel==='string')state.rankSel=state.saved[i].rankSel;
+      state.year=state.saved[i].year||'';
+      state.name=state.saved[i].holder||'';
+      if(state.saved[i].gender==='F'||state.saved[i].gender==='M')state.gender=state.saved[i].gender;
+      syncControls();refreshAll();toast('已载入方案：'+state.saved[i].name);
+    }else{state.saved.splice(i,1);persist();renderSaved();toast('已删除方案');}
+  });
+}
+function renderPostNomPreview(){
+  $('#postnomPreview').textContent=postNominals().join(' ');
+  $('#honorificPreview').textContent=preNominal();
+}
+function syncControls(){
+  $('#yearInput').value=state.year;
+  $('#nameInput').value=state.name;
+  $$('#genderSeg button').forEach(b=>b.classList.toggle('on',b.dataset.g===state.gender));
+  $('#captionToggle').checked=state.showAbbr;$('#captionsOff').checked=state.showNames;
+  $('#perRowInput').value=state.perRow;
+  renderEligPanel();
+}
+function refreshAll(){
+  renderEligPanel();renderCatalog();renderStage();renderSelected();
+  renderEligWarn();renderSaved();renderPostNomPreview();persist();
+}
+
+/* =========================================================
+   自定义绶带编辑器（非官方虚拟章，不受资格限制）
+   ========================================================= */
+function renderCustom(){
+  const box=$('#cusStripes');
+  box.innerHTML=state.customStripes.map((c,i)=>`<div class="stripe-row">
+    <input type="color" value="${esc(c)}" data-ci="${i}">
+    <input type="number" min="1" max="10" value="1" title="宽度权重" disabled style="opacity:.55">
+    <span>色条 ${i+1}（等宽）</span>
+    <button type="button" class="op-btn" data-cd="${i}">✕</button>
+  </div>`).join('');
+  $$('#cusStripes [data-ci]').forEach(inp=>inp.oninput=()=>{state.customStripes[+inp.dataset.ci]=inp.value;updateCustomPreview();});
+  $$('#cusStripes [data-cd]').forEach(b=>b.onclick=()=>{
+    if(state.customStripes.length<=1)return toast('至少保留一条色带');
+    state.customStripes.splice(+b.dataset.cd,1);renderCustom();updateCustomPreview();
+  });
+  updateCustomPreview();
+}
+function customRibbonObj(){
+  const stripes=state.customStripes.slice();
+  return $('#cusDiag').checked?{diag:stripes}:stripes;
+}
+function updateCustomPreview(){
+  $('#cusPreview').style.background=ribbonCss(customRibbonObj());
+}
+
+/* =========================================================
+   导出 SVG / PNG
+   ========================================================= */
+function buildExportSvg(){
+  const W=1100;
+  const rows=ensureRows(state.items,state.perRow);
+  const H=Math.max(300,130+rows.length*48);
+  const barW=96, barH=32, gap=4, rowGap=46;
+  let body='';
+  body+=`<rect x="0" y="0" width="${W}" height="${H}" fill="#0f1b28"/>`;
+  body+=`<rect x="10" y="10" width="${W-20}" height="${H-20}" fill="none" stroke="#b08d4f" stroke-opacity=".55" stroke-width="1.5"/>`;
+  body+=`<rect x="18" y="18" width="${W-36}" height="${H-36}" fill="none" stroke="#dbc494" stroke-opacity=".28" stroke-width=".7"/>`;
+  body+=`<text x="34" y="42" font-family="Georgia,serif" font-size="11" letter-spacing="3" fill="#dbc494" opacity=".7">ORDER OF WEAR · BRITISH HONOURS</text>`;
+  const startY=Math.max(70,(H-70-rows.length*rowGap)/2+20);
+  rows.forEach((row,ri)=>{
+    const totalW=row.length*barW+(row.length-1)*gap;
+    let x=(W-totalW)/2;
+    const y=startY+ri*rowGap;
+    row.forEach(it=>{
+      const m=itemData(it); if(!m)return;
+      const rn=rosetteCount(it), hasOak=canOak(m)&&!!(it.oak||it.clasp);
+      if(RIBBON_IMG[m.id])body+=`<image x="${x}" y="${y}" width="${barW}" height="${barH}" preserveAspectRatio="none" href="${RIBBON_IMG[m.id]}"/>`;
+      else body+=ribbonSvg(m.r,x,y,barW,barH);
+      if(m.id==='stjohn'){
+        const size=15;
+        body+=`<g transform="translate(${(x+barW/2-size/2).toFixed(1)},${(y+barH/2-size/2).toFixed(1)}) scale(${(size/100).toFixed(4)})">${malteseContent()}</g>`;
+      }
+      if(rn&&m.bar==='cross'){
+        const cs=+(barH*0.833).toFixed(1);
+        body+=`<image x="${(x+barW/2-cs/2).toFixed(1)}" y="${(y+barH/2-cs/2).toFixed(1)}" width="${cs}" height="${cs}" href="${EMBLEM[m.id].cross}"/>`;
+      }else if(rn){
+        const size=15,gap=1,total=rn*size+(rn-1)*gap;
+        let sx=x+barW/2-total/2;
+        const content=rosetteSvgContent(m.bar==='rose1914');
+        for(let k=0;k<rn;k++){
+          body+=`<g transform="translate(${sx.toFixed(1)},${(y+barH/2-size/2).toFixed(1)}) scale(${(size/100).toFixed(4)})">${content}</g>`;
+          sx+=size+gap;
+        }
+      }
+      if(hasOak){
+        const w=44,s=w/120,h=40*s;
+        const ox=x+barW/2+(rn?-barW*0.24:0);
+        body+=`<g transform="translate(${(ox-w/2).toFixed(1)},${(y+barH/2-h/2).toFixed(1)}) rotate(-30 ${(w/2).toFixed(1)} ${(h/2).toFixed(1)}) scale(${s.toFixed(4)})">${oakLeafContent(oakSilver(m))}</g>`;
+      }
+      if(state.showAbbr||state.showNames){
+        const cap=state.showAbbr?(itemPostNom(it)||m.abbr):m.zh;
+        body+=`<text x="${x+barW/2}" y="${y+barH+14}" text-anchor="middle" font-family="Georgia,'Songti SC',serif" font-size="9" fill="#e8dec6" opacity=".72">${esc(cap).slice(0,18)}</text>`;
+      }
+      x+=barW+gap;
+    });
+  });
+  const full=displayFullName();
+  if(full){
+    body+=`<text x="${W/2}" y="${H-44}" text-anchor="middle" font-family="Georgia,'Songti SC',serif" font-size="20" letter-spacing="3" fill="#f4ebd6">${esc(full)}</text>`;
+  }
+  if(state.year){
+    body+=`<text x="${W-34}" y="${H-28}" text-anchor="end" font-family="Georgia,serif" font-size="11" letter-spacing="3" fill="#dbc494" opacity=".7">${esc(state.year)}</text>`;
+  }
+  if(state.items.some(i=>i.custom)){
+    body+=`<text x="34" y="${H-28}" text-anchor="start" font-family="Georgia,'Songti SC',serif" font-size="9" fill="#dbc494" opacity=".6">含自定义虚拟勋章</text>`;
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${body}</svg>`;
+}
+function downloadBlob(blob,filename){
+  const url=URL.createObjectURL(blob), a=document.createElement('a');
+  a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function exportSvg(){
+  if(!state.items.length)return toast('请先选择至少一枚勋章');
+  if(!guardEligibility('导出 SVG'))return;
+  downloadBlob(new Blob([buildExportSvg()],{type:'image/svg+xml;charset=utf-8'}),'英国略勋.svg');
+  toast('SVG 已导出');
+}
+function exportPng(){
+  if(!state.items.length)return toast('请先选择至少一枚勋章');
+  if(!guardEligibility('导出 PNG'))return;
+  const svg=buildExportSvg();
+  const img=new Image();
+  const blob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  img.onload=()=>{
+    const canvas=document.createElement('canvas'), scale=2;
+    canvas.width=img.width*scale;canvas.height=img.height*scale;
+    const ctx=canvas.getContext('2d');
+    ctx.scale(scale,scale);ctx.drawImage(img,0,0);
+    URL.revokeObjectURL(url);
+    canvas.toBlob(b=>{downloadBlob(b,'英国略勋.png');toast('高清 PNG 已导出');},'image/png');
+  };
+  img.onerror=()=>{URL.revokeObjectURL(url);toast('导出失败，请改用 SVG');};
+  img.src=url;
+}
+
+/* =========================================================
+   事件绑定与初始化
+   ========================================================= */
+function bindEvents(){
+  $('#searchInput').addEventListener('input',e=>{state.search=e.target.value;renderCatalog();});
+  $('#sortSelect').addEventListener('change',e=>{state.sort=e.target.value;renderCatalog();});
+  $('#onlyCurrent').addEventListener('change',e=>{state.onlyCurrent=e.target.checked;renderCatalog();});
+  $('#onlyAdded').addEventListener('change',e=>{state.onlyAdded=e.target.checked;renderCatalog();});
+  $('#showLocked').addEventListener('change',e=>{state.showLocked=e.target.checked;renderCatalog();persist();});
+  $('#yearInput').addEventListener('input',e=>{state.year=e.target.value.trim();refreshAll();});
+  $('#yearInput').addEventListener('change',e=>{
+    if(state.year&&(+state.year<1200||+state.year>2026)){
+      state.year='';e.target.value='';toast('请输入 1200–2026 之间的年份');refreshAll();
+    }
+  });
+  $('#rankSelect').addEventListener('change',e=>{state.rankSel=e.target.value;renderStage();persist();});
+  $('#nameInput').addEventListener('input',e=>{state.name=e.target.value;renderStage();persist();});
+  $$('#genderSeg button').forEach(b=>b.onclick=()=>{
+    state.gender=b.dataset.g;syncControls();renderStage();renderPostNomPreview();persist();
+    toast(state.gender==='F'?'称谓按女士生成（Dame / Lady）':'称谓按男士生成（Sir）');
+  });
+  $('#captionToggle').addEventListener('change',e=>{
+    state.showAbbr=e.target.checked;
+    if(state.showAbbr){state.showNames=false;$('#captionsOff').checked=false;}
+    renderStage();persist();
+  });
+  $('#captionsOff').addEventListener('change',e=>{
+    state.showNames=e.target.checked;
+    if(state.showNames){state.showAbbr=false;$('#captionToggle').checked=false;}
+    renderStage();persist();
+  });
+  $('#perRowInput').addEventListener('change',e=>{
+    state.perRow=Math.max(2,Math.min(10,+e.target.value||6));e.target.value=state.perRow;renderStage();persist();
+  });
+  $('#tabBar').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    $$('#tabBar button').forEach(x=>x.classList.remove('active'));
+    $$('.tab-pane').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');$('#tab-'+b.dataset.tab).classList.add('active');
+    if(b.dataset.tab==='custom')updateCustomPreview();
+  });
+  $('#sortOrderBtn').onclick=()=>{
+    state.items.sort((a,b)=>(itemData(a)?.ord??999)-(itemData(b)?.ord??999));
+    refreshAll();toast('已按官方 Order of Wear 排列');
+  };
+  $('#clearBtn').onclick=()=>{if(!state.items.length)return;state.items=[];refreshAll();toast('已清空略勋');};
+  $('#saveBtn').onclick=()=>{
+    if(!state.items.length)return toast('请先选择勋章');
+    const name=prompt('为这套略勋方案命名：',(state.name||'我的略勋')+' · '+new Date().toLocaleDateString('zh-CN'));
+    if(!name)return;
+    state.saved.unshift({name:name,holder:state.name,gender:state.gender,items:JSON.parse(JSON.stringify(state.items)),svc:state.svc,rnk:state.rnk,rankSel:state.rankSel,year:state.year,date:new Date().toLocaleDateString('zh-CN')});
+    if(state.saved.length>20)state.saved.length=20;
+    persist();renderSaved();toast('方案已保存');
+  };
+  $('#loadBtn').onclick=()=>{$$('#tabBar button')[2].click();};
+  $('#exportPngBtn').onclick=exportPng;
+  $('#exportSvgBtn').onclick=exportSvg;
+  $('#shareBtn').onclick=()=>{
+    if(!state.items.length)return toast('请先选择勋章');
+    if(!guardEligibility('分享'))return;
+    const payload={items:state.items,rankSel:state.rankSel,year:state.year,name:state.name,gender:state.gender,svc:state.svc,rnk:state.rnk};
+    const code=btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+    const url=location.href.split('#')[0]+'#s='+encodeURIComponent(code);
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(()=>toast('分享链接已复制到剪贴板')).catch(()=>prompt('复制此分享链接：',url));
+    }else prompt('复制此分享链接：',url);
+  };
+  $('#modalClose').onclick=closeDetail;
+  $('#detailMask').addEventListener('click',e=>{if(e.target===$('#detailMask'))closeDetail();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetail();});
+  $('#aboutBtn').onclick=()=>{
+    alert('警告：仅供金龙大帐篷内测试用，内容无法保证正确率，请勿外传。否则造成的一切传播错误由传播者自行负责。\n\n'+
+      '英国荣誉勋章图鉴 · 略勋工坊（金龙群内测版）\n\n'+
+      '· 收录 '+MEDALS.length+' 枚英国勋位、勇敢勋章、战役及服务奖章\n'+
+      '· 大英帝国勋位分「民事 Civil Division」与「军事 Military Division」两类，不称文职 / 军职；两类等级与名额相同、仅绶带中央竖条有别，且资格不按军人 / 平民设限；同一份略勋中两者互斥，只能择一\n'+
+      '· 佩戴者资格档案按「军种 / 身份 × 军衔 × 年份」三重过滤，面向公众的民事勋赏对平民、警察、消防、护理一并开放；1993 年前后采用不同军衔规则，阻断无资格勋章加入略勋\n'+
+      '· 具体军衔由军种与军衔档位联动生成（视图中以英文接在姓名前）；填写年份后，该年之后才设立的勋章不可获得（已停发章仍可由早年获授者佩戴），年份显示在视图右下角\n'+
+      '· 勋位 Orders 可在已选排列中选择等级（如 KCB）：等级缩写与有后缀勋章自动接在姓名后，骑士级勋位与骑士学士自动在姓名前加 Sir / Dame（女士勋级自动为 Dame / Lady，可用「男 / 女」切换）\n'+
+      '· 可饰勋章同时开放银玫瑰（再次获授，居中，最多 3 枚）、VC/GC 微型十字章、1914 Star 红玫瑰与橡叶（战报嘉奖 MiD，斜置 60°，每枚仅一枚），橡叶与玫瑰互斥；史实上 MiD 橡叶仅见于特定战役章，DIY 模式放宽至所有可饰勋章\n'+
+      '· 详情页新增「绶带扣 Clasp」一栏：列出该勋章实际授权的扣条名称（如 1939–45 Star 的 Battle of Britain / Bomber Command、GSM 1962 的 14 种扣条），并说明仅佩绶带时以银玫瑰（1914 Star 为红玫瑰）表示已获扣条；无具名扣的再次获授横条（bar）亦在此栏注明\n'+
+      '· 圣约翰团全部等级共用纯黑绶带（略勋中央加小银马耳他十字）；VC / GC 直接用官方略勋图抠出的微型十字与罗纹绶带，徽章高约为绶带高的 83%；其余勋表配色逐条对照官方绶带图\n'+
+      '· 佩戴顺序依据 2019 年《伦敦公报》Order of Wear（仅 VC、GC 在勋位之前）\n'+
+      '· 支持自定义虚拟绶带、保存方案、导出 PNG / SVG 与链接分享\n\n'+
+      '资料来源：The London Gazette、GOV.UK（Medals: campaigns, descriptions and eligibility）、National Army Museum、military-history.fandom.com、Wikipedia');
+  };
+  $('#addStripeBtn').onclick=()=>{
+    if(state.customStripes.length>=10)return toast('最多 10 条色带');
+    const palette=['#b4182b','#122c70','#f6f3e9','#2d7a4d','#d4af5a','#5f2a86','#1c1c1c','#7ec8e8','#e8891c','#e8a0b4'];
+    state.customStripes.push(palette[state.customStripes.length%palette.length]);
+    renderCustom();persist();
+  };
+  $('#cusDiag').onchange=e=>{e.target.dataset.on=e.target.checked?'1':'0';updateCustomPreview();};
+  $('#addCustomBtn').onclick=()=>{
+    const name=($('#cusName').value||'自定义纪念章').trim();
+    const abbr=($('#cusAbbr').value||'CUSTOM').trim();
+    state.items.push({uid:'c'+Date.now(),rosette:0,oak:false,custom:true,
+      customData:{name,abbr,en:name,r:customRibbonObj()}});
+    refreshAll();toast('自定义虚拟勋章已加入略勋');
+  };
+}
+function init(){
+  restore();readHash();
+  renderChips();bindEvents();syncControls();renderCustom();
+  $('#cusDiag').dataset.on='0';
+  refreshAll();
+}
+init();
+
+</script>
+</body>
+</html>
