@@ -1,0 +1,2570 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f2dfb3">
+<title>神罗姐妹花的比武！失败了就要嫁给奥斯曼大姐姐哦~</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#3c2519;--edge:#674427;--paper:#fff3d1;--tan:#d1aa69;--red:#af3028;--blue:#255d94;--serif:STKaiti,KaiTi,"Songti SC",SimSun,serif;--ui:"Microsoft Yahei","PingFang SC",sans-serif}
+body{margin:0;color:var(--ink);font-family:var(--ui);min-height:100vh;min-height:100svh;display:grid;place-items:center;
+background-color:#f3e3bd;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='188' height='188'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.52' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.14' d='M0 0h188v188H0z'/%3E%3C/svg%3E"),radial-gradient(ellipse at 50% 33%,#fff8dccc 15%,#f3d79c77 80%,#cea868aa);}
+body:before,body:after{content:'';width:50vw;height:100%;left:0;top:0;position:fixed;z-index:-1;opacity:.34;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 430 840'%3E%3Cg fill='none' stroke='%23af8049' stroke-width='1.4'%3E%3Cpath d='M-20 155Q60 191 83 106T179 35L270 -10M-12 488Q83 481 75 388T128 204Q168 145 168 104T315 0M-14 732Q182 688 100 539T231 292M-14 739Q191 694 108 537T241 292M225 885Q202 701 170 608T242 405'/%3E%3Cpath stroke-dasharray='5 7' stroke-width='3' d='M-22 1Q25 44 19 141T108 295Q210 346 118 430T-2 623Q65 636 74 840'/%3E%3Cg transform='translate(46 522)'%3E%3Ccircle r='86'/%3E%3Ccircle r='80'/%3E%3Ccircle r='63'/%3E%3Cpath d='M0 -108L12 -12L105 0L12 12L0 108L-12 12L-105 0L-12 -12Z M-56 -56L0 -12L56 -56L12 0L56 56L0 12L-56 56L-12 0Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") left center/auto 100% no-repeat}
+body:after{left:auto;right:0;transform:rotate(180deg)}
+svg{height:1.2em;width:1.2em;flex-shrink:0;vertical-align:middle}
+button{font:inherit;font-weight:700;cursor:pointer;color:inherit;touch-action:manipulation;border:none;background:none;padding:0;transition:transform .15s,filter .15s,background .15s}
+button:hover:enabled{filter:brightness(1.06);transform:translateY(-2px)}
+button:active:enabled{transform:translateY(2px)}
+button:disabled{opacity:.52;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid #c4782d;outline-offset:3px}
+[hidden]{display:none!important}
+#game{width:min(94vw,1280px,max(980px,calc((100svh - 344px) * 2.65)));padding:12px 0}
+header,.brand,.tools,.round,.flat,#bank,.hud,.stage,.odds,.buy,.primary,footer,.row,.controls,.roster,.bookrow,.strip,.pager,.sum,.orders,.coins,.name{display:flex;align-items:center;justify-content:center}
+header{justify-content:space-between;gap:12px;margin-bottom:12px;position:relative;height:62px}
+.brand{gap:10px}
+#logo{width:71px;height:71px}
+h1{font:1000 clamp(20px,1.85vw,27px) var(--serif);letter-spacing:.015em;white-space:nowrap;margin:0;text-shadow:1px 1px #fff8da,0 2px #c6924d;-webkit-text-stroke:.8px}
+.brand h1 span{display:block;font:700 .56em/1.7 var(--ui);letter-spacing:0;color:#99372e;-webkit-text-stroke:0;text-shadow:0 1px #fff9e6}
+.tools{gap:10px}
+.flat,.round{gap:7px;font-size:15px;height:40px;border:2px solid var(--edge);background:linear-gradient(#fff8dc,#f7dfad);border-radius:12px;box-shadow:0 2px 0 var(--edge),inset 0 0 0 2px #fff3cc;white-space:nowrap;padding:0 13px}
+.round{width:40px;padding:0;font:900 23px Georgia;border-radius:50%}
+.round svg{width:21px}
+#schedule{position:absolute;left:50%;margin-left:-109px;width:218px;background:none;border:none;box-shadow:none;gap:10px;font-size:16px}
+#schedule svg{width:22px;height:22px}
+#schedule i{height:15px;width:1px;background:#ab8752}
+#schedule span{font-size:14px;color:#725031;letter-spacing:.02em}
+#schedule small{border-bottom:2px solid;border-right:2px solid;transform:rotate(-45deg);width:8px;height:8px}
+#bank b,.coins b{font:bold 21px Georgia,serif}
+.coin{height:1.4em;width:1.4em;vertical-align:-.32em}
+.arena{position:relative;aspect-ratio:1120/420;isolation:isolate;border-radius:21px;overflow:hidden;background:#c2dd85;box-shadow:0 0 0 3px #4a2b1a,0 5px 0 1px #795333,0 7px 0 #492d1a,0 13px 16px #64350636;container-type:inline-size}
+.arena:after{content:"";position:absolute;inset:0;border:3px solid #eebe73;box-shadow:inset 0 0 0 1.6px #693f28,inset 0 0 16px #57360d77;pointer-events:none;border-radius:inherit;z-index:5}
+#field{width:100%;height:100%;display:block}
+.hud{position:absolute;top:2.4cqw;left:0;gap:.8cqw;background:linear-gradient(#d3483f,#a12523);border:2px solid #54251f;border-left:0;box-shadow:0 3px 0 #4e25197d,inset 0 0 0 2px #ffce73;border-radius:0 11px 11px 0;color:#fff8d7;text-shadow:0 2px #462327;font-size:1.85cqw;padding:.7cqw 1.25cqw .7cqw 2.1cqw;min-width:16.2cqw}
+.hud.r{left:auto;right:0;flex-direction:row-reverse;background:linear-gradient(#438dd1,#215899);border:2px solid #252344;border-right:0;border-radius:11px 0 0 11px}
+.hud b{font-weight:900;letter-spacing:.04em}
+.hud span{font: bold 1.55cqw Georgia;display:flex;align-items:center;gap:.24cqw;opacity:.96}
+.hud .life{position:absolute;top:100%;height:.85cqw;width:87%;background:#4d3434;border:2px solid #432323;border-radius:5px;overflow:hidden}
+.life i{height:100%;display:block;background:linear-gradient(#b4f366,#60b442)}
+.stage{position:absolute;left:50%;top:1.35cqw;transform:translateX(-50%);border:1.7px solid #654432;box-shadow:0 2px #66380e66;background:#fff4d3f5;padding:.42cqw 1.2cqw;gap:.42cqw;border-radius:30px;font-weight:800;font-size:max(12px,1.24cqw);white-space:nowrap}
+.stage svg{width:1.4em;height:1.4em}
+#vs{position:absolute;left:50%;top:57%;transform:translate(-50%,-50%) rotate(-5deg);filter:drop-shadow(0 5px 0 #73462646);pointer-events:none}
+#vs svg{width:13.5cqw;height:12cqw;overflow:visible}
+#bubble{pointer-events:none;position:absolute;top:6.5cqw;left:50%;transform:translateX(-50%);font-weight:bold;font-size:max(13px,1.53cqw);border:2px solid #432725;padding:.7cqw 1.5cqw;border-radius:18px;background:#fff9e6;box-shadow:0 3px 0 #66331944;white-space:nowrap}
+#bubble:after{content:"";position:absolute;top:100%;left:20%;height:.9em;width:.9em;background:#fff9e6;clip-path:polygon(0 0,100% 0,0 100%);transform:translateY(-1px)}
+#bubble.right:after{left:76%;transform:scaleX(-1) translateY(-1px)}
+#bubble:empty,#banner:empty{display:none}
+#banner,#paused{position:absolute;inset:0;background:#33201a42;display:grid;place-content:center;text-align:center;gap:10px}
+#paused{font-size:25px;font-weight:900;color:white;text-shadow:0 2px 4px #34130e}
+#banner{animation:fade .25s}
+@keyframes fade{0%{opacity:0;transform:scale(.96)}}
+.scroll{background:linear-gradient(115deg,#f5d99c,#fff6d9 50%,#f4d394);padding:1.2cqw 3.2cqw;border-radius:18px;border:3px solid var(--edge);box-shadow:inset 0 0 0 3px #fff2bd,inset 0 0 0 5px #c59b5a,0 5px 0 #512e23;display:flex;gap:1cqw;align-items:center;justify-content:center}
+.scroll canvas{width:10cqw}
+.scroll h2{font:900 max(19px,2.75cqw) var(--serif);margin:3px 0 6px;-webkit-text-stroke:.6px}
+.scroll b{font-size:max(13px,1.42cqw)}
+#deck{margin:22px 0 0;display:grid;grid-template-columns:1fr 1.23fr 1fr;gap:16px;align-items:stretch}
+.paper,.team{position:relative;border-radius:17px;border:2.4px solid var(--edge);box-shadow:0 3px 0 var(--edge),0 7px 10px #54381626,inset 0 0 0 3px #fff8dd,inset 0 0 0 4.5px #d4af70;background:linear-gradient(135deg,#fffae3,#f9e7bc);padding:18px 20px}
+.team,.ledger{display:flex;flex-direction:column;justify-content:space-between;gap:11px;min-width:0}
+.team{--side:var(--red);--pale:#ffe2cd;--shade:#781f19;--lighter:#f26550;--weak:#e39074;padding:13px 16px 15px;text-align:left;align-items:stretch;gap:9px}
+.team.blue{--side:var(--blue);--shade:#234471;--pale:#dcefff;--lighter:#578fd5;--weak:#86abd0}
+.team.selected{background:linear-gradient(130deg,#fffae4,var(--pale));border-color:var(--shade);box-shadow:0 3px var(--shade),0 7px 12px #64350622,inset 0 0 0 3px var(--weak),inset 0 0 0 5px var(--side)}
+.team .row{gap:9px;justify-content:space-between}
+.team canvas{width:62px;height:62px;margin:-5px -3px -6px -6px}
+.team .name{color:var(--side);font-size:clamp(18px,1.6vw,23px);gap:4px;font-weight:1000;white-space:nowrap}
+.odds{color:var(--side);font:bold 25px Georgia;gap:6px;font-variant-numeric:tabular-nums}
+.odds small{font:700 13px var(--ui);color:#7b563b}
+.roster{justify-content:flex-start;gap:5px;font-size:14px;color:#684732;line-height:1.4;font-weight:600;flex-wrap:wrap}
+.ability{display:flex;align-items:center;gap:6px;font-weight:600;font-size:14px;line-height:1.45;}
+.ability b{font-size:13px;display:inline-flex;background:var(--pale);color:var(--side);padding:3px 6px;white-space:nowrap;border-radius:6px;border:1px solid var(--weak)}
+.choose{width:100%;padding:8px;border-radius:10px;border:1.8px solid var(--side);font-size:16px;color:var(--side);min-height:40px;background:var(--pale);text-align:center}
+.selected .choose{color:#fff8d7;text-shadow:0 1.5px var(--shade);background:linear-gradient(var(--lighter),var(--side));border-color:var(--shade);box-shadow:inset 0 2px 0 #ffffff40,0 2px 0 var(--shade)}
+.ledger{padding:16px 21px;gap:10px}
+.ledger .row,.sum{justify-content:space-between;font-size:15px;font-weight:700}
+.coins{gap:5px}
+.sum{font-size:14px;gap:5px}
+.sum strong{font:700 20px Georgia}
+.sum .gamble{color:#9e401c}
+input[type=range]{margin:6px auto 4px;display:block;appearance:none;width:100%;height:11px;cursor:pointer;border-radius:9px;border:1.8px solid #624423;box-shadow:0 1px 0 #fffbd0;touch-action:pan-y}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:25px;height:25px;border:2px solid #57321a;border-radius:50%;background:radial-gradient(circle,#a35c18 20%,#ffc841 22%,#ffdf63 50%,#aa631c 55%,#ffe079 63%);box-shadow:0 2px 1px #50341566}
+input[type=range]::-moz-range-thumb{background:gold;width:23px;height:23px;border-radius:50%}
+.primary{font:bold 20px var(--ui);letter-spacing:.07em;border-radius:12px;padding:9px 12px;gap:7px;text-shadow:0 1px #ffeaa2;border:2px solid #683610;background:linear-gradient(#ffdc65,#ffad25);box-shadow:inset 0 2px 0 #fff6ba,0 3px 0 #92551c,0 5px 0 #562e13}
+.primary svg{width:25px}
+.return{font-size:14px;font-weight:700;color:#885023}
+footer{margin-top:19px;font-size:14px;gap:10px;color:#79522e;font-weight:600;text-align:center}
+footer:before,footer:after{content:'';height:1px;background:linear-gradient(90deg,transparent,#ac7e43);width:6vw}
+footer:after{transform:scaleX(-1)}
+footer button,.link{text-decoration:underline;text-underline-offset:3px;color:#7c3b1b}
+.controls{gap:8px;flex-wrap:wrap}
+.controls button,.buy{border:2px solid var(--edge);border-radius:10px;padding:7px 12px;font-size:15px;background:#fff3ce;box-shadow:0 2px 0 #915d31}
+.controls button.on,.buy.on{background:#71442c;color:white}
+.center{text-align:center}
+.big{font:bold 22px var(--ui)}
+.mini{font-size:14px;color:#734928;line-height:1.45;font-weight:600}
+.quote{padding:9px;text-align:center;border-radius:10px;background:#fff9df;border:1px solid #ddbf84;font-weight:700;font-size:15px}
+#deck.wide{grid-template-columns:1fr}
+.finish{display:flex;align-items:center;gap:20px;justify-content:space-between;flex-wrap:wrap}
+.finish p{margin:5px 0}
+.orders{gap:10px;flex:1}
+.buy{gap:4px;flex-direction:column;font-size:16px;padding:12px 8px;flex:1;white-space:nowrap}
+.buy small{font-size:13px;font-weight:500}
+.strip{gap:0;flex-wrap:wrap}
+.strip canvas{width:60px;margin-left:-5px}
+.trail{display:flex;align-items:center;justify-content:space-evenly;gap:3px}
+.trail span{display:grid;gap:3px;place-items:center;font-size:13px;font-weight:700;color:#836947}
+.trail i{font:bold 15px Georgia,var(--ui);display:grid;place-items:center;line-height:1;width:25px;height:25px;border-radius:50%;color:#916733;background:#f1debb;border:1px solid #b89461}
+.trail .passed{color:#42652c}.passed i{background:#668437;color:white;border-color:#4c6734}
+.trail .current{color:#942e24}.current i{background:#b33728;color:white;border-color:#92211e;box-shadow:0 0 0 2px #f5c967}
+.farewell{flex:1 0 100%;text-align:center;padding-top:10px;border-top:1px dashed #c59b5a;font-size:15px;line-height:1.6}
+.farewell b{color:var(--red)}
+dialog{background:linear-gradient(140deg,#fff7d9,#f7dfac);border:3px solid #593618;border-radius:20px;color:var(--ink);box-shadow:0 8px #693d1c,inset 0 0 0 4px #fff2ce,inset 0 0 0 6px #ca9c59;padding:26px 30px 30px;width:min(500px,94vw);max-height:87svh;overscroll-behavior:contain}
+dialog[open]{animation:fade .17s}
+dialog::backdrop{background:#2d1e15a8}
+#close{position:absolute;right:22px;top:18px;width:32px;height:32px;font-size:23px}
+dialog h2{margin:0 34px 19px 0;font:900 27px var(--serif)}
+dialog p{line-height:1.72;font-size:15px}
+dialog .primary{font-size:16px;width:100%}
+.bookrow,.pager{gap:8px;padding:7px 0;justify-content:space-between;font-size:15px;min-height:40px}
+.bookrow{border-bottom:1px dashed #caa368}
+.bookrow.now{background:#ffdc7b}
+.bookrow button{display:flex;align-items:center;min-width:31%}
+.bookrow canvas{width:44px;margin:-8px 0}
+.bookrow small{font-size:13px;color:#805431}
+.bookrow>strong{color:#9b371f;font-size:14px}
+@media(min-width:1500px) and (min-height:910px){#deck{gap:22px;margin-top:27px}.ledger,.team{padding:21px 24px;gap:15px}.team canvas{width:75px;height:75px}header{margin-bottom:21px}.roster,.ability,.sum{font-size:16px}}
+@media(max-width:1100px),(max-height:760px){
+ #game{padding:8px 0}header{height:48px;margin-bottom:10px}#logo{width:55px;height:55px}
+ .team,.ledger{padding:13px 14px;gap:9px}.team canvas{width:51px;height:51px}.team .name{font-size:18px}
+ .roster,.ability,.return,.sum{font-size:13px}.ability b{padding:1px 4px}
+ .odds{font-size:22px}.odds small{display:none}#deck{gap:12px;margin-top:18px}.primary{font-size:18px;padding:7px 8px}
+ footer{margin-top:14px;font-size:13px}
+}
+@media(max-width:900px){
+ .roster,.ability{font-size:12px}.team canvas{width:44px;height:44px}.team .name{font-size:16px}.odds{font-size:18px}
+ .ledger .row,.sum,.return{font-size:13px}.sum strong,.coins b{font-size:16px}.team .row{gap:3px}.team,.ledger{padding:12px}
+ .tools{gap:6px}.flat,.round{height:35px}.round{width:35px}.flat{padding:0 8px;font-size:14px}
+ #schedule{font-size:14px;gap:6px}#schedule span{font-size:13px}#deck{grid-template-columns:1fr 1.19fr 1fr;gap:9px}
+ .brand{gap:2px}h1{font-size:18px}.finish{gap:9px}.orders{order:4;flex-basis:100%}
+}
+@media(max-width:730px){
+ #game{width:94vw;padding:8px 0;align-self:start}
+ header{flex-wrap:wrap;height:auto;gap:6px;margin-bottom:10px}
+ #logo{width:44px;height:44px}h1{font-size:clamp(14px,4.1vw,20px)}
+ #bank{font-size:12px;gap:4px}#bank b{font-size:16px}
+ .round{font-size:19px;width:31px;height:31px}.flat{height:31px}.round svg{width:18px}
+ #schedule{position:static;order:4;width:100%;margin:0;height:25px;gap:9px}
+ #deck{grid-template-columns:1fr 1fr;gap:12px 8px;margin-top:15px}
+ #deck .ledger{grid-row:2;grid-column:1/-1;padding:15px 20px}.team{gap:7px;padding:11px;justify-content:flex-start}
+ .team .row{flex-wrap:wrap}.team canvas{width:38px;height:38px}.team .name,.odds{font-size:16px}
+ .team .ability{display:block}.ability b{margin:0 4px 1px 0;font-size:12px}
+ .roster{font-size:12px;line-height:1.5;gap:2px 4px}.choose{font-size:14px;min-height:33px;padding:6px;margin-top:auto}
+ .arena{border-radius:14px;aspect-ratio:2.07}
+ #field{width:100%;height:100%}.hud{font-size:3.2cqw;padding:1cqw 2cqw 1cqw 3cqw}.hud span{font-size:2.8cqw}.hud .life{height:5px;border-width:1px}
+ .stage{font-size:2.7cqw;top:2cqw}.stage svg{width:1.1em;height:1.1em}
+ #bubble{top:11cqw;font-size:3.2cqw}#vs svg{width:16cqw;height:16cqw}
+ .mini,.quote{font-size:13px}.big{font-size:17px}.controls button{font-size:13px}
+ footer{flex-wrap:wrap;gap:5px}footer:before,footer:after{display:none}
+ .scroll canvas{width:13cqw}.scroll h2{font-size:4.4cqw}.scroll b{font-size:3cqw}
+ .scroll{padding:2cqw 3cqw}.orders{align-items:stretch;gap:4px}.buy{white-space:normal;font-size:13px;padding:6px 2px}
+ .buy small{font-size:11px}.finish{padding:16px;justify-content:center;text-align:center}.strip canvas{width:42px}
+ dialog{padding:22px 17px}.bookrow,.bookrow>strong{font-size:12px}.bookrow canvas{width:34px}.bookrow{gap:2px}
+}
+@media(max-width:430px){
+ .team .row{display:block}.team .name{justify-content:flex-start;gap:6px}.odds{justify-content:flex-start;margin-top:5px}.odds small{display:inline;font-size:12px}.team canvas{width:37px;height:37px}
+}
+@media(max-width:409px){#bank{font-size:0;gap:1px}#bank svg{width:18px;height:18px}.brand h1 span{font-size:9px}}
+@media(max-width:355px){#logo{width:31px;height:31px}.brand h1 span{font-size:8px}.round{width:28px;height:28px}.tools{gap:4px}}
+#schedule{min-width:max-content;left:50%;width:252px;margin-left:-126px}
+#schedule i,#schedule small{flex-shrink:0}
+.team div.odds small,div.team .odds small{display:block}
+.strip canvas{max-width:10vw}
+.hud span{gap:.35cqw}
+.hud strong{min-width:1ch}
+.hud.r{padding-right:2.1cqw;padding-left:1.25cqw}
+.sealrow{display:flex;gap:5px;justify-content:center;align-items:center;margin:4px auto 0}
+.sealrow span{border-radius:4px;background:#e3bd6b;border:1px solid #94632d;font:bold 12px var(--ui);padding:2px 5px}
+.sealrow small{font-size:13px;color:#83582a;font-weight:bold}
+.domains{display:flex;align-items:center;gap:4px;margin-bottom:4px}
+.domains b{border-radius:7px;padding:4px;font-size:13px;text-align:center;flex:1 1 0;overflow-wrap:anywhere;background:#edcf8f;border:1px solid #be9048}
+.domains b:nth-of-type(2n){background:#ffedb7}
+@media(min-width:731px){
+  #game{width:min(94vw,1310px,max(980px,calc((100svh - 360px)*2.65)))}
+  #deck:not(.wide){min-height:201px}
+  #deck.wide{min-height:172px}
+  .team{gap:7px}
+  .roster{gap:3px 7px}
+  .roster span{white-space:nowrap}
+}
+@media(min-width:1500px) and (min-height:910px){#deck:not(.wide){min-height:240px}}
+@media(max-width:1100px),(max-height:760px){#deck:not(.wide){min-height:180px}}
+@media(max-width:730px){
+  #schedule{margin:0;width:100%;left:auto;min-width:0}
+  .sealrow span,.sealrow small{font-size:10px;padding:1px 2px}
+  .domains b{font-size:11px}
+}
+/* The page before the first draw is a single illustrated invitation. */
+#opening{width:min(94vw,1040px,max(818px,calc((100svh - 330px)*2.62)));padding:7px;border-radius:25px;text-align:center;overflow:hidden;margin:14px 0}
+.panorama{position:relative;isolation:isolate;container-type:inline-size;line-height:1}
+#parade{display:block;width:100%;border-radius:17px 17px 5px 5px;border:2px solid #734c27}
+.date,.aside,.panorama h1{position:absolute}
+.date,.panorama h1{left:50%;transform:translateX(-50%)}
+.date{top:.98cqw;color:#463021;font:bold 1.53cqw Georgia,var(--ui);letter-spacing:.14em;padding:.1cqw 1.8cqw;text-shadow:0 1px #fff7de}
+.panorama h1{top:3.15cqw;color:#ffefab;font-size:5.9cqw;line-height:1.15;letter-spacing:.015em;paint-order:stroke fill;-webkit-text-stroke:.82cqw #45251a;text-shadow:0 .51cqw #ad4d21,0 .77cqw #502718,0 1.1cqw 0 #5a301741;text-indent: .52em}
+.panorama h1 span{display:block;font:900 2.42cqw/1.35 var(--ui);text-indent:0;letter-spacing:.045em;width:max-content;margin:1.2cqw auto 0;padding:.34cqw 3.6cqw .54cqw;color:#fff5d0;background:linear-gradient(#cb4941,#9a2623);clip-path:polygon(0 0,100% 0,97% 50%,100% 100%,0 100%,3% 50%);text-shadow:0 .2cqw #641e16;-webkit-text-stroke:0}
+.aside{top:10.4cqw;background:#fff9dd;border:solid .24cqw #532d1c;border-radius:2cqw;font:bold 1.48cqw var(--ui);padding:.66cqw 1.3cqw;box-shadow:0 .27cqw #70442e55}
+.aside:after{content:'';background:#fff9dd;border:solid .25cqw #532d1c;border-width:0 .25cqw .25cqw 0;width:1cqw;height:1cqw;position:absolute;left:42%;top:calc(100% - .45cqw);transform:rotate(45deg)}
+.aside.mom{left:2%;top:5.1cqw;transform:rotate(-4deg)}
+.aside.sis{right:3%;top:9cqw;transform:rotate(5deg);color:#972c31}
+.story{padding:clamp(14px,2.4vh,26px) 6% clamp(19px,3vh,34px);font-size:clamp(16px,1.25vw,19px)}
+.story h2{font:900 1.55em/1.4 var(--serif);margin:0 auto .42em;-webkit-text-stroke:.25px}
+.story b,.heart{color:#a62d21}
+.story p{max-width:44em;margin:.45em auto;text-align:left;font-weight:500;line-height:1.72}
+.entrance{margin-top:1em;display:flex;justify-content:center;gap:1em;align-items:center}
+.entrance:before,.entrance:after{content:'';width:22%;height:4px;border-block:1px solid #d7ad62;mask-image:linear-gradient(to right, transparent,black)}
+.entrance:after{transform:scaleX(-1)}
+.entrance button{min-width:35%;padding:10px 22px;letter-spacing:.08em}
+#resume{margin:18px auto 0;font-size:14px}
+/* The survivor strip, draw and tournament book share the same portraits. */
+#schedule{width:max-content;min-width:0;margin:0;padding:0;left:50%;transform:translateX(-50%);gap:9px}
+#schedule:hover{filter:brightness(.9)}
+#schedule .livingLabel{font-size:15px;color:var(--ink)}
+.littleFaces{display:flex;align-items:center}
+.littleFaces canvas{height:42px;width:42px;margin-left:-7px;filter:drop-shadow(0 2px 0 #4d250b22)}
+.littleFaces canvas:hover{transform:translateY(-3px)}
+.survivors,.tickets{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
+.candidate,.ticket{flex:0 0 22%;display:flex;align-items:center;flex-direction:column;padding:6px 2px;border:1px solid #c3995f;background:#fff7d9;border-radius:10px;font-size:14px;line-height:1.5}
+.candidate.called{background:#ffda79;border-color:#a66324}
+.candidate canvas{width:54px;max-width:100%}
+.candidate small{color:#845130}
+.lore{padding:10px 14px;background:#fff6d5;border-radius:9px;border:1px solid #c69954}
+.lore b{color:#9e3824;white-space:nowrap}
+.lore em{display:block;border-top:1px dashed #caa368;margin-top:8px;padding-top:6px;font-size:14px;font-style:normal}
+#lottery{width:max-content;max-width:94vw;text-align:center;overflow:visible;padding:25px clamp(15px,2.6vw,36px)}
+#lottery::backdrop{background:#311d1366;backdrop-filter:blur(7px)}
+.draw-title{font:900 clamp(21px,2.1vw,30px) var(--serif);letter-spacing:.05em;margin-bottom:20px}
+.ticket{flex:0 0 auto;width:min(9vw,98px);border:2px solid #bb945c;transition:transform .09s,background .09s}
+.ticket canvas{width:90%}
+.ticket.red{background:#ffd5bf;border-color:#ac392b;color:#94271a;transform:translateY(-6px)}
+.ticket.blue{background:#d5ecff;border-color:#326a9e;color:#25578c;transform:translateY(-6px)}
+.ticket.rest{opacity:.57}
+#versus{font-size:19px;font-weight:bold;margin:15px 0}
+#versus b{color:var(--red)}
+#versus strong{color:var(--blue)}
+#lottery .link{font-size:13px}
+#bubble{width:max-content;max-width:76%;white-space:normal;line-height:1.45;text-align:center;font-size:max(13px,1.42cqw);padding:.68cqw 1.3cqw}
+#bubble b{white-space:nowrap}
+.quote{line-height:1.5;overflow-wrap:anywhere;min-height:4.3em;align-content:center}
+@media(max-width:1080px) and (min-width:731px){
+ .littleFaces canvas{width:33px;height:33px}
+ #schedule .livingLabel{font-size:14px}
+ .quote{font-size:13px;padding:6px}
+}
+@media(min-width:731px) and (max-width:920px){
+ #schedule .littleFaces{display:none}
+ #schedule{width:170px;gap:6px}
+}
+@media(max-width:730px){
+ #opening{margin:auto;padding:5px;border-radius:17px}
+ #parade{border-radius:11px 11px 4px 4px}
+ .story{padding:18px 5% 24px;font-size:15px}
+ .story p{line-height:1.8;margin:.8em auto}
+ .story h2{font-size:clamp(17px,4.6vw,23px)}
+ .entrance{gap:8px}.entrance button{white-space:nowrap;font-size:17px}
+ .aside{display:none}
+ .date{font-size:2.42cqw;top:.65cqw}.panorama h1{font-size:6.8cqw;top:3.9cqw}
+ .panorama h1 span{font-size:2.84cqw;margin-top:.86cqw}
+ #schedule{left:auto;transform:none;width:100%;height:35px;gap:6px}
+ #schedule .livingLabel{font-size:13px}
+ .littleFaces canvas{width:min(9vw,39px);height:min(9vw,39px);margin-left:-7px}
+ .candidate,.ticket{font-size:12px}
+ .tickets{width:min(80vw,450px);gap:7px}
+ .ticket{width:22%}
+ #bubble{max-width:94%;font-size:3.15cqw;top:10.6cqw;padding:.65cqw 1.4cqw;border-radius:11px;line-height:1.38}
+ .quote{padding:6px 4px;font-size:12.5px;min-height:5.5em}
+ .stage{font-size:2.45cqw}
+ .hud.empire{font-size:2.87cqw;gap:.45cqw;padding-inline:2cqw 1.2cqw}
+ .hud.empire~.stage{left:54%;font-size:2.31cqw}
+}
+@media(prefers-reduced-motion:reduce){
+ .ticket,#lottery{transition:none;animation:none}
+}
+/* Siege scouting is available before buying orders and between battles. */
+.finish.council{display:grid;grid-template-columns:minmax(0,1fr);padding:12px 18px 15px;gap:10px}
+.scouts,.scout-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.scouts button,.scout-tabs button{border:1px solid #b88c51;border-radius:10px;background:#fff8db;font-size:15px;color:#633b25}
+.scouts button{display:flex;align-items:center;justify-content:center;gap:13px;padding:2px 9px}
+.scouts b{font:700 23px Georgia;color:#9f4d21}
+.badges{display:flex;align-items:center}
+.badges canvas{width:37px;margin:-2px 0 -2px -6px}
+.council-orders{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.council .buy{padding:7px 4px;gap:2px}
+.council p{margin:3px 0}
+.scout-tabs button{font-size:14px;padding:8px 2px}
+.scout-tabs button[aria-pressed=true]{color:#fff8df;background:#8d3726;border-color:#682619}
+.scout-side{padding:10px 14px 12px;background:#fff6d9;border:1px solid #cb9f61;border-radius:12px;margin:13px 0}
+.scout-side h3{display:flex;align-items:center;gap:6px;font-size:16px;color:var(--red);margin:0 0 6px}
+.scout-side.enemy h3{color:var(--blue)}
+.scout-side h3 canvas{width:44px;margin:-7px 0 -4px -5px}
+.scout-side h3 small{margin-left:auto;white-space:nowrap}
+.scout-side .roster{gap:3px 9px}
+.scout-side p{margin:9px 0;line-height:1.55;font-size:14px}
+.supporters{display:flex;gap:6px}
+.supporters div{display:grid;justify-items:center;flex:1;border-radius:7px;border:1px solid #e1be7e;background:#ffecc0;padding:0 2px 6px;font-size:13px;color:#805133}
+.supporters b{color:var(--ink);margin-bottom:2px}
+.supporters canvas{width:45px}
+@media(max-width:960px){
+ .council-orders{gap:9px}.council .buy small{font-size:12px}
+ .scouts button{font-size:13px;gap:7px}.badges canvas{width:32px}
+}
+@media(max-width:900px){
+ .council-orders{flex-wrap:wrap}.council .orders{flex-basis:100%}
+ .council .buy{white-space:normal}
+}
+@media(max-width:730px){
+ .finish.council{padding:12px;gap:12px}
+ .scouts,.scout-tabs{gap:5px}
+ .scouts button{display:grid;gap:4px;justify-items:center;position:relative;padding:5px 1px 3px;font-size:12px}
+ .scouts b{display:none}.badges{padding-left:5px}.badges canvas{width:min(7.5vw,36px)}
+ .council-orders{text-align:left}.council .orders{gap:5px}.council .buy{padding:5px 3px}
+ .council .mini{font-size:12px}.council .buy small{font-size:11px}
+ .scout-tabs button{font-size:12px}.scout-side{padding:9px}
+ .scout-side h3{font-size:13px;gap:3px}.scout-side h3 canvas{width:35px}
+ .supporters div{font-size:12px}.supporters canvas{width:39px}
+}
+
+</style>
+</head>
+<body>
+<section id="opening" class="paper" aria-label="大会序幕" hidden>
+  <div class="panorama">
+    <canvas id="parade" width="2240" height="840" aria-hidden="true"></canvas>
+    <div class="date">1444 年　·　瓦尔纳之战前夕</div>
+    <h1>神罗姐妹花的比武！<span>失败了就要嫁给奥斯曼大姐姐哦~</span></h1>
+    <span class="aside mom">等等，先把炮放下呀！</span>
+    <span class="aside sis">房间都收拾好啦 ♥</span>
+  </div>
+  <div class="story">
+    <h2>你是<b>罗马宗座</b>，大家的教会妈妈。</h2>
+    <p>奥斯曼姐姐想要娶走神圣罗马的好姐妹们！不要啊姐姐我把特兰西瓦尼亚送给你！（不是）总而言之，每场从<b>存活名单</b>里抽两位比武。赢家收走对方的领地，输家就要被送去<b>奥斯曼姐姐的后宫</b>哦 <span class="heart">♥</span></p>
+    <p>别慌，妈妈！下注时给<b>国库</b>留点钱，决战就能拆炮、拦援军。冠军统一神圣罗马帝国后，再<b>连赢三轮</b>就能接大家回家。输一轮嘛……她也要嫁过去啦！</p>
+    <div class="entrance"><button class="primary" data-do="begin">抽出首战姐妹　›</button></div>
+    <button id="resume" data-do="resume" class="link" hidden>继续上届大会</button>
+  </div>
+</section>
+<main id="game" hidden>
+  <header>
+    <div class="brand"><canvas id="logo" width="144" height="144"></canvas><h1>神罗姐妹花的比武！<span>失败了就要嫁给奥斯曼大姐姐哦~</span></h1></div>
+    <button id="schedule" class="flat" aria-label="查看存活名单与战报"></button>
+    <div class="tools">
+      <button id="bank" class="flat" title="查看罗马国库"></button>
+      <button id="sound" class="round" title="音效"></button>
+      <button id="help" class="round" aria-label="玩法说明" title="玩法说明">?</button>
+    </div>
+  </header>
+  <section class="arena" aria-label="比武场">
+    <canvas id="field" width="2240" height="840" aria-label="双方纹章球军队自动作战"></canvas>
+    <div id="hud"></div>
+    <div id="vs" aria-hidden="true"></div>
+    <div id="bubble" role="status"></div>
+    <div id="banner"></div>
+    <div id="paused" hidden>已暂停</div>
+  </section>
+  <section id="deck" aria-label="罗马看台"></section>
+  <footer id="footer"></footer>
+</main>
+<dialog id="lottery" aria-label="存活名单抽签"></dialog>
+<dialog id="book"><div id="page"></div><button aria-label="关闭" id="close" class="round">×</button></dialog>
+<script>
+'use strict';
+// All wagers are settled outside the combat simulation.
+const realms = {
+  nurnberg: {
+    name:'纽伦堡', skill:'双响炮', desc:'巨炮第二轮连开两炮', history:'纽伦堡在 1388 年就有一门名叫克里姆希尔特的巨炮。', plan:'瞄人堆，轰两次。巨炮若提前退场，手铳兵就来补射。',
+    boast:'妈妈，捂好耳朵哦！我家小克今天有点儿想打喷嚏～', cry:'啊啾！呀，还有一个……啊——啾！', lose:'呜，奥斯曼姐姐，后宫的门有多宽呀？我家炮认床……', win:'嘿嘿，小克只打了两个喷嚏，怎么就多了块地呀？',
+    army:'cannon gun gun gun guard guard guard guard', special:'cannon'
+  },
+  bern:{
+    name:'伯尔尼', skill:'姐妹救援', desc:'友军半血，全队加速救场', history:'1339 年劳彭之战，伯尔尼人击败面前的对手后赶去援助盟军。', plan:'首位战友降到半血，全军加速 5 秒，长戟兵赶去解围。小心挤进炮口！',
+    boast:'妹妹们，出门前排好队呀，回家我可要挨个数的哦！', cry:'谁在喊姐姐？哎哟哟，快躲到我背后来！', lose:'那、那个……我能先把妹妹们的围巾织完再走吗？', win:'一、二、三……咦？牵着我的这只小手是对面的呀♡',
+    army:'halberd halberd halberd halberd halberd bow bow bow', special:'halberd'
+  },
+  bohemia:{
+    name:'波希米亚', skill:'车垒', desc:'接战后，车队周围减伤', history:'胡斯战争中，军队把战车连接起来，构成能抵御骑兵的移动堡垒。', plan:'接敌时战车和车旁的部下获得 6 秒防护，冲得太远可就吃不到了。',
+    boast:'上车啦上车啦！去帝都的坐前排，晕车的抱紧我～', cry:'吱——刹住啦！快把车连起来，别夹着辫子呀！', lose:'呜呜，去后宫的路我认得……谁帮我倒一下车嘛？', win:'叮咚！本次战车临时加站，下一站，刚赢来的地盘♪',
+    army:'wagon wagon gun gun gun flail flail flail', special:'wagon'
+  },
+  austria:{
+    name:'奥地利', skill:'破阵冲锋', desc:'骑士首轮冲锋强力击退', history:'哈布斯堡公爵利奥波德三世曾亲率骑士军队，在 1386 年森帕赫战役中落败。', plan:'排头骑士冲锋时能把前排撞飞，遇上长矛阵容易吃亏。',
+    boast:'亲爱的，动手前再想想嘛，婚书我都替你填好啦♡', cry:'好嘛，不肯骑白马过来，那我就骑过去啦！', lose:'啊啦，来接我的居然是奥斯曼姐姐的花轿？', win:'嘻嘻，地契到手啦！婚书嘛……先替你留着哦♡',
+    army:'knight knight knight pike pike pike bow bow', special:'knight'
+  },
+  mainz:{
+    name:'美因茨', skill:'大赦', desc:'战况危急时，全军回血', history:'美因茨大主教是选帝侯之一，有权召集国王选举。', plan:'靠盾卫扛住远程打击，开出一次全体治疗。倒下的部下无法复活。',
+    boast:'来，开战前先祈祷……欸，谁许愿让我平地摔的呀？', cry:'痛痛飞走～好了，躺地上装晕的也起来啦！', lose:'妈妈，去后宫可以带选票吗？我想选个寝室长～', win:'咳咳，本次表决一票赞成，零票反对。我当选啦！',
+    army:'guard guard guard guard bow bow flail flail', special:'guard'
+  },
+  saxony:{
+    name:'萨克森', skill:'不屈', desc:'首名部下倒下，全军增伤', history:'萨克森在 1423 年获得选帝权。银矿也是当地财富的重要来源。', plan:'首名部下倒下，队伍伤害提升 5 秒。长矛挡骑兵，手铳负责追击。',
+    boast:'妈妈听，叮铃叮铃～猜猜是我的盔甲，还是我的零花钱？', cry:'不许欺负我家姑娘！军饷翻倍，给我敲回去！', lose:'呜……我能回来一趟吗？枕头底下还藏了两枚银币。', win:'说好赢了请客的！哎呀，怎么连对面的都排上队了？',
+    army:'pike pike pike halberd halberd halberd gun gun', special:'pike'
+  },
+  lubeck:{
+    name:'吕贝克', skill:'齐射', desc:'弩手集体追加一轮射击', history:'吕贝克是汉萨同盟的贸易重镇，有「汉萨女王」的美称。', plan:'从商船上下来的弩手，能在交战时集体追加一轮齐射。怕被骑兵贴脸。',
+    boast:'叩叩～汉萨商船到港啦！请问哪位订了一整箱弩箭呀？', cry:'弩手妹妹们，再送一轮！今天全场包邮哦～', lose:'欸？去后宫只有单程票？那我回程的积分怎么办呀！', win:'谢谢惠顾～下回再来，我给你盖个老顾客的小印章！',
+    army:'bow bow bow bow pike pike guard guard', special:'bow'
+  },
+  ulm:{
+    name:'乌尔姆', skill:'小城奇迹', desc:'主将半血时回血并震退敌军', history:'乌尔姆曾在施瓦本城市同盟中担任领导角色。小城也能带领大军。', plan:'主将降到半血时会突然回血并震开周围的敌人。贴身围攻她要当心。',
+    boast:'妈妈，再往左看一点点……对，地图上那颗小星星就是我！', cry:'哼唧！本世界霸主只是蹲下来系了个鞋带！', lose:'奥斯曼姐姐，点名时请叫我全名，世界霸主乌尔姆！', win:'快拿地图来！嘿嘿，这下写得下我的全名了吧？',
+    army:'pike pike bow bow guard guard halberd halberd', special:'guard'
+  },
+  ottoman:{
+    name:'奥斯曼', skill:'近卫令', desc:'号令全军，加快攻击速度', history:'苏丹以近卫军守卫宫廷。至于在宫里收留落败诸侯，是这场大会的奇怪约定。', plan:'近卫令使全军攻速提升 5 秒。还会请后宫的两位姐妹派兵相助。',
+    boast:'哎呀呀，七位妹妹都坐好啦，还空着姐姐身边这个位子呢♡', cry:'近卫们，去接妹妹啦！当心她新戴的皇冠哦～', lose:'好啦好啦，放人就是了。路上饿了记得拆开点心盒哦。', win:'人都到齐啦，教会妈妈也来嘛！我给你留了上座♡',
+    army:'cannon knight knight guard guard gun gun', special:'gun'
+  }
+};
+const arms = {lord:'主将',gun:'手铳兵',cannon:'巨炮',guard:'盾卫',halberd:'长戟兵',bow:'弩手',wagon:'战车',flail:'连枷兵',knight:'骑士',pike:'长矛兵'};
+const lands = {
+  meadow:['春日草场','开阔平地，适合骑兵冲锋和远程交火。'],
+  ford:['浅水渡口','涉水会减速，正中的桥面照常通行。'],
+  ruins:['旧帝国道','石板路让步兵走得更快，留给远程部队的时间更少。'],
+  siege:['新月城下','连赢三轮才能接回姐妹，输一轮冠军也要嫁给奥斯曼。']
+};
+const siegeStages=['新月城下','玫瑰庭院','星夜宫门'];
+const siegePlans=[
+  {tactic:'charge',style:'骑兵冲阵',army:'cannon knight knight knight guard bow',reinforcement:'knight',
+   skill:'迎亲冲锋',desc:'骑兵加速冲阵，撞退前排',cry:'白马排好队呀！姐姐今天可是来迎亲的♡',
+   plan:'骑士接近时加速冲锋，撞开前排。长矛能挡住冲势，长戟兵可以趁机围攻。'},
+  {tactic:'volley',style:'远程齐射',army:'cannon knight knight bow bow gun guard',reinforcement:'gun',
+   skill:'花雨齐射',desc:'弩手和手铳兵追加一轮齐射',cry:'一、二、三，撒花！欸，谁把花瓣换成箭了？',
+   plan:'开战约七秒时，弩手和手铳兵会一起补射。盾卫能抵挡远程火力，骑兵有机会冲进后排。'},
+  {tactic:'guard',style:'重盾近卫',army:'cannon knight knight guard guard flail flail gun',reinforcement:'guard',
+   skill:'近卫令',desc:'全军攻速提高 40%，持续五秒',cry:'近卫们，守好大门！可别让新娘跑了呀～',
+   plan:'盾卫挡住远射，连枷专打持盾部队。第八秒吹响近卫令，全军攻速提高 40%，持续五秒。'}
+];
+function commanderProfile(id,options){
+  return id==='ottoman'&&options?.tactic?{...realms[id],...siegePlans[options.stage]}:realms[id];
+}
+const policies = [
+  ['wheel','卸掉炮轮','移除奥斯曼的巨炮',100],
+  ['letter','递封密信','每轮拦下一名援兵',60],
+  ['horse','买错船票','两名骑士迟到 18 秒',60]
+];
+const nameOf = id=>realms[id].name;
+function newLeague(){
+  const pool=Object.keys(realms).filter(n=>n!=='ottoman');
+  return {pool,seed:1+Math.floor(Math.random()*1e8),log:[],bank:0,cash:20,pick:0,rate:50,orders:[],phase:'intro',series:true,classicThrough:6};
+}
+function outcome(g,i=g.log.length){
+  if(i<=7)return null;
+  if(g.log[i-1].winner==='ottoman')return 'wedding';
+  return i===10?'home':null;
+}
+function survivors(g,i=g.log.length){
+  const end=outcome(g,i);
+  if(end)return end==='home'?[...g.pool]:[];
+  const out=new Set(g.log.slice(0,Math.min(i,7)).map(r=>r.loser));
+  return g.pool.filter(n=>!out.has(n));
+}
+function fixture(g,i){
+  if(i<0||i>9||i>g.log.length)return [];
+  const past=g.log[i];
+  if(past)return past.side?[past.loser,past.winner]:[past.winner,past.loser];
+  if(outcome(g,i))return [];
+  const bag=survivors(g,i);
+  if(i>=7)return [bag[0],'ottoman'];
+  if(g.legacy?.index===i)return g.legacy.pair;
+  // One reproducible draw without replacement per match, independent of combat.
+  let state=(g.seed+Math.imul(i+1,0x9e3779b9))>>>0;
+  function draw(){
+    state=(state+0x6d2b79f5)>>>0;
+    let z=Math.imul(state^(state>>>15),state|1);
+    z^=z+Math.imul(z^(z>>>7),z|61);
+    const roll=((z^(z>>>14))>>>0)/4294967296;
+    return bag.splice(Math.floor(roll*bag.length),1)[0];
+  }
+  return [draw(),draw()];
+}
+function field(g,i){
+  return i>=7?'siege':['meadow','ford','ruins'][((g.tutor?0:g.seed)+i+Math.floor(i/3))%3];
+}
+function inherited(g,nation,i){
+  return g.log.slice(0,Math.min(i,7)).filter(r=>r.winner===nation).map(r=>r.loser);
+}
+function captured(g){
+  return [g.log[0].loser,g.log[5].loser];
+}
+// Pick from the entire conquered empire, including a defeated ally's former vassals.
+// Equal priorities keep the original order of elimination. No draw consumes combat RNG.
+function imperialRecruits(g){
+  const reserves=g.log.slice(0,7).map(r=>r.loser);
+  const groups=[];
+  function draft(priority){
+    const rank=id=>priority.findIndex(group=>group.includes(realms[id].special));
+    reserves.sort((a,b)=>rank(a)-rank(b));
+    groups.push(reserves.splice(0,3));
+  }
+  draft([['pike'],['halberd'],['wagon','guard'],['knight','bow'],['cannon']]);
+  draft([['guard'],['knight','bow'],['wagon','halberd','pike'],['cannon']]);
+  // The last uncalled realm joins at the palace. Veterans reinforce the breach.
+  const veterans=g.log.slice(0,7).map(r=>r.loser).filter(id=>!reserves.includes(id));
+  const front=['cannon','halberd','wagon','knight'];
+  veterans.sort((a,b)=>Number(front.includes(realms[b].special))-Number(front.includes(realms[a].special)));
+  groups.push([...reserves,...veterans.slice(0,3)]);
+  return groups;
+}
+function expedition(g,nation,stage,orders){
+  const body=[{nation,type:'lord'}];
+  if(nation==='ottoman'){
+    const plan=siegePlans[stage];
+    let late=orders.includes(2)?2:0;
+    for(const type of plan.army.split(' ')){
+      if(type==='cannon'&&orders.includes(0))continue;
+      const unit={nation,type};
+      if(type==='knight'&&late>0){unit.delay=18;late--}
+      body.push(unit);
+    }
+    if(!orders.includes(1))body.push({nation,type:plan.reinforcement,reinforcement:true});
+  }else{
+    const allies=imperialRecruits(g)[stage];
+    const home=realms[nation],troops=home.army.split(' ');
+    const ranks=[
+      ['pike','halberd','wagon','guard','bow','flail','gun','knight','cannon'],
+      ['guard','knight','bow','gun','wagon','pike','halberd','flail','cannon'],
+      ['flail','halberd','knight','pike','wagon','gun','guard','bow','cannon']
+    ][stage];
+    // The champion retains her own specialty, even when departing with four allies.
+    troops.splice(troops.indexOf(home.special),1);
+    troops.sort((a,b)=>ranks.indexOf(a)-ranks.indexOf(b));
+    for(const type of [home.special,...troops.slice(0,7-allies.length)])body.push({nation,type});
+    for(const id of allies)body.push({nation:id,type:realms[id].special});
+  }
+  return body;
+}
+function usesExpedition(g,i){
+  return i>=7&&i<=9&&i>(g.classicThrough??6)&&g.pool?.length===8;
+}
+function squad(g,nation,i,orders=[]){
+  if(usesExpedition(g,i)&&(nation==='ottoman'||nation===g.log[6].winner)){
+    return expedition(g,nation,i-7,orders);
+  }
+  const body=realms[nation].army.split(' ').map(type=>({nation,type}));
+  if(nation==='ottoman'){
+    // The palace handgunners arrive one per round. Guest units are separate.
+    if(!g.oldSiege||i!==7)body.splice(5,Math.max(0,9-i));
+    if(orders.includes(0))body.shift();
+    if(orders.includes(2))body.filter(u=>u.type==='knight').forEach(u=>u.delay=18);
+    captured(g).forEach((id,j)=>{if(j||!orders.includes(1))body.push({nation:id,type:realms[id].special});});
+  } else {
+    for(const id of inherited(g,nation,i)){
+      // Keep the original signature formation and all earlier recruits.
+      let pos=body.findLastIndex(u=>u.nation===nation&&u.type!==realms[nation].special);
+      if(pos===-1)pos=body.findLastIndex(u=>u.nation===nation);
+      body[pos]={nation:id,type:realms[id].special};
+    }
+  }
+  return [{nation,type:'lord'},...body];
+}
+function fightOptions(g,i,orders=g.orders){
+  const [a,b]=fixture(g,i);
+  return {left:squad(g,a,i),right:squad(g,b,i,orders),seed:g.seed+i*7109,terrain:field(g,i),stage:i-7,
+    tactic:usesExpedition(g,i)?siegePlans[i-7].tactic:undefined};
+}
+function betInfo(g,odds){
+  const amount=Math.round(g.cash*g.rate/100);
+  return {stake:amount,save:g.cash-amount,pay:Math.round(amount*odds[g.pick])};
+}
+function expenses(g){return g.orders.reduce((a,i)=>a+policies[i][3],0);}
+function settle(g,side,odds,seconds){
+  const i=g.log.length,[a,b]=fixture(g,i), final=i>=7;
+  if(!a||!b)throw new Error('本届大会已经结束');
+  const {stake,save,pay}=betInfo(g,odds), won=side===g.pick;
+  const paid=final||!won?0:pay;
+  const rec={winner:side?b:a,loser:side?a:b,stake:final?0:stake,pick:g.pick,paid,save:final?0:save,
+    orders:[...g.orders],seconds,odds,side};
+  if(final){if(i===7)g.bank-=expenses(g);g.cash=0;}
+  else{
+    g.bank+=save+(i===6?paid:0);
+    g.cash=i===6?0:paid+20;
+  }
+  g.log.push(rec);
+  g.phase='result';
+  return rec;
+}
+
+</script>
+<script>
+'use strict';
+// Draw at a common radius of 30, so the roster, the battlefield and the
+// tournament book use the very same little coats of arms.
+function drawBall(c,nation,x,y,r,type='lord',dir=1,mood='',team=0,swing=0,tilt=0){
+  const ink='#352331', gold='#ffcc49', shine='#fff3a6', silver='#e7f2f7',shade='#8092a1',red='#d5393e',white='#fff8e9',
+        trim=team?'#327ad8':'#dd4243',dark=team?'#184b94':'#972537',isLord=type==='lord';
+  c.save();c.translate(x,y);c.rotate(tilt);c.scale(dir*r/30,r/30);c.lineCap='round';c.lineJoin='round';
+  function shape(f,line=ink,w=2.6){if(f){c.fillStyle=f;c.fill()}if(line){c.lineWidth=w;c.strokeStyle=line;c.stroke()}}
+  function path(s,...a){let p=new Path2D(s);let [f,line=ink,w=2.5]=a;if(f){c.fillStyle=f;c.fill(p)}if(line){c.lineWidth=w;c.strokeStyle=line;c.stroke(p)}}
+  function dot(a,b,d,color,stroke=null,w=2.5,e=d,rot=0){c.beginPath();c.ellipse(a,b,d,e,rot,0,2*Math.PI);shape(color,stroke,w)}
+  const line=(s,color,w)=>path(s,null,color,w);
+  // Sash and the split ends of the company pennant
+  if(type!=='portrait'&&nation!=='rome'){
+    path('M-21 -1 Q-34 -5 -43 3 L-37 7 -41 13 Q-26 9 -20 14 Z',trim);
+    path('M-23 6 Q-35 7 -35 19 L-28 16 -26 22 -16 11Z',dark);
+  }
+  if(type==='knight')path('M-14 -31 Q-22 -58 -43 -43 Q-53 -33 -47 -20 Q-40 -34 -27 -26Z',trim);
+  // Shield fields
+  c.save();dot(0,0,30,white);c.clip();
+  const rect=(a,b,d,h,color)=>{c.fillStyle=color;c.fillRect(a,b,d,h)};
+  if(nation==='nurnberg'){
+    rect(-32,-32,33,64,'#ffca42');
+    rect(0,-32,34,64,red);
+    for(let i=-46;i<50;i+=19)path('M0 '+i+'l32 -32v10L0 '+(i+10)+'Z',white,null);
+    path('M0 -16L-9 -20 -16 -15 -10 -14 -5 -8 Q-18 -14 -26 -23 L-24 -10 -13 -5 -26 -8 -23 -2 -10 2 -24 2 -20 8 -8 7 -17 14 -12 17 -5 11 -9 21 0 16Z','#24202b',null);
+    line('M0 -29V29',ink,1.5);
+  }else if(nation==='bern'){
+    rect(-32,-32,64,64,'#d74238');path('M-32 -46L34 20V51L-32 -15Z',gold,null);
+    path('M-22 -19L-16 -21 -8 -11 Q4 -6 4 3L14 9 19 8 22 12 18 15 16 21 10 20 12 15 4 11 0 15 -4 11 -2 7 -10 -1 -16 0 -20 -7 -13 -7 -15 -14Z','#241f27',null);
+    dot(13,7,3,ink);
+  }else if(nation==='austria'){
+    rect(-32,-32,64,64,red);rect(-32,-10,64,20,white);
+  }else if(nation==='mainz'){
+    rect(-32,-32,64,64,'#c72539');dot(-5,0,18,null,white,4);dot(-5,0,5,white);
+    for(let i=0;i<6;i++)line('M-5 0L'+(-5+18*Math.sin(i*1.047))+' '+(18*Math.cos(i*1.047)),white,3.2);
+  }else if(nation==='saxony'){
+    rect(-32,-32,64,64,gold);
+    for(let j=-30;j<30;j+=12)rect(-31,j,63,6,'#29242c');
+    path('M-32 -38L32 24V36L-32 -25Z','#319e52',ink,1);
+    for(let i=-3;i<3;i++)dot(i*8+3,i*8-5,3.2,'#24653d');
+  }else if(nation==='bohemia'){
+    rect(-32,-32,64,64,'#c1273c');
+    path('M-19 16Q-9 12 -14 2L-6 -9 -10 -15 -4 -20 6 -18 12 -11 5 -9 2 -4 14 -8 19 -13 20 -4 3 3 -3 10 9 11 12 22 1 20 4 15 -8 14 -9 23 -19 20Z',white,null);
+    line('M-12 9Q-27 6 -19 -12 Q-15 -19 -19 -22 M-13 6Q-30 1 -24 -13',white,3);
+    path('M-8 -18L-11 -24 -4 -22 1 -26 6 -21 11 -23 7 -17Z',gold,null);
+  }else if(nation==='ottoman'){
+    rect(-32,-32,64,64,'#167974');dot(-5,1,17,white);dot(2,-3,15,'#167974');
+  }else if(nation==='rome'){
+    rect(-32,-32,64,64,'#fff8e6');rect(-32,-32,25,64,gold);
+    line('M-27 2L-11 18M-12 1L-26 17','#843222',3);
+    dot(-23,15,3,gold,'#843222',1.6);dot(-13,16,3,white,'#843222',1.6);
+  }else if(nation==='lubeck')rect(-32,0,64,32,red);
+  else if(nation==='ulm')rect(-32,-32,64,32,'#252434');
+  let g=c.createRadialGradient(-9,-13,9,-6,-12,42);
+  g.addColorStop(0,'#ffedb325');g.addColorStop(.61,'#fffff000');g.addColorStop(.67,'#34153025');g.addColorStop(1,'#36162f55');
+  rect(-32,-32,64,65,g);dot(-18,-14,6,'#ffffff76',null,0,3,-.72);
+  c.restore();
+  dot(0,0,30,null,ink,isLord?2.8:3.4);
+  // Eyes
+  for(const m of [0,1]){
+    const X=m?19:0,Y=1;
+    if(mood==='ouch')line(m?'M24 -4L15 1L24 6':'M-6 -4L4 1L-6 6',ink,4);
+    else if(mood==='happy')line('M'+(X-6)+' 4q6 -13 12 0',ink,3);
+    else if(mood==='sad'){dot(X,Y+2,6,white,ink,2.6,7);dot(X+3,Y+11,3,'#62c7ff',ink,1.4,6)}
+    else if(mood==='blink')line('M'+(X-6)+' 2h12',ink,3.2);
+    else if(isLord||mood==='angry'){
+      path(m?'M13 -1L25 -7Q28 9 19 9Q12 9 13 -1Z':'M-9 -7L8 -1Q8 11 -2 9Q-9 8 -9 -7Z','#fff',ink,2.6);
+    }else dot(X,Y,6.4,'#fff',ink,2.8,8.4);
+  }
+  if(isLord){dot(-10,10,5,'#f78880ac',null,0,2.5);dot(22,11,3,'#f78880ac',null,0,2)}
+  if(isLord&&nation!=='rome'){
+    c.save();c.translate(-5,-24);c.rotate(-.18);
+    if(nation==='ottoman'){
+      dot(0,0,26,white,ink,2.5,14);dot(-7,-5,18,white,ink,2,11,.3);
+      dot(5,-4,20,white,ink,2,9,-.35);dot(8,-2,6,gold,ink,2);dot(8,-2,3,'#37bda6');
+    }else{
+      path('M-17 5L-23 -17 -10 -10 -1 -24 8 -10 21 -18 16 5 Q-1 0 -17 5Z',gold,ink,2.7);
+      path('M-16 3L-19 -10 -10 -6 -2 -18 3 -6 16 -10 14 3Z','#ee9623',null);
+      path('M-18 -2Q0 -7 17 -2L18 5Q0 1 -18 5Z',gold,ink,2);
+      line('M-15 0 Q-4 -3 13 0',shine,1.8);
+      for(const [a,b] of [[-23,-17],[-1,-24],[21,-18]])dot(a,b,3.25,shine,ink,1.8);
+      path('M0 -8L5 -3 0 3 -5 -3Z',trim,ink,1.6);
+    }
+    c.restore();
+  }else if(nation==='rome'){
+    c.save();c.translate(-4,-19);c.rotate(-.12);
+    line('M0 -25V-40M-5 -35H5',ink,6);
+    line('M0 -25V-40M-5 -35H5',gold,3);
+    path('M-24 2L-20 -9Q-18 -32 0 -31Q19 -32 20 -9L24 2Z',white,ink,2.5);
+    for(const [w,y] of [[15,-19],[20,-10],[24,0]]){
+      path('M-'+w+' '+y+'Q0 '+(y-6)+' '+w+' '+y+'v5Q0 '+(y-1)+' -'+w+' '+(y+5)+'Z',gold,ink,1.9);
+      dot(0,y,3,'#db3736',ink,1.2);
+      for(const a of [-.68,.68])dot(a*w,y+1,1.4,shine);
+    }
+    c.restore();
+  }else if(type==='bow'||type==='gun'){
+    path('M-28 -10Q-20 -34 -6 -33L7 -43 6 -31Q18 -28 27 -13Z',type==='gun'?'#a66944':'#4d9362',ink,3);
+    path('M-34 -10Q-6 -21 32 -12L30 -7 Q-7 -12 -34 -4Z',type==='gun'?'#e7ae68':'#91bd5d');
+    line('M-16 -15Q-24 -36 -36 -31',white,4);
+  }else if(type!=='portrait'){
+    path('M-30 -8 Q-28 -35 0 -34 Q24 -33 29 -11 L-30 -8Z',shade,ink,3);
+    path('M-26 -13 Q-19 -35 4 -31Q16 -29 20 -15Z',silver,null);
+    path('M-4 -34 L4 -33 6 -14 -4 -12Z',shade,ink,2);
+    path('M-33 -10 Q-4 -19 32 -12L32 -6 Q-2 -12 -33 -3Z',silver,ink,3);
+    dot(-20,-10,2,ink);dot(18,-11,2,ink);
+  }
+  // Equipment pivots about the glove.
+  if(type==='guard'){
+    path('M11 6L27 2 44 7 41 23 27 33 14 24Z',silver);
+    path('M16 9L27 6 39 10 37 20 27 28 18 21Z',trim,null);
+    line('M27 10V23M21 15 H33',white,3.4);
+  }else if(type==='wagon'||type==='cannon'){
+    if(type==='cannon'){
+      c.save();c.translate(-swing*10,0);path('M-3 18L47 0 52 17 2 35Z','#515368',ink,3);line('M4 20L45 6','#a5afbd',3);
+      path('M41 -1L50 -5 57 16 47 20Z',shade,ink,3);c.restore();
+    }else{
+      path('M-41 4H38L35 30H-36Z','#bb743c',ink,3);
+      line('M-38 14H35 M-35 24H34 M-30 6V29M23 5V27','#68351e',2.4);
+      dot(-23,29,10,'#82482a',ink,3);dot(-23,29,4,gold);
+    }
+    dot(20,26,12,'#854632',ink,3);dot(20,26,8,'#dc9e55',ink,2);dot(20,26,3,ink);
+  }else if(type!=='portrait'&&nation!=='rome'){
+    c.save();c.translate(24,14);c.rotate(swing*(type==='bow'||type==='gun'?-.24:1));
+    if(type==='gun'){
+      line('M-8 6 L34 -9',ink,12);line('M-8 6L12 -2','#a2643c',7);line('M11 0L34 -9',shade,6);line('M32 -13L35 -5',ink,4);
+    }else if(type==='bow'){
+      line('M5 -27Q39 -13 17 17',ink,8);line('M5 -27Q39 -13 17 17','#eca14b',4);line('M5 -27L-2 1 17 17M0 0L37 -13',ink,2.5);path('M38 -14L27 -15 31 -7Z',silver);
+    }else if(isLord){
+      c.scale(.68,.68);path('M-2 -8L13 -47 22 -54 23 -42 5 -6Z',silver,ink,3);line('M-6 -11L11 -4',ink,8);line('M-6 -11L11 -4',gold,4.5);
+    }else{
+      const height=type==='knight'||type==='pike'?1.22:1;
+      c.scale(1,height);line('M-5 11 L22 -48',ink,8);line('M-5 11 L22 -48','#be7441',3);
+      if(type==='flail'){
+        line('M22 -48L39 -42 44 -31',ink,3);dot(44,-25,10,shade,ink,3);
+      }else{
+        path('M13 -40L28 -65 23 -36Z',silver);
+        if(type==='halberd')path('M21 -47Q36 -43 39 -50Q45 -32 26 -28Q31 -36 18 -37Z',silver);
+        if(type==='knight')path('M18 -39L6 -44 -12 -36 14 -30Z',trim);
+      }
+    }
+    dot(0,0,isLord?5:6.5,white,ink,2.5);c.restore();
+  }
+  c.restore();
+}
+
+</script>
+<script>
+// Static, seeded illustration for the arena. Coordinates refer to the 1120 × 420 stage.
+(function () {
+  'use strict';
+
+  function drawScenery(ctx, terrain, seed,stage=0) {
+    const sunset = terrain === 'siege', river = terrain === 'ford';
+    const evening=sunset&&stage===1,night=sunset&&stage===2;
+    let state = (seed >>> 0) || 73;
+    function rand() {
+      state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+      return state / 4294967296;
+    }
+    const range = (a,b) => a+(b-a)*rand();
+    const pick = a => a[Math.floor(rand()*a.length)];
+    const grad = (y1,y2,...colors) => {
+      const g=ctx.createLinearGradient(0,y1,0,y2);
+      colors.forEach((c,i)=>g.addColorStop(i/(colors.length-1),c));
+      return g;
+    };
+    const box = (x,y,w,h,c) => {
+      ctx.fillStyle=c; ctx.fillRect(x,y,w,h);
+    };
+    function local(x,y,s,fn,m=1,angle=0) {
+      ctx.save(); ctx.translate(x,y); ctx.rotate(angle); ctx.scale(s*m,s);
+      fn();
+      ctx.restore();
+    }
+    function path(d,c,l,w=1) {
+      const p=new Path2D(d);
+      if (c) {ctx.fillStyle=c; ctx.fill(p)}
+      if (l) {ctx.strokeStyle=l; ctx.lineWidth=w; ctx.stroke(p)}
+    }
+    function oval(x,y,rx,ry,c,angle=0) {
+      ctx.fillStyle=c; ctx.beginPath(); ctx.ellipse(x,y,rx,ry,angle,0,Math.PI*2);ctx.fill();
+    }
+    function cloud(x,y,s) {
+      local(x,y,s,()=>{
+        const bright=sunset?'#ffe9ad':'#fffef0', shade=sunset?'#ffc38e':'#daeff1';
+        path('M-79 0 Q-94 -3 -75 -5 Q-69 -15 -52 -13 Q-49 -27 -31 -22 C-25 -45 13 -50 19 -23 Q33 -28 42 -16 Q61 -20 66 -7 Q94 -6 87 -1 Q42 3 -79 0',shade);
+        path('M-78 -5 Q-68 -15 -52 -13 Q-49 -27 -31 -22 C-25 -45 13 -50 19 -23 Q33 -28 42 -16 Q61 -20 66 -7 Q56 -11 42 -7 Q36 -16 22 -11 Q6 -18 -12 -8 Q-21 -17 -39 -9Z',bright);
+        oval(-16,5,26,1.6,shade);oval(30,4,10,1,bright);
+      });
+    }
+    function sky() {
+      box(0,0,1120,160,night?grad(0,110,'#20225e','#6660a5','#ed9c94'):
+        evening?grad(0,110,'#8a65ae','#fd9091','#fdd984'):
+        sunset ? grad(0,130,'#a692cf','#ffb079','#ffea9e') : grad(0,120,'#64c8ed','#a7e2ee','#f7f6d1'));
+      if(night){
+        for(let j=0;j<90;j++)oval(range(12,1108),range(0,74),1,1,'#fff4bb');
+        const glow=ctx.createRadialGradient(762,30,10,762,30,52);
+        glow.addColorStop(0,'#fff6bf88');glow.addColorStop(1,'#ffefb100');
+        box(710,0,110,85,glow);
+        path('M764 9 A21 21 0 1 0 781 39 A21 21 0 0 1 764 9Z','#fff5bf');
+        return;
+      }
+      if (sunset&&!evening) {
+        const g=ctx.createRadialGradient(679,47,24,679,47,112);
+        g.addColorStop(0,'#ffea9f');g.addColorStop(1,'#ffdf9900');
+        box(565,0,230,130,g);oval(679,47,31,31,'#ffffd2');
+      }
+      [[35,71,1.6],[178,36,.73],[428,56,1.1],[603,69,.57],[775,37,.92],[948,59,1.45],[1112,17,.88]].forEach(a=>cloud(...a));
+      for (let i=0;i<12;i++) oval(range(0,1120),range(28,73),range(8,35),range(.5,1.5),'#fffce7a8');
+      // Irregular overlapping mountain ranges, with light on the western slopes.
+      path('M0 73 L56 50 89 62 147 33 172 48 193 45 215 61 259 68 314 61 330 51 385 67 431 71 472 55 506 68 565 56 649 94 728 71 755 60 772 60 817 32 842 47 861 44 884 60 925 42 970 58 1033 40 1090 51 1120 49 V170 H0Z',
+        sunset?'#d69898':'#a6d5de');
+      path('M75 129 L126 97 144 88 177 76 197 59 208 61 233 43 269 68 297 72 362 87 393 80 435 89 475 80 497 92 568 100 627 85 653 84 721 46 764 69 790 72 804 85 850 74 875 60 899 68 907 73 953 84 993 77 1066 98 1120 75 V152 H75Z',
+        sunset?'#bd8293':'#81b9cd');
+      path('M140 112 L197 59 208 61 233 43 214 78 201 76 197 85Z M641 99 L689 67 721 46 712 64 701 69 694 82 676 82Z M842 90 L875 60 874 69 848 81Z',sunset?'#e6aa95':'#9bd3dd');
+      path('M180 74 L197 59 208 61 233 43 253 57 236 51 233 57 227 55 218 65 213 64 201 69 195 65Z M679 70 L721 46 749 61 726 53 728 60 717 56 700 68 705 58Z M791 48 L817 32 835 43 817 37 814 43 810 41Z',sunset?'#f8c69f':'#e1f4ed');
+      path('M0 87 Q125 69 198 86 Q265 101 335 97 Q423 82 491 103 T677 101 Q771 78 827 95 Q907 76 996 82 L1120 60V143H0Z',sunset?'#a17f87':'#78b8ae');
+      for(let x=0;x<1120;x+=range(3,6)) {
+        const y = 103+Math.sin(x/72)*6 + Math.cos(x/30)*3;
+        const h=range(5,15);
+        path(`M${x} ${y-h}l-4 ${h}h8Z`,sunset?'#86777a':'#64a698');
+        box(x-4,y,8,23,sunset?'#86777a':'#64a698');
+      }
+      for (const [x,y,s] of [[207,31,.65],[218,26,.82],[442,35,.74],[460,43,.56],[787,53,.72],[804,49,.5]]) {
+        local(x,y,s,()=>path('M-7 -3Q-2 -3 0 1Q2 -4 6 -4',null,sunset?'#815166':'#54859a',1.7));
+      }
+    }
+    function pennant(x,y,s,color,flip=false) {
+      local(x,y,s,()=>{
+        path('M0 -1V17',null,'#715748',1.45);
+        path('M.5 0Q5 -2 10 0T22 -1L16 3L22 5Q18 8 11 6T.5 7Z',color,'#874f43',.8);
+        path('M1 1Q6 -1 10 1',null,'#fff2bb',1);
+        oval(0,-1,1.5,1.5,'#ffca53');
+      },flip?-1:1);
+    }
+    const stone='#fff0ca', stone2='#e6c099', ink='#86594d', roof='#dd5a40';
+    function tower(x,y,s,pointed=true) {
+      local(x,y,s,()=>{
+        path('M-11 0H11L12 54H-12Z',stone,ink,1.4);
+        path('M4 0L11 0L12 53H4Z',stone2);
+        box(-7,17,5,2,stone2);box(-10,19.3,4,2,stone2);box(2,31,5,2,stone2);
+        path('M-11 5H11V8L-11 7Z','#bb836a');
+        for(let dx of [-5,3]) {
+          path(`M${dx} 16v-4q1 -3 2 0v4Z`,'#735457','#735457',.7);
+        }
+        path('M-14 -4H-8V-1H-3V-4H3V-1H8V-4H14L13 4L-13 5Z',stone,ink,1.4);
+        box(8,-3,5,7,stone2);
+        if(pointed) {
+          path('M-16 -3L-11 -10L0 -34L11 -10L16 -3Z',roof,ink,1.4);
+          path('M0 -32L4 -12L9 -4H14L10 -9Z','#ae4140');
+          path('M-12 -6L-5 -16M-5 -18L-2 -22',null,'#ffb35d',1.8);
+          oval(0,-34,2,2,'#ffc560');
+        }
+      });
+    }
+    function wall(x,y,w) {
+      local(x,y,1,()=>{
+        let d='M0 0';
+        for(let i=0;i<w;i+=10)d+='h6v4h4v-4';
+        path(d+`v42H0Z`,stone,ink,1.3);
+        box(1,8,w,3,stone2);
+        for(let i=8;i<w;i+=21) box(i,15,3,7,ink);
+      });
+    }
+    function palace() {
+      local(316,101,.96,()=>{
+        if (!sunset) {
+          tower(-34,-31,.85); tower(46,-30,.75);
+          path('M-28 -43H33V15H-28Z',stone,ink,1.25);
+          path('M-35 -41L-18 -62H14L37 -41Z',roof,ink,1.4);
+          box(-29,-40,60,4,stone2);
+          for(let i=-22;i<20;i+=9) path(`M${i} -25v-6q1.5 -4 3 0v6Z`,ink);
+          tower(11,-49,1);
+          pennant(11,-97,1.09,'#df493f');
+          wall(-80,-12,150);
+          tower(-68,-20,.66);tower(73,-17,.73);
+          tower(-27,-15,.9,false);tower(34,-17,.9,false);
+          wall(-32,-6,70);
+          path('M-7 15V9Q2 -6 11 9V15','#81585b');
+        } else {
+          const dome = (x,y,s) => local(x,y,s,()=>{
+            path('M-19 3V-6Q-17 -19 0 -26Q17 -20 19 -6V3Z','#3a999a',ink);
+            path('M-16 -4Q-15 -18 0 -24Q-8 -17 -8 -4Z','#73c1b1');
+            box(-19,-3,38,36,stone);box(7,-3,12,36,stone2);
+            path('M-22 -3H22M0 -26V-34',null,ink,2);
+            oval(0,-34,2,2,'#ffe375');
+            for(let i=-14;i<15;i+=6)path(`M${i} 11v-6q1.5 -6 3 0v6Z`,ink);
+          });
+          for(const x of [-82,-50,47,78])local(x,10,Math.abs(x)<70 ? 1.19 : 1,()=>{
+            path('M-4 0V-62L0 -81L4 -62V0',stone,ink);
+            box(-4,-62,8,4,'#58978d');
+            path('M-6 -44H6L4 -40H-4Z M-6 -23H6L4 -19H-4Z',stone2,ink);
+          });
+          dome(0,-36,1.72);dome(-34,-14,1.1);dome(32,-13,1.2);
+          wall(-90,-5,180);
+        }
+      });
+    }
+    function village(x,y,s) {
+      local(x,y,s,()=>{
+        path('M-21 0V-12L-14 -21H16L23 -11V0Z','#ffe0ab','#997966',1);
+        box(-19,-10,41,10,'#e7b785');
+        path('M-23 -11L-15 -23H17L25 -11Z','#d77751','#9e6355',1.2);
+        path('M-18 0V-12L-10 -22L-2 -12V0Z','#fff1c3','#986252',1);
+        box(-12,-10,4,10,'#85595a');box(4,-8,4,4,'#85595a');box(12,-8,4,4,'#85595a');
+      });
+    }
+    function tree(x,y,s) {
+      local(x,y,s,()=>{
+        path('M-5 1L-2 -22L-14 -43L0 -29L10 -52L7 -29L19 -42L5 -20L6 2Z','#865a40','#674934',1.3);
+        for(const [a,b,z] of [[12,-43,1],[-4,-57,1],[-17,-40,.84],[1,-35,.79]]) {
+          local(a,b,z,()=>{
+            path('M-20 3Q-24 -9 -16 -11Q-14 -20 -2 -19Q7 -24 14 -13Q25 -11 20 2Q25 9 15 13Q13 21 1 17Q-10 22 -16 13Q-25 12 -20 3',sunset?'#6a703b':'#397e56','#3c6748',1.3);
+            path('M-20 5Q-24 -9 -16 -11Q-14 -20 -2 -19Q7 -24 14 -13Q23 -11 19 -2Q13 -6 12 0Q5 -3 1 5Q-5 1 -8 6Q-13 4 -15 9Z',sunset?'#a89942':'#7ab64b');
+            path('M-18 -5Q-14 -18 -5 -16Q4 -22 10 -13Q4 -15 2 -9Q-7 -12 -9 -5Z',sunset?'#d8b54e':'#b5d752');
+          });
+        }
+      });
+    }
+    function ridge() {
+      for(let i=0;i<21;i++) village(range(0,1120),range(111,134),range(.54,1.05));
+      palace();
+      path('M0 122Q80 113 161 128 Q243 98 348 112 Q467 124 544 121 T761 123 Q861 115 928 122 Q1020 103 1120 122V160H0Z',sunset?'#99a05b':'#8abc68');
+      for(let i=0;i<92;i++) {
+        let x=range(-15,1135),y=range(121,132),r=range(5,19);
+        if (x>280 && x<356) r*=.54;
+        oval(x,y,r,r,pick(sunset?['#8f903d','#79803f','#acac50']:['#57a367','#8bc35e','#6aad68']));
+        oval(x-2,y-r*.45,r*.8,r*.6,'#d4ea7749');
+      }
+      for(const a of [[17,139,1.55],[59,145,1.02],[204,142,.72],[237,139,.54],[416,138,.57],[451,138,.39],[713,142,.68],[746,139,.48],[859,139,.54],[928,143,.91],[1065,145,1.1],[1107,139,1.5]])tree(...a);
+      box(0,0,1120,145,grad(0,144,'#ffefcf00','#ffefcf0d','#ffeaba49'));
+    }
+
+    const sides = [
+      ['#e54d42','#ab3930'],
+      ['#408ad3','#285094']
+    ];
+    function pavilion(x,y,scale,side) {
+      const [color,shadow]=sides[side], outline='#6e4b35';
+      local(x,y,scale,()=>{
+        oval(0,-1,63,6,'#50712761');
+        path('M-35 -32L-56 0M35 -32L56 0',null,outline,1.4);
+        path('M-56 -4L-58 1M56 -4L58 1',null,outline,2.6);
+        pennant(0,-91,1.36,color,side===1);
+        path('M-35 -33L-45 -3Q-33 0 -24 -3H24Q37 0 45 -4L34 -33Z',color,outline,1.6);
+        path('M-33 -29L-39 -2L-30 -3L-24 -32Z M34 -30L40 -3L30 -2L24 -30Z','#ffedc6');
+        path('M-24 -33L-19 -3H21L24 -31Z','#704433',outline,2);
+        path('M-25 -31L-21 -3L-2 -31H3L18 -3H23L25 -31Z','#fcdaa4',outline,1.6);
+        path('M13 -17L20 -3L24 -26Z M-17 -19L-22 -3L-24 -30Z','#c6936c');
+        path('M-35 -32L-39 -17L-17 -21L0 -23L37 -18L35 -30Z','#7c332555');
+        path('M-47 -34Q-19 -47 0 -73Q19 -47 47 -34Q18 -28 -47 -34Z',color,outline,2);
+        path('M-43 -35Q-16 -49 -1 -71Q-14 -48 -32 -35Z M-2 -68Q-11 -42 -18 -33L-7 -33Z','#fff7d7');
+        path('M1 -69Q12 -49 33 -34L22 -33Q10 -45 1 -69Z M0 -70Q5 -46 12 -33H3Z','#ffe8bc');
+        path('M3 -66Q17 -45 32 -35H42Q23 -43 3 -66Z',shadow);
+        for(let i=0;i<10;i++) {
+          path(`M${-45+i*9} -34h9v4q-5 9 -9 0Z`,i%2===0?'#ffefd0':color,outline,1.18);
+        }
+        oval(0,-73,3.3,3.4,outline); oval(-1,-74,2.5,2.5,'#ffd972');
+      });
+    }
+    function fence(x,y,count,s) {
+      local(x,y,s,()=>{
+        const length=count*44;
+        for(const a of [3,11]) {
+          box(0,a,length,5,'#785335');box(0,a+.6,length,3,'#c08a49');
+          box(0,a+.6,length,1,'#f8c76d');
+        }
+        for(let i=0;i<=count;i++) {
+          const x=i*44;
+          oval(x+5,19,12,1.8,'#416e3755');
+          local(x,0,1,()=>{
+            path('M-3 19L-3 -2L-1 -4L3 -3V19Z','#ae6a36','#735334',1.2);
+            path('M-2 18V-2H2 M-2 5H1',null,'#edb767',1.1);
+          },1,range(-.041,.045));
+        }
+      });
+    }
+    function festoon(x1,y1,x2,y2,sag,team,n) {
+      path(`M${x1} ${y1}Q${(x1+x2)*.5} ${(y1+y2)*.5+sag*2} ${x2} ${y2}`,null,'#84603f',1.6);
+      for(let i=0;i<n;i++) {
+        const t=(i+.5)/n, x=x1+t*(x2-x1), y=y1+t*(y2-y1)+sag*4*t*(1-t);
+        const dy=(y2-y1+sag*4*(1-2*t))/(x2-x1);
+        local(x,y,.88,()=>{
+          path('M-7 .3H7L1 15Z',i%2?sides[team][0]:(i%4?'#fff6cd':'#ffca42'),'#916047',1);
+        },1,Math.atan(dy));
+      }
+    }
+    function camp() {
+      fence(-13,133,18,.68);fence(594,133,18,.68);
+      if (!river) fence(525,133,2,.78);
+      for(let side=0;side<2;side++) {
+        const flip=m=>side===0?m:1120-m;
+        const x=flip(183);
+        path(`M${x} 142V57`,null,'#855133',4);
+        path(`M${x-1} 139V57`,null,'#f4b556',1.1);
+        pennant(x,49,1.9,sides[side][0],side===1);
+        festoon(flip(-11),2,x,57,12,side,11);
+        pavilion(flip(137),146,.62,side);
+        pavilion(flip(73),151,.91,side);
+      }
+    }
+    const tuft=(x,y,s,c)=>{
+      local(x,y,s,()=>path('M-6 -4L-1 0Q-1 -5 2 -7V-1L6 -4L3 1H-2Z',c));
+    };
+    function pasture() {
+      box(0,135,1120,285,sunset ?
+        grad(140,420,'#b6b755','#d1ce71','#c2b450','#8a9c43') :
+        grad(140,420,'#b4d663','#c7e579','#b7da62','#81bf55'));
+      path('M0 147L130 142Q146 149 243 150Q261 154 299 152Q225 165 95 162L142 166H0Z M1120 143L1001 142Q989 150 881 150Q860 156 820 152Q857 164 1016 162L984 166H1120Z',sunset?'#a4a045':'#8cc157');
+      path('M0 304Q250 362 370 362T783 363Q983 339 1120 290V420H0Z','#388e3b14');
+      path('M0 371Q95 348 196 379L123 375Q146 385 253 397L213 398Q251 409 443 420H0Z M1120 364Q1040 355 923 383L988 380Q849 401 770 393Q828 406 895 397L742 420H1120Z','#287c3f31');
+      for(let i=0;i<300;i++){
+        const x=range(-20,1130),y=range(152,420),s=y/318;
+        oval(x,y,range(6,38)*s,range(.5,3.2)*s,pick(['#3f903a13','#ffffa626','#65963c19']));
+      }
+      for(let i=0;i<172;i++){
+        const x=range(-15,1130),y=range(152,426),s=y/361;
+        tuft(x,y,s,pick(['#67a13e77','#fff88896','#408e3655']));
+        if (rand()>.5)tuft(x+9*s,y+3*s,s*.67,'#408e364d');
+      }
+      for(let i=0;i<44;i++){
+        const x=range(0,1120), y=range(154,420), s=y/284;
+        for(let j=0;j<3;j++)oval(x+range(-6,6)*s,y+range(-3,3)*s,s*1.8,s*1.2,pick(['#ffea5f','#fffbe2','#fff9a2']));
+      }
+    }
+    function water() {
+      path('M527 135Q543 160 506 185Q491 210 505 288T493 420H635Q598 348 618 278T614 202Q580 161 590 135Z','#9cb452');
+      path('M531 135Q550 160 510 187Q498 210 511 288T500 420H630Q595 348 613 278T607 202Q573 162 586 135Z','#ca9a54');
+      path('M533 135Q551 163 511 191Q498 210 511 292T500 420H630Q595 348 612 282T606 205Q571 162 584 135Z',grad(135,410,'#a7e6e4','#5ec6cf','#75d8d1'));
+      for(let i=0;i<90;i++){
+        let x=range(523,594),y=range(147,419);
+        if(y<191)x=range(541,579);
+        oval(x,y,range(2,11),range(.5,1.8),pick(['#fffeef8e','#2ca2b769','#b0ffe475']));
+      }
+      for(const [x,y] of [[524,185],[517,194],[600,212],[537,385],[512,410],[594,360],[594,368],[541,151]]) {
+        oval(x,y+1,8,3,'#efeee0');
+        oval(x,y,6,3,'#5e918e');
+        oval(x-1,y-2,5,3,'#a0b5a4');
+      }
+      const b=274;
+      oval(560,326,80,13,'#37533740');
+      for(let d of [-46,45])box(478,b+d,164,13,'#855635');
+      for(let i=0;i<14;i++) {
+        const a=476+i*12;
+        const y=b-48+range(-3,1);
+        box(a,y,12,99,'#936439');
+        box(a+1,y+1,10,96,pick(['#eab36d','#deb066','#d7a15f']));
+        box(a+2,y+2,1,94,'#f4c97c');
+        for(let j=0;j<3;j++)box(a+range(3,9),y+range(4,69),1,range(5,25),'#b8783e80');
+        for(let d of [7,90])oval(a+6,y+d,1.6,1.6,'#845035');
+      }
+      for(let x of [482,638])for(let y of [226,322]) {
+        box(x-5,y-11,10,14,'#865737');
+        box(x-4,y-11,3,13,'#bf8444');
+        box(x-6,y-6,12,3,'#674644');
+        oval(x,y-11,6,3.5,'#865737');
+        oval(x,y-11,4.8,2.6,'#fac065');
+      }
+    }
+    function ruins() {
+      path('M541 136Q505 232 494 420H636Q607 209 578 136Z','#bead66ab');
+      for(let y=137;y<420;) {
+        const s=y/330,w=109*s;
+        for(let x=560-w*.5;x<560+w*.5-20*s;) {
+          const k=range(24,40)*s;
+          if(rand()>.21){
+            local(x,y,s,()=>{
+              const w=k/s;
+              path(`M-2 4L2 0H${w-6}L${w-3} 4V14H-2Z`,pick(['#c7c290','#bbc295','#bbb684']),'#9f985f',1.6);
+              box(2,.5,w-8,1.8,'#f0e2a8');
+              box(-2,12,w-1,2,'#8b945d');
+              if(rand()>.5)path('M8 1L11 5L9 9L14 13',null,'#949966');
+            });
+          }
+          x+=k;
+        }
+        y+=18*s;
+      }
+      for(const [x,y,s] of [[501,171,.74],[613,161,.51],[497,414,1.1],[627,407,.8]]) {
+        local(x,y,s,()=>{
+          oval(5,0,23,4,'#68823585');
+          path('M-16 0V-7H-12V-13H-9L-10 -27L-5 -32L3 -26L9 -29L10 -12H13V-8H17V0Z','#ddd6a3','#7b8552',2);
+          box(3,-24,5,11,'#a69e73');
+          box(-16,-7,33,3,'#a59c79');
+          tuft(-12,-1,1.9,'#689933');tuft(13,1,1.5,'#74923a');
+        });
+      }
+    }
+    function flower(x,y,s,c) {
+      local(x,y,s,()=>{
+        path('M0 1L2 15M1 12L-3 8',null,'#457735',2);
+        for(let i=0;i<5;i++) {
+          const a=1.256*i;
+          oval(3*Math.sin(a),3*Math.cos(a),2.8,3.4,c,a);
+        }
+        oval(0,0,2.7,2.7,'#ed9222');
+        oval(-.8,-.6,1.7,1.5,'#ffdf38');
+      });
+    }
+    function foreground() {
+      for(let side=0;side<2;side++) local(side?1120:0,420,1,()=>{
+        path('M0 -51Q52 -20 174 -19Q159 -15 157 -13Q205 -8 260 0H0Z','#4e903c');
+        local(-17,-67,1.98,()=>fence(0,0,2,1),1,.22);
+        for(let i=0;i<125;i++){
+          let x=range(-4,193), y=range(-16,8) - Math.max(0,56-x)*.39;
+          tuft(x,y,range(1,2.25),pick(['#3d8239','#689929','#256d42','#94be37','#90b847']));
+        }
+        for(let i=0;i<22;i++){
+          let x=range(184,427),y=range(-5,9);
+          tuft(x,y,range(.9,1.8),pick(['#4e963e','#a9d946','#588c29']));
+        }
+        for(const [x,y,s] of [[32,-29,1.1],[42,-39,.91],[65,-17,1.3],[85,-18,.92],[125,-14,.94],[151,-9,.78],[231,-7,.63]]) {
+          flower(x,y+range(-5,4),s,pick(['#fffcec','#fffcec','#ff8c62','#ffec4f']));
+        }
+      },side?-1:1);
+    }
+    function palaceGarden(){
+      // Bring the palace walls closer as the champion advances.
+      if(night){
+        for(let j=0;j<2;j++)local(j?1120:0,0,1,()=>{
+          wall(0,98,480);
+          for(const x of [98,212,387])tower(x,87,.99,false);
+        },j?-1:1);
+        local(560,140,1,()=>{
+          path('M-95 0V-65H-64Q-52 -93 0 -96Q52 -93 64 -65H95V0Z','#efbd8e','#754052',2);
+          path('M-63 -65Q-59 -96 0 -118Q59 -96 63 -65Z','#428e94','#633956',2);
+          path('M-51 -70Q-44 -93 0 -114Q-28 -90 -27 -70Z','#7ec7bc');
+          path('M0 -118V-132M-71 -65H71',null,'#d99743',4);
+          path('M-43 0V-17Q-41 -44 0 -59Q41 -44 43 -17V0','#48345b','#fff1ac',5);
+          path('M-28 0V-18Q-27 -34 0 -46Q27 -34 28 -18V0','#ffbe61');
+          for(const x of [-89,89])tower(x,-76,1.5,false);
+        });
+      }
+      for(let j=0;j<2;j++)local(j?1120:0,0,1,()=>{
+        const max=night?456:511;
+        for(let x=1;x<max;x+=14){
+          const y=range(119,136);
+          oval(x,y,19,14,'#3f694a');oval(x,y-6,15,10,'#648e50');
+          flower(x,y-9,.84,pick(['#c03357','#ff98a4','#fff5d8']));
+        }
+        if(evening){
+          tower(99,86,1.18,false);tower(430,86,1.18,false);
+          festoon(99,78,430,78,18,j,22);
+        }
+      },j?-1:1);
+      if(evening)for(let j=0;j<110;j++)oval(range(6,1110),range(152,409),range(2,4),1.6,'#ffc0b9',range(-1,1));
+    }
+    function lights(){
+      for(const x of [60,221,393,477,643,727,899,1060]){
+        const glow=ctx.createRadialGradient(x,102,4,x,102,36);
+        glow.addColorStop(0,'#ffdb65b8');glow.addColorStop(1,'#fc803900');
+        box(x-36,66,72,72,glow);
+        local(x,102,1,()=>{
+          path('M0 -9V-18M0 9V15',null,'#ffbb44',2);
+          path('M0 -10L7 -4V5L0 10L-7 5V-4Z','#ffe886','#be552e',1.5);
+          oval(0,0,3,5,'#fffbd5');
+        });
+      }
+    }
+
+    ctx.save();
+    ctx.lineJoin='round';ctx.lineCap='round';
+    sky();ridge();
+    pasture();
+    if (river) water();
+    if (terrain==='ruins') ruins();
+    if(evening||night)palaceGarden();
+    else camp();
+    foreground();
+    if(night){
+      box(0,0,1120,420,grad(0,420,'#391d7412','#24377485','#324e8d70','#1613429b'));
+      lights();
+    }else if(evening)box(0,0,1120,420,grad(0,420,'#ffbe9030','#cd457332','#9d356a48'));
+    else if (sunset) box(0,0,1120,420,grad(0,420,'#ff643c18','#ff792318','#f7432d24'));
+    ctx.restore();
+  }
+  globalThis.drawScenery = drawScenery;
+})();
+
+</script>
+<script>
+// 固定 60 Hz。唯一的随机输入是 seed，观战速度、押注和音效都不会改变结果。
+function createBattle({ left, right, terrain = "meadow", seed = 1, tactic }) {
+  // 兵种          体力  速度  射程  攻击  间隔  弹速(0 为近战)
+  const stats = {
+    lord:    [314, 52,  83, 24, 1.18,   0],
+    knight:  [134, 74,  63, 20, 1.28,   0],
+    pike:    [103, 64,  82, 15, 1.31,   0],
+    halberd: [126, 68,  72, 20, 1.30,   0],
+    flail:   [108, 71,  54, 20, 1.63,   0],
+    guard:   [139, 58,  55, 12, 1.23,   0],
+    wagon:   [109, 46, 153, 18, 1.84, 370],
+    bow:     [ 81, 58, 264, 11, 1.02, 465],
+    gun:     [ 81, 54, 219, 23, 2.10, 620],
+    cannon:  [ 85, 42, 468, 26, 4.20, 190]
+  };
+  const units = [], shots = [], teams = [];
+  const b = { units, shots, time: 0, winner: null, step };
+  const dt = 1 / 60;
+  let tick = 0, events, hits;
+  let state = (seed | 0) || 0x3a029d;
+  function random() {
+    state ^= state << 13;
+    state ^= state >>> 17;
+    state ^= state << 5;
+    return (state >>> 0) / 4294967296;
+  }
+  const between = (a, z) => a + (z - a) * random();
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(v, hi));
+  // 纵轴有透视压缩。地面高度不是球心高度。
+  const distance = (a, z) => Math.sqrt((a.x - z.x) ** 2 + ((a.y - z.y) * 1.22) ** 2);
+  for (const [side, roster] of [left, right].entries()) {
+    const dir = side ? -1 : 1;
+    const team = { name: roster[0].nation, men: [], used: false, until: 0, rescue: null };
+    teams.push(team);
+    // 前排从上到下，再排中、后排。两侧的领主总是单独一列。
+    const men = roster.slice(1).sort((a, z) => stats[a.type][2] - stats[z.type][2]);
+    const front = Math.ceil(men.length / 3);
+    const middle = Math.ceil((men.length - front) / 2);
+    const columns = [[roster[0]], men.slice(0, front), men.slice(front, front + middle),
+                     men.slice(front + middle)];
+    for (let col = 0; col < columns.length; col++) {
+      const line = columns[col];
+      line.forEach(({ type, nation, delay = 0 }, i) => {
+        const [maxHp, speed, range, attackPower, interval, bullet] = stats[type];
+        const lane = i - (line.length - 1) / 2;
+        const start = [85, 350, 260, 168][col] - Math.abs(lane) * 14;
+        const u = {
+          id: units.length, side, nation, type, delay,
+          x: side ? 1120 - start : start, y: 280 + lane * (line.length === 2 ? 98 : 79),
+          face: dir, hp: maxHp, maxHp, active: !delay, vx: 0, vy: 0,
+          hit: 0, attack: 0, air: 0, lift: 0,
+          speed: speed * between(.95, 1.05), range, attackPower, interval, bullet,
+          cooldown: between(0, .4), charge: type === "knight", target: null, radius: col ? 19 : 34,
+          courage: between(.65, 1.35)
+        };
+        if (!col) team.lord = u;
+        units.push(u);
+        team.men.push(u);
+      });
+    }
+  }
+  return b;
+
+  function emit(type, u, target = null, value = 0, x = u.x, y = u.y) {
+    events.push({ type, id: u.id, target: target ? target.id : null, x, y, side: u.side, value });
+  }
+
+  function activate(team, seconds) {
+    team.used = true;
+    team.until = b.time + seconds;
+    emit("skill", team.lord);
+  }
+
+  function skills(team) {
+    if (team.used || !team.lord.active) return;
+    const { men, lord } = team;
+    switch (team.name) {
+      case "nurnberg":
+        // 第二次炮击时由 fire 触发。巨炮先被摧毁则轮到手铳队救场。
+        if (b.time > 6 && !men.some(u => u.active && u.type === "cannon")) {
+          activate(team, 0);
+          volley(team, "gun");
+        }
+        break;
+      case "bern": {
+        const weak = men.find(u => u.active && u.hp <= u.maxHp / 2);
+        if (weak) {
+          activate(team, 5);
+          team.rescue = weak;
+        }
+        break;
+      }
+      case "bohemia":
+        if (men.some(u => u.hp < u.maxHp)) activate(team, 6);
+        break;
+      case "austria":
+        if (men.some(u => u.active && u.charge && u.target !== null &&
+                    distance(u, units[u.target]) < 170)) activate(team, 4);
+        break;
+      case "mainz":
+        if (men.reduce((sum, u) => sum + u.maxHp - u.hp, 0) >= 300) {
+          activate(team, 0);
+          for (const u of men) if (u.active) u.hp = Math.min(u.maxHp, u.hp + 41);
+        }
+        break;
+      case "saxony":
+        if (men.some(u => u.hp <= 0)) activate(team, 5);
+        break;
+      case "lubeck":
+        if (b.time > 6.2) {
+          activate(team, 0);
+          volley(team, "bow");
+        }
+        break;
+      case "ulm":
+        if (lord.hp <= lord.maxHp * .5) {
+          activate(team, 0);
+          lord.hp += 49;
+          for (const enemy of teams[1 - lord.side].men) {
+            if (enemy.active && distance(lord, enemy) < 140) {
+              hits.push([lord, enemy, 12, 640, false]);
+            }
+          }
+        }
+        break;
+      case "ottoman":
+        if (tactic === "charge") {
+          if (men.some(u => u.active && u.charge && u.target !== null &&
+              distance(u, units[u.target]) < 195)) activate(team, 4);
+        } else if (tactic === "volley") {
+          if (b.time >= 7) {
+            activate(team, 0);
+            volley(team, "bow");
+            volley(team, "gun");
+          }
+        } else if (b.time > 8) activate(team, 5);
+        break;
+    }
+  }
+
+  function volley(team, type) {
+    for (const u of team.men) {
+      if (u.active && u.type === type) {
+        const target = chooseTarget(u);
+        if (target) shoot(u, target);
+      }
+    }
+  }
+
+  function chooseTarget(u) {
+    const friends = teams[u.side];
+    const enemies = teams[1 - u.side].men;
+    const rescue = u.type === "halberd" && friends.until > b.time && friends.rescue;
+    let best = null, cost = Infinity;
+    for (const e of enemies) {
+      if (!e.active) continue;
+      const d = distance(u, e);
+      let score = d + Math.abs(u.y - e.y) * .35;
+      if (e.id === u.target) score -= 20;
+      if (u.type === "pike" && e.type === "knight") score -= 42;
+      if (u.type === "flail" && e.type === "guard") score -= 28;
+      if (u.charge && e.bullet && e.type !== "wagon") score -= 72;
+      if (rescue && rescue.active && distance(e, rescue) < 100) score -= 110;
+      // 火炮偏好密集的部队；贴脸时不能开炮。
+      if (u.type === "cannon" && d < u.range) {
+        for (const other of enemies) {
+          if (other.active && distance(other, e) < 80) score -= 72;
+        }
+      }
+      if (score < cost) {
+        best = e;
+        cost = score;
+      }
+    }
+    return best;
+  }
+
+  function act(u) {
+    const f = teams[u.side];
+    const buff = f.until > b.time;
+    if (u.target === null || !units[u.target].active || (tick + u.id * 5) % 11 === 0) {
+      u.target = chooseTarget(u)?.id ?? null;
+    }
+    const e = units[u.target];
+    if (!e) return;
+    const d = distance(u, e) || .01;
+    const dx = (e.x - u.x) / d, dy = (e.y - u.y) / d;
+    if (Math.abs(dx) > .1) u.face = Math.sign(dx);
+    const charging = buff && f.name === "ottoman" && tactic === "charge";
+    const haste = buff && f.name === "ottoman" && !charging;
+    const rate = haste ? (tactic === "guard" ? 1.4 : 1.18) : 1;
+    u.cooldown = Math.max(0, u.cooldown - dt * rate);
+    const back = u.type === "lord" && b.time < 12;
+    const gap = back ? 207 : u.range + (e.type === "lord" && !u.bullet ? 14 : 0);
+    let pace = u.speed;
+    if (buff && f.name === "bern") pace *= 1.65;
+    if (buff && f.name === "austria" && u.charge) pace *= 1.55;
+    if (charging && u.charge) pace *= 1.48;
+    if (terrain === "ford" && u.x > 500 && u.x < 620 && (u.y < 224 || u.y > 324)) pace *= .46;
+    if (terrain === "ruins" && u.type !== "knight" && u.type !== "cannon" && u.type !== "wagon") pace *= 1.28;
+    if (u.attack > .5 && !u.bullet) pace *= .32;
+    const walk = u.air < 3 && d > gap ? pace : 0;
+    const drag = u.air > 0 ? .065 : .15;
+    u.vx += (dx * walk - u.vx) * drag;
+    u.vy += (dy * walk - u.vy) * drag;
+    u.x += u.vx * dt;
+    u.y += u.vy * dt;
+    if (u.cooldown || u.air > 3 || d > u.range + (e.type === "lord" ? 14 : 0)) return;
+    if (u.type === "cannon" && d < 84) return;
+    u.cooldown = u.interval * between(.88, 1.12);
+    u.attack = 1;
+    if (u.bullet) {
+      shoot(u, e);
+      if (u.type === "cannon" && f.name === "nurnberg" && !f.used && u.shotOnce) {
+        activate(f, 0);
+        shoot(u, e, .65);
+      }
+      u.shotOnce = true;
+    } else {
+      let force = 65, power = u.attackPower;
+      if (u.charge) {
+        const push = buff && f.name === "austria";
+        power *= e.type === "pike" ? .8 : push ? 2.5 : charging ? 1.9 : 1.45;
+        force = e.type === "pike" ? 42 : push ? 490 : charging ? 450 : 240;
+        u.charge = false;
+      }
+      if (u.type === "pike" && e.type === "knight") power *= 1.3;
+      if (u.type === "flail" && e.type === "guard") power *= 1.44;
+      if (u.type === "lord") force = 162;
+      hits.push([u, e, power, force, false]);
+    }
+  }
+
+  function shoot(u, e, extra = 0) {
+    const artillery = u.type === "cannon";
+    const d = distance(u, e);
+    const aim = slope => between(-slope, slope);
+    const x1 = artillery ? clamp(e.x + e.vx * .48 + aim(37), 40, 1080) : e.x;
+    const y1 = artillery ? clamp(e.y + e.vy * .48 + aim(29), 183, 367) : e.y;
+    shots.push({
+      type: u.type, side: u.side, id: u.id, target: e.id, x0: u.x, y0: u.y, x1, y1, p: 0,
+      duration: artillery ? 1.82 + extra : Math.max(d / u.bullet, .18)
+    });
+    u.attack = 1;
+    emit("shoot", u, e, 0, x1, y1);
+  }
+
+  function fly() {
+    for (let j = shots.length - 1; j >= 0; j--) {
+      const s = shots[j], u = units[s.id], e = units[s.target];
+      if (s.type !== "cannon" && e.active) {
+        s.x1 = e.x;
+        s.y1 = e.y;
+      }
+      s.p += dt / s.duration;
+      if (s.p < 1) continue;
+      if (s.type === "cannon") {
+        const impact = { x: s.x1, y: s.y1 };
+        let count = 0;
+        for (const v of teams[1 - u.side].men) {
+          if (v.active && distance(impact, v) < 85) {
+            hits.push([u, v, u.attackPower, 490, true]);
+            count++;
+          }
+        }
+        emit("blast", u, e, count, s.x1, s.y1);
+      } else if (e.active) {
+        hits.push([u, e, u.attackPower, s.type === "gun" ? 126 : 55, true]);
+      }
+      shots.splice(j, 1);
+    }
+  }
+
+  function injure(u, e, power, push, ranged) {
+    if (!e.active) return;
+    const f = teams[u.side], foe = teams[e.side];
+    if (e.type === "guard" && ranged) power *= .63;
+    if (f.name === "saxony" && f.until > b.time) power *= 1.14;
+    if (foe.name === "bohemia" && foe.until > b.time &&
+        foe.men.some(v => v.active && v.type === "wagon" && distance(v, e) < 132)) power *= .70;
+    if (random() < .11) {
+      power *= 1.55;
+      push += 145;
+    }
+    const pressure = .68 + Math.max(0, b.time - 19) * .09;
+    const damage = Math.round(power * u.courage * between(.79, 1.21) * pressure);
+    e.hp = Math.max(0, e.hp - damage);
+    e.hit = 1;
+    const mass = (e.type === "lord" || e.type === "wagon") ? .52 : 1;
+    const d = distance(u, e) || 1;
+    e.vx += (e.x - u.x) / d * push * mass;
+    e.vy += (e.y - u.y) / d * push * mass;
+    if (push > 185) e.lift = push * .6 * mass;
+    emit("hit", e, u, damage);
+    if (e.hp <= 0) {
+      e.active = false;
+      emit("die", e, u, damage);
+    }
+  }
+
+  // 在地面椭圆上解算重叠。纵向错开能减少后排被前排挡住的时间。
+  function separate() {
+    for (let i = 0; i < units.length; i++) {
+      const u = units[i];
+      if (!u.active) continue;
+      for (let j = i + 1; j < units.length; j++) {
+        const v = units[j];
+        if (!v.active) continue;
+        const size = u.radius + v.radius + 3;
+        const dx = v.x - u.x;
+        if (Math.abs(dx) > size) continue;
+        const dy = (v.y - u.y) * 1.22;
+        const d2 = dx * dx + dy * dy;
+        if (d2 >= size * size) continue;
+        const d = Math.sqrt(d2) || .01;
+        const ratio = .5 * (size - d) / d;
+        const sx = dx * ratio, sy = dy * ratio / 1.22;
+        u.x -= sx;
+        u.y -= sy;
+        v.x += sx;
+        v.y += sy;
+      }
+      u.x = clamp(u.x, 40, 1080);
+      u.y = clamp(u.y, 183, 367);
+    }
+  }
+
+  function finish() {
+    const a = teams[0].lord, z = teams[1].lord;
+    if (a.hp && z.hp && tick < 34 * 60) return;
+    // 少见的超时或同归于尽：比较主将体力、全军体力，完全相同再掷签。
+    const health = team => team.men.reduce((sum, u) => sum + u.hp, 0);
+    const diff = a.hp - z.hp || health(teams[0]) - health(teams[1]) || random() - .5;
+    b.winner = diff > 0 ? 0 : 1;
+    const win = teams[b.winner].lord, lose = teams[1 - b.winner].lord;
+    if (lose.active) {
+      const remain = lose.hp;
+      lose.active = false;
+      lose.hp = 0;
+      emit("die", lose, win, remain);
+    }
+    win.active = true;
+    win.hp = Math.max(1, win.hp);
+    shots.length = 0;
+  }
+
+  function step() {
+    if (b.winner !== null) return [];
+    events = [];
+    hits = [];
+    b.time = ++tick * dt;
+    for (const u of units) {
+      if (u.active || !u.hp || u.delay > b.time) continue;
+      u.x = u.side ? 1076 : 44;
+      u.active = true;
+      emit("join", u);
+    }
+    for (const team of teams) skills(team);
+    for (const u of units) {
+      if (!u.active) continue;
+      u.attack = Math.max(0, u.attack - dt * 3.25);
+      u.hit = Math.max(0, u.hit - dt * 4.5);
+      if (u.air || u.lift) {
+        u.air = Math.max(0, u.air + u.lift * dt);
+        u.lift = u.air ? u.lift - 1080 * dt : 0;
+      }
+      act(u);
+    }
+    separate();
+    fly();
+    for (const hit of hits) injure(...hit);
+    finish();
+    return events;
+  }
+}
+
+</script>
+<script>
+'use strict';
+// Each pair has two openings. The first speaker is always the ball on the left.
+const encounters=[
+  ['austria','bern','1415 年，伯尔尼夺取了哈布斯堡在阿尔高的部分领地。',
+    '上回在阿尔高打完架，你把我家的地也一起带走啦！',
+    '哎呀，姐姐不许记仇嘛！这回我要是输了，记得来接我哦～',
+    '上回在阿尔高打过一架，这回先说好，姐姐不许记仇哦！',
+    '才没记仇呢♡ 我就记得你拿了我哪几块地，一块都没忘哦。'],
+  ['ulm','nurnberg','两城曾参加施瓦本城市同盟。同盟约定，内部纠纷应交给大会裁决。',
+    '说好盟友之间不许打架的，快把炮收起来呀！',
+    '对呀，要交给大会裁决嘛。你看，这正是比武大会呀♪',
+    '盟约说有争执要开大会，所以我带着炮来开会啦！',
+    '呜哇！我是请你来发言的，没请你来发射呀！'],
+  ['nurnberg','bohemia','纽伦堡和布拉格之间有一条老商路，后来被称为「黄金之路」。',
+    '去布拉格的商路又堵啦，是不是你家战车在排队呀？',
+    '嘘，你的炮车也在队伍里哦。猜猜谁停在最前面？',
+    '黄金之路上连一粒金子都没有，你是不是骗我呀？',
+    '哎呀，卖完货才有金子嘛！快把战车挪一挪啦！'],
+  ['lubeck','nurnberg','15 世纪上半叶，纽伦堡的商人在吕贝克经营金属器具生意。',
+    '我订的明明是一箱小铁勺，怎么送来一门大炮呀？！',
+    '啊呀，发错货啦！先别点火，我这就拿勺子来换！',
+    '小铁锅已经送到港口啦，这门大炮算赠品哦！',
+    '哪有人从河对岸把赠品打过来的呀！退货，退货！'],
+  ['ulm','bern','1385 年，乌尔姆牵头的城市同盟与伯尔尼等城市结成防御同盟。',
+    '说好互相保护的呢？姐姐，你的长戟怎么对着我呀！',
+    '是在保护你呀，乖乖躲到我身后，把地契交给我就好♡',
+    '上回结盟的时候，你答应过要替我挡刀的哦！',
+    '刀我能挡呀！可奥斯曼姐姐的花轿……要不咱俩一起扛走？'],
+  ['austria','ulm','乌尔姆领导的城市同盟曾与瑞士城市联手防备哈布斯堡势力。',
+    '上回你叫了一群姐妹来防我，今天就你一个人呀？',
+    '哼，一个就够啦！……妈妈，能再抽个伯尔尼给我吗？',
+    '谁说我只会喊姐妹来帮忙的？这回我自己来！',
+    '那你往草丛里递什么眼色呢？那儿只有兔兔哦。'],
+  ['bohemia','lubeck','据吕贝克当地传说，1375 年皇帝查理四世携妻来访，城里特意搭了过街木桥。查理四世也是波希米亚国王。',
+    '我家国王上次来玩，你还专门给他搭了座桥呢！',
+    '那是给两个人走的呀！快把战车倒回去，桥要塌啦！',
+    '上次给你家国王搭的桥，这回你也想走一遍吗？',
+    '好呀！欸，你怎么一看见我的战车就开始拆桥啦？'],
+  ['bohemia','austria','13 世纪，波希米亚国王奥托卡二世一度也统治着奥地利。',
+    '咱俩以前可是同一个国王管的，挤挤还能坐一张王座吧？',
+    '可你把战车都开进客厅啦！先把我家钥匙还来！',
+    '说好啦，这回谁也不许把对方的王冠一块儿戴走！',
+    '以前明明戴得下两顶的呀……那我就拿一顶最大的♡'],
+  ['mainz','austria','美因茨能召集选王会议，奥地利却没有选票。哈布斯堡家族还曾伪造特权文书。',
+    '奥地利！你又自己写邀请函来参加选王大会啦？',
+    '欸嘿，印章也是我亲手刻的。圆不圆呀？',
+    '选国王的请柬怎么还没寄到我家？又漏了我吗？',
+    '没漏哦，七张都发完啦！别再给自己画第八张了呀。'],
+  ['mainz','saxony','美因茨负责召集选王会议，萨克森拥有一张选票。',
+    '我一喊投票你就躲起来，今天发军饷倒是来得好快嘛！',
+    '嘻嘻，一张票就投一次，银子掉地上能捡好多次呀！',
+    '你能召集大家选国王，那能不能也让我们投票选新娘呀？',
+    '才不要！刚才我一问谁想嫁过去，八个人全把手藏起来了！'],
+  ['mainz','bohemia','美因茨和波希米亚都有选王权。波希米亚国王还担任宫廷的斟酒官。',
+    '开会投票前，能不能请斟酒的那位先把杯子放下呀？',
+    '呜，明明是你说要举杯表决的嘛！……诶，是举手？',
+    '又要开会选国王呀？我把酒杯也带来啦！',
+    '嗯，这回只许斟一杯哦。上次你看谁都是两票！'],
+  ['saxony','bohemia','在帝国宫廷的传统职务中，萨克森是元帅，波希米亚是斟酒官。两位也都有选王权。',
+    '我是元帅，行军听我的！你负责斟酒，听懂了嘛？',
+    '好哒，元帅大人！那你猜猜，谁决定你杯子里装什么？',
+    '我替你倒酒，你替我带兵，咱俩说好各做各的嘛！',
+    '对呀，所以别再一边驾着战车一边给我倒酒啦！'],
+  ['nurnberg','mainz','1356 年，规定选王程序的《金玺诏书》前 23 章在纽伦堡颁布。美因茨负责召集选举。',
+    '上次在我家定下的选举规矩，你还记得几条呀？',
+    '每条都记得哦，尤其记得里面没有「按炮声投票」！',
+    '在你家定选王规矩时，怎么没顺便管管你家的炮呀？',
+    '咦，不是说听见一声响就开会吗？嫌小声我再来一炮！'],
+  ['saxony','austria','萨克森公爵是七位选帝侯之一，奥地利没有这张选票。',
+    '我有一张选国王的票，你怎么比我还急着去开会呀？',
+    '嘻嘻，陪你去嘛。咦？谁把选票换成奥斯曼姐姐的喜帖啦？',
+    '能不能借我一张选票嘛？我就用一次，下回还你！',
+    '一届才投一次呀！你当是借我家的银勺子呢？']
+];
+function encounter(a,b){
+  return encounters.find(([x,y])=>(x===a&&y===b)||(x===b&&y===a));
+}
+function historyExchange(a,b){
+  const entry=encounter(a,b);
+  return !entry?null:entry[0]===a?entry.slice(3,5):entry.slice(5,7);
+}
+
+// For pairs without a documented shared episode, the second commander
+// answers the first one's boast in her own voice.
+const comebacks={
+  nurnberg:{
+    bern:'等等！我拿条围巾来……诶？你说感冒的是那门炮？！',
+    austria:'哎呀，仪式还没开始呢，礼炮先忍一忍好嘛？',
+    saxony:'啊呀，别朝这边打喷嚏！银币掉草里好难找的！'
+  },
+  bern:{
+    nurnberg:'要分两排吗？我家小克刚好能响两声哦～',
+    bohemia:'都数齐了就上车吧！诶，长戟得买行李票哦。',
+    mainz:'乖，轮到我点名啦！谁把弩弓藏在祈祷书里了？',
+    saxony:'等等，数到我就发军饷嘛？那我再排一次！',
+    lubeck:'回家的船票我都备好啦！哪怕去了后宫，也要一起回来哦～'
+  },
+  bohemia:{bern:'呀，妹妹们都跟着你上车了！快停车，姐姐还在外面呢！',
+    ulm:'我在第一排呀！别把我当靠垫，快起来啦！'},
+  austria:{
+    nurnberg:'这、这么快？人家连礼炮都还没装好呢！',
+    lubeck:'咦？婚书背面怎么还有一行小字，嫁妆包邮到奥斯曼？！'
+  },
+  mainz:{
+    bern:'呜，我只许愿能接住你呀……是不是漏说了半句？',
+    lubeck:'哎呀，许愿单送错啦！那是我订的防滑小皮靴！',
+    ulm:'才没有呢！我只许愿你蹲下来，跟我一样高嘛。'
+  },
+  saxony:{
+    nurnberg:'听不清耶，我家小克也想跟你合奏一声。捂耳朵！',
+    bern:'是你口袋破啦！别动别动，姐姐拿针线来～',
+    lubeck:'是零花钱的话，本店有新到的小裙子哦，包邮呢♡',
+    ulm:'送我一枚好嘛？竖起来刚好当城门！'
+  },
+  lubeck:{
+    bern:'诶？我家妹妹订的是毛线呀，想织围巾来着！',
+    austria:'我订的是一箱喜糖！你这样还怎么抛给宾客呀？',
+    mainz:'我订的是羽毛笔呀！拿这个签字，桌子都要穿啦！',
+    saxony:'明明说好一手交钱一手交货，怎么隔那么远就发货呀！',
+    ulm:'一支就够啦，箱子一放下来，我家广场就满了！'
+  },
+  ulm:{
+    bohemia:'呀，难怪地图合不上！原来是我把车停在你家啦！',
+    mainz:'找到啦！来，我把祈祷书里最大那张书签借给你～',
+    saxony:'对不起嘛，刚刚把银币压在星星上，你就不见了……',
+    lubeck:'可算找着啦！你那份快递，我家船长绕了三圈耶！'
+  }
+};
+
+</script>
+<script>
+'use strict';
+const $=selector=>document.querySelector(selector);
+const canvas=$('#field'), pen=canvas.getContext('2d'), backdrop=document.createElement('canvas');
+backdrop.width=canvas.width;backdrop.height=canvas.height;
+const ground=backdrop.getContext('2d');
+ground.scale(2,2);
+pen.scale(2,2);
+const teamColor=['#df3732','#297ade'];
+let audioContext,noiseBuffer,muted=false,nextTap=0;
+function unlockSound(){
+  if(muted||!window.AudioContext)return;
+  if(!audioContext){
+    audioContext=new AudioContext();
+    noiseBuffer=audioContext.createBuffer(1,audioContext.sampleRate*.6,audioContext.sampleRate);
+    const channel=noiseBuffer.getChannelData(0);for(let i=0;i<channel.length;i++)channel[i]=Math.random()*2-1;
+  }
+  if(audioContext.state==='suspended')audioContext.resume();
+}
+// Procedural sound effects only, with a rate limit for crowded melee.
+function fx(key){
+  if(muted||!audioContext)return;
+  const a=audioContext,t=a.currentTime;
+  if(key==='hit'){if(t<nextTap)return;nextTap=t+.085;}
+  const [freq,end,vol,len,noise]=({
+    hit:[1800,420,.085,.095,1],blast:[450,76,.46,.55,1],fall:[410,67,.05,.24],
+    coin:[1420,2250,.044,.14],go:[160,48,.2,.35],skill:[490,1250,.035,.25],
+    click:[730,430,.04,.065],gun:[2950,360,.07,.14,1]
+  })[key];
+  let sound,filter,output;
+  if(noise){sound=a.createBufferSource();sound.buffer=noiseBuffer;output=a.createBiquadFilter();output.type='lowpass';filter=output.frequency;sound.connect(output)}
+  else{sound=a.createOscillator();sound.type='triangle';filter=sound.frequency;output=sound}
+  filter.setValueAtTime(freq,t);filter.exponentialRampToValueAtTime(end,t+len);
+  const env=a.createGain();env.gain.setValueAtTime(vol,t);env.gain.exponentialRampToValueAtTime(.0001,t+len);
+  output.connect(env);env.connect(a.destination);sound.start();sound.stop(t+len);
+}
+let sim,backgroundKey='',particles=[],saying=null,shake=0,spoken,teamTalk,skipFX=false,finishTime=0,looseWheel;
+// Short call-and-response beats. The same replay gets the same lines.
+let dialogue,betSide,late;
+const panicLines={
+  bern:'呜呜呜，妈妈！我不要嫁给奥斯曼姐姐嘛！',
+  nurnberg:'等、等一下！小克是我的炮，才不是嫁妆呀！',
+  bohemia:'呜哇！谁把我的战车扎成迎亲的花车啦？！',
+  austria:'咦？婚书上怎么是我跟奥斯曼姐姐的名字呀？！',
+  mainz:'妈妈快来主持公道呀！这门婚事我投反对票！',
+  saxony:'我把银矿给你嘛！别把我也装进嫁妆箱呀！',
+  lubeck:'呜，花轿都到港了！这门亲事还能退货吗？',
+  ulm:'妈妈快把我藏起来！这么小一颗，姐姐找不到的！'
+};
+const siegeLines=[
+  ['呜呜，我是来接新娘回家的，怎么自己也要当新娘了？！','哎呀，轻点儿！姐姐的发簪都要被打飞啦～'],
+  ['妈妈救我！明明赢了一回，怎么还要嫁过去呀？','欸，等等！谁偷偷把我家大门从里面打开啦？'],
+  ['都赢两回了呀！我不要在最后一关上花轿，呜呜呜！','哎呀，你们七个怎么连行李都收拾好啦？舍不得姐姐吗？']
+];
+// Each retort comes from a sister's actual contingent on the field.
+const reliefReplies={
+  charge:{
+    nurnberg:'小克，往天上打个响儿！嘿嘿，看谁家的马先掉头～',
+    bern:'哎哟，马儿跑慢点！我这长戟还得挨个儿请人下马呢！',
+    bohemia:'嘀嘀！接姐妹回家的车来啦，迎亲的马儿让一让呀～',
+    austria:'诶嘿，我也骑白马来接人啦！看咱俩谁先抢到新娘♡',
+    mainz:'妈妈吩咐啦，盾牌一竖，今天谁都别想骑马进教堂！',
+    saxony:'长矛放平～骑马的姐姐请留步！过路费嘛，七个妹妹！',
+    lubeck:'呀，迎亲的马来啦？快把退婚信绑在弩箭上送过去！',
+    ulm:'嘿咻，举盾！呜哇，马儿看得见底下这么小的我吗？'
+  },
+  volley:{
+    nurnberg:'比谁撒的花多呀？小克，来朵大大的蘑菇花！',
+    bern:'好呀，朝这边撒！我拿长戟挑一朵给姐姐戴～',
+    bohemia:'快躲进车里！再撒一轮，车顶就要长满箭啦！',
+    austria:'花束我来抢！等我骑到弩手姐姐跟前，谁都别松手哦！',
+    mainz:'盾举高些呀！妈妈说了，接捧花可以，接弩箭可不行！',
+    saxony:'呀，银子打的花吗？快拿长矛拨过来给我瞧瞧！',
+    lubeck:'这招我熟呀！弩箭原箱退回，运费就由姐姐出吧♡',
+    ulm:'嘻嘻，我一整颗都躲在盾后面啦！你们瞄哪儿呀？'
+  },
+  guard:{
+    nurnberg:'盾墙排得好齐呀～小克，快敲敲门，咱们来接人啦！',
+    bern:'姐妹们退半步！等我用长戟把那排盾牌挨个儿掀起来～',
+    bohemia:'借过借过！盾墙开条缝呀，咱家战车可没学过侧身走！',
+    austria:'哎呀，盾墙后面那位！我骑马来接你啦，快开门嘛♡',
+    mainz:'欸，怎么还带了连枷呀？！妈妈，我的盾能换成铁的吗？',
+    saxony:'长矛从盾缝里伸进去……嘘，给守门的姐姐挠挠痒♪',
+    lubeck:'叩叩！盾墙后面的姐姐，弩箭到货啦，请开门签收哦！',
+    ulm:'盾墙有缝儿！你们先帮我拿一下盾，我挤进去开门呀！'
+  }
+};
+function siegeOpening(tactic,orders){
+  const invitation={
+    charge:orders.includes(2)?'咦？迎亲的骑士怎么有两位骑着马去坐船啦？！':'听，哒哒哒～姐姐派骑士来接新娘啦♡',
+    volley:orders.includes(0)?'呜，礼炮又只剩轮子啦！弩手、手铳兵，替我撒花！':'庭院里的花够不够呀？弩手和手铳兵再撒一轮吧～',
+    guard:orders.includes(1)?'咦，谁把赶来增援的盾卫拉走啦？盾墙上好大一个洞呀！':'最后一回啦！盾墙堵住宫门，连枷敲起喜鼓来～'
+  };
+  return [{side:1,words:invitation[tactic]},
+    {side:0,replies:reliefReplies[tactic],words:'姐姐，等着瞧吧！今天我一定要把大家都接回家！'}];
+}
+function bindDialogues(i,g,rec){
+  const pick=rec?.pick??g.pick;
+  const risk=rec?rec.stake:Math.round(g.cash*g.rate/100);
+  betSide=risk?pick:-1;
+  const exchange=(first,lines)=>lines.map((words,j)=>({side:j?1-first:first,words}));
+  dialogue={opening:[],pending:null,round:i};
+  const orders=rec?.orders??g.orders;
+  const tactical=i>=7&&opt.tactic&&siegeOpening(opt.tactic,orders);
+  if(i===9){
+    dialogue.opening=tactical||exchange(0,[
+      '已经赢了两回啦！姐妹们，再等我一下下就能回家了！',
+      '还差这一回哦～你一输，姐姐就把你也娶进门啦♡'
+    ]);
+    late=exchange(1,['嘘，你听，外面怎么敲起迎亲的锣鼓啦？','嘻嘻，那是妈妈带着全城的人来接我们回家呀！']);
+    return;
+  }
+  if(i===8){
+    dialogue.opening=tactical||exchange(1,[
+      '哎呀，第一回算你赢啦！第二回要不要先试试嫁衣？',
+      '才不要呢！等我再赢两回，七位姐妹都得跟我走哦～'
+    ]);
+    late=exchange(0,['窗户边的姐妹们，快给我递条绳子呀！','嗯？谁把姐姐的七条床单都打上结啦？！']);
+    return;
+  }
+  if(i===7){
+    if(tactical)dialogue.opening=tactical;
+    else if(orders.includes(0))dialogue.opening=exchange(1,[
+      '咦？我的巨炮怎么只来了个轮子呀？！',
+      '妈妈说了，轮子还你，炮嘛……等姐妹们回家再说♡'
+    ]);
+    else if(orders.includes(1))dialogue.opening=exchange(1,[
+      '奇怪，刚才还在吃点心的妹妹，怎么突然告病了？',
+      '嘘～她得了思乡病，妈妈开的药方是立刻回家！'
+    ]);
+    else if(orders.includes(2))dialogue.opening=exchange(1,[
+      '咦？我的骑士怎么寄来一张海边的明信片呀？',
+      '诶嘿，妈妈送了她们两张船票，方向嘛……保密♪'
+    ]);
+    else dialogue.opening=exchange(0,[
+      '奥斯曼姐姐，我来接人啦！七位姐妹，一个都不能少哦！',
+      '来得正巧～七位妹妹都到啦，第八只茶杯就等你呢♡'
+    ]);
+    late=exchange(1,['一口气赢姐姐三回才放人，输一回就嫁给我，记住啦？','记住啦！姐妹们也听好，快趁她忙着比武收拾行李呀！']);
+    return;
+  }
+  const ids=fixture(g,i);
+  const history=historyExchange(ids[0],ids[1]);
+  const allIn=rec?!rec.save:risk===g.cash;
+  const again=ids.indexOf(g.log[i-1]?.winner);
+  const teasing=[
+    ['妈妈押了我 '+risk+' 枚！看好啦，我要帅气地转个身～','哎呀，小心！再转半圈就跑回自家营帐啦！'],
+    ['听到了嘛？教会妈妈的钱袋在为我欢呼呢♪','你再仔细听听，金币在喊「救命呀」哦～'],
+    ['妈妈，我要是赢了，可以分一小口庆功蛋糕吗？','哼哼，先把你藏在头盔里的小叉子收起来吧！'],
+    ['呀，妈妈选了我！你看，她还朝我挥手呢♡','那只手……好像在指你身后耶？'],
+    ['赢了这场，我就给妈妈买条金线绣的小披肩！','用妈妈押你的钱？嘿嘿，你可真会过日子呀。'],
+    ['妈妈，记得给凯旋的我留个大大的拥抱哦～','排队排队！妈妈有两只手，我也要抱嘛♡'],
+    ['等我戴上帝冠，第一件事就是接大家回家！','嗯！你要是敢忘了，我就在后宫天天给妈妈写信！']
+  ];
+  if(!risk)late=exchange(0,[
+    ['呜，妈妈一枚也没押……我们俩就这么难选嘛？','笨蛋，她才舍不得偏心呢！对吧，教会妈妈♡'],
+    ['妈妈把钱存好啦！我听见国库咔哒一声～','太好了！回头拆炮车的时候，轮子留给我玩哦！'],
+    ['看台上怎么这么安静呀？连金币声都没有耶。','嘘，妈妈在数钱呢。十七、十八……哎呀，又数乱啦！'],
+    ['教会妈妈，您两边都没押，那给谁加油呀？','一人一边嘛，妈妈刚好有两只手可以挥哦！'],
+    ['妈妈，省下来的钱能买几盒小饼干呀？','嘘，先换成船票！咱们给奥斯曼姐姐的骑士放个假～'],
+    ['妈妈宁愿抱着小金库，也不肯押我一枚……','呀，你再看仔细点，箱子上写着「接女儿回家」呢！'],
+    ['连最后一场都舍不得偏心呀，咱们妈妈真是的～','嘻嘻，这样不管谁赢，钱都是拿去接另一位的。']
+  ][i]);
+  else if(allIn)late=exchange(pick,[
+    ['咦咦咦？妈妈把钱全押给我啦？腿、腿有点软……','没事没事，输了姐姐扶你走，顺便扶一下妈妈♡'],
+    ['妈妈连最后一枚都押我了！我要把胜利带回家！','那我可得小心点，别把今晚的甜点钱打飞啦～'],
+    ['呜哇，妈妈的钱袋好扁！全都押在我身上了耶！','等会儿她要是晕过去，你扶左边，我扶右边哦。'],
+    ['刚才响的那一声，是妈妈把钱全押给我了吗？','对呀，后面那一声，是她把眼睛捂起来啦！'],
+    ['妈妈可真信我呀，连买面包的钱也押进来啦～','咦？那我要是赢了，岂不是得请大家吃早饭？'],
+    ['先别打啦，妈妈押得太多，我得喘口气……','慢慢吸气，慢慢呼气，好了，白旗就在你左手边♡'],
+    ['呜，最后一场妈妈全押我了！我要是输掉怎么办？','那就轮到我去接你呀，笨蛋！记得帮我留扇窗～']
+  ][i]);
+  else if(again>=0&&i<6)late=exchange(again,[
+    ['怎、怎么又抽到我呀？我连上场的头盔都没摘呢！','嘻嘻，省得再戴一次啦！来来来，姐姐帮你系紧～'],
+    ['呜，我才刚坐下耶，怎么又念到我的名字啦？','欸嘿，你那把小椅子先借我坐会儿好不好呀？'],
+    ['妈妈，签筒里是不是偷偷多放了几张我的名字呀？','让我看看……哎呀，是你把名字绣在筒上啦！']
+  ][i%3]);
+  else late=exchange(pick,teasing[i]);
+  // A researched exchange always gets both opening beats, regardless of the wager.
+  if(history)dialogue.opening=exchange(0,history);
+  else{
+    const first=betSide===1?1:0,id=ids[first];
+    dialogue.opening=exchange(first,[realms[id].boast,comebacks[id][ids[1-first]]]);
+  }
+}
+function loadArena(opt){
+  const key=opt.terrain+opt.seed+'/'+opt.stage;
+  if(backgroundKey!==key){drawScenery(ground,opt.terrain,opt.seed,opt.stage);backgroundKey=key}
+  sim=createBattle(opt);particles=[];saying=null;shake=0;spoken=new Set();teamTalk=[null,null];
+  finishTime=0;
+  looseWheel=opt.terrain==='siege'&&!opt.right.some(u=>u.type==='cannon'&&u.nation==='ottoman');
+  $('#bubble').innerHTML='';
+  paint(0,false);
+}
+function speak(u,words,priority=1){
+  if(!u||!u.active||!words||spoken.has(words))return;
+  // A startled commander can interrupt banter but never the opening exchange.
+  const lastStand=priority===4;
+  if(lastStand&&!saying?.opening&&!saying?.lastStand){
+    saying=null;
+    dialogue.pending=null;
+    late.length=0;
+  }
+  // Keep the current line readable. Hold only the most relevant recent retort.
+  if(saying){
+    if(!dialogue.pending||priority>=dialogue.pending.priority){
+      dialogue.pending={u,words,priority,expiry:sim.time+3.2};
+    }
+    return;
+  }
+  const label=nameOf(u.nation)+(u.type==='lord'?'':('·'+arms[u.type]));
+  saying={remaining:Math.min(4.3,Math.max(3.1,words.length*.13)),age:0,who:u.id,opening:priority===5,lastStand};spoken.add(words);
+  const bubble=$('#bubble');bubble.className=u.side?'right':'';
+  bubble.innerHTML='<b style="color:'+teamColor[u.side]+'">'+label+'</b>　'+words;
+  teamTalk[u.side]=words;
+  const line=$('#line'+u.side);if(line)line.textContent='「'+words+'」';
+  if(opt.tactic){
+    const role=$('[data-team="'+u.side+'"] [data-role]');
+    if(role)role.textContent=u.nation!==pair[u.side]?label:role.dataset.role;
+  }
+}
+function effect(kind,x,y,duration,value){
+  particles.push({kind,x,y,t:sim.time,duration,value});
+}
+function advance(){
+  const events=sim.step();
+  if(skipFX)return;
+  const time=sim.time;
+  if(saying){
+    // Accelerated combat still leaves time to read the speech bubbles.
+    saying.remaining-=1/(60*(1+(speed-1)*.27));
+    saying.age+=1/(60*speed);
+    if(saying.remaining<=0||(!saying.opening&&!saying.lastStand&&!sim.units[saying.who].active)){saying=null;$('#bubble').innerHTML=''}
+  }
+  const lord=side=>sim.units.find(u=>u.side===side&&u.type==='lord');
+  if(!saying){
+    const opening=dialogue.opening.shift();
+    const line=opening||(time>=10.3&&late.shift());
+    const pending=dialogue.pending;
+    if(line?.replies){
+      const chief=lord(line.side);
+      const help=sim.units.filter(u=>u.side===line.side&&u.active&&u.nation!==chief.nation);
+      const ally=help.length?help[opt.seed%help.length]:null;
+      speak(ally||chief,ally?line.replies[ally.nation]:line.words,5);
+    }else if(line)speak(lord(line.side),line.words,opening?5:1);
+    else if(pending&&pending.expiry>=time)speak(pending.u,pending.words,pending.priority);
+    dialogue.pending=null;
+  }
+  for(const e of events){
+    const u=sim.units[e.id],v=sim.units[e.target],{x,y}=e;
+    if(e.type==='skill'){
+      effect('skill',x,y-85,1.6,u);fx('skill');speak(u,commanderProfile(u.nation,opt).cry,3);
+    }else if(e.type==='join'){
+      speak(u,'对不起嘛！我们绕了半片海，连马儿都晕船啦！',3);
+    }else if(e.type==='blast'){
+      effect('blast',x,y,.58);shake=time+.24;fx('blast');
+      if(e.value===0)speak(lord(1-u.side),'哇哦，烟花好漂亮呀！下次能放个爱心形的吗？',2);
+      if(e.value>=3)speak(u,'哎呀，一炮飞起 '+e.value+' 位！姐妹们排练过吗？好齐哦♡',2);
+    }else if(e.type==='hit'){
+      fx('hit');effect('spark',x,y-u.radius,.26,e.value);
+      if(u.type==='lord'&&u.hp<u.maxHp*.45){
+        const text=dialogue.round>=7?siegeLines[dialogue.round-7][u.side]:panicLines[u.nation];
+        speak(u,text,4);
+      }
+      if(u.type==='cannon')speak(u,'呜哇，贴得好近！说明书第几页教大炮倒车呀？');
+    }else if(e.type==='shoot'&&u.type==='gun')fx('gun');
+    else if(e.type==='die'){
+      effect('die',x,y,.66,u);fx('fall');
+      if(v&&v.active&&v.nation!==lord(v.side).nation){
+        const visiting=lord(v.side).nation==='ottoman';
+        const line=visiting?'呜，奥斯曼姐姐给了双份点心，我就再帮她一下下！':[
+          '换了队也得好好干呀！不然哪来的钱接姐姐回家嘛～',
+          '耶，打中啦！新队长，咱们这儿有小红花领吗？',
+          '报告！新队服有点儿大，打完这场能帮我改改吗？'
+        ][dialogue.round%3];
+        speak(v,line);
+      }
+      if(v&&v.type==='guard')speak(v,'嘿咻！我就说嘛，盾牌横过来，不就是个大拍子？');
+      if(v&&v.type==='pike'&&u.type==='knight')speak(v,'骑士小姐，请下马排队哦！这里可是步行街呀～',2);
+    }
+  }
+}
+function paint(t,live){
+  const c=pen, clock=sim.time+finishTime;
+  const ellipse=(x,y,r,h,f,outline,w=2)=>{
+    c.beginPath();c.ellipse(x,y,r,h,0,0,Math.PI*2);
+    if(f){c.fillStyle=f;c.fill()}
+    if(outline){c.lineWidth=w;c.strokeStyle=outline;c.stroke()}
+  };
+  c.save();
+  if(live&&clock<shake)c.translate(4*Math.cos(183*clock),3*Math.sin(153*clock));
+  c.drawImage(backdrop,0,0,1120,420);
+  if(live&&looseWheel&&clock<3){
+    c.save();c.translate(1160-410*clock,350-22*Math.abs(Math.sin(clock*5)));c.rotate(-clock*10);
+    ellipse(0,0,24,24,'#bd8044','#572d24',4);
+    ellipse(0,0,17,17,null,'#572d24',2);
+    for(let j=0;j<4;j++){c.rotate(Math.PI/4);c.fillStyle='#572d24';c.fillRect(-18,-1.7,36,3.4)}
+    ellipse(0,0,6,6,'#ffcc56','#572d24');c.restore();
+  }
+  for(const s of sim.shots)if(s.type==='cannon'){
+    ellipse(s.x1,s.y1,85,67,'rgba(204,54,20,'+(.12+.1*Math.sin(clock*20))+')','#bd3b24');
+    ellipse(s.x1,s.y1,85*(1-s.p),67*(1-s.p),null,'#ffe892',3);
+  }
+  const small=canvas.clientWidth<720;
+  const active=sim.units.filter(u=>u.active).sort((a,b)=>a.y-b.y);
+  for(const u of active){
+    const R=u.radius*(live?1:1.24);
+    ellipse(u.x,u.y,R+4,8,'#2d341c4d',teamColor[u.side],live?3:2);
+  }
+  for(const u of active){
+    const marching=Math.hypot(u.vx,u.vy)>22;
+    const phase=t*(marching?13:3)+u.id*147;
+    const bob=marching?Math.abs(Math.sin(phase))*6:Math.sin(phase)*1.8;
+    const R=u.radius*(live?1:1.24),Y=u.y-R+2-u.air-bob,X=u.x+(u.bullet?0:6*u.face*u.attack);
+    const mood=sim.winner!==null?(u.side===sim.winner?'happy':'sad'):u.hit>.28?'ouch':u.attack>.3?'angry':Math.sin(t*2.1+u.id*93)>.996?'blink':'';
+    const angle=marching?.13*Math.sin(phase):.035*Math.sin(phase);
+    c.save();
+    if(small){c.translate(X,Y);c.scale(1,.84);c.translate(-X,-Y)}
+    drawBall(c,u.nation,X,Y,R,u.type,u.face,mood,u.side,u.attack,angle+.22*u.attack*u.face);
+    c.restore();
+    if(live){
+      const w=R*1.62;
+      c.fillStyle='#452524';c.beginPath();c.roundRect(u.x-w/2-2,u.y-1,w+4,8,4);c.fill();
+      c.fillStyle=teamColor[u.side];c.fillRect(u.x-w/2,u.y+1,w*u.hp/u.maxHp,4);
+    }
+  }
+  for(const s of sim.shots){
+    const bomb=s.type==='cannon',p=bomb?(s.p-.6)*2.5:s.p;
+    if(p<0)continue;
+    const dx=s.x1-s.x0,dy=s.y1-s.y0,arc=bomb?94:s.type==='bow'?38:7;
+    const x=s.x0+dx*p,y=s.y0+dy*p-20-4*arc*p*(1-p);
+    c.save();c.translate(x,y);c.rotate(Math.atan2(dy+4*arc*(2*p-1),dx));
+    c.fillStyle=bomb?'#f8781f':'#fff6a8';c.fillRect(-23,-2,22,4);
+    if(s.type==='bow'){
+      c.fillStyle='#63371c';c.fillRect(-21,-1.5,22,3);c.fillStyle='#262539';
+      c.beginPath();c.moveTo(6,0);c.lineTo(-4,-4);c.lineTo(-4,4);c.fill()
+    }else ellipse(0,0,bomb?9:4,bomb?9:4,'#43353a','#211921');
+    c.restore();
+  }
+  particles=particles.filter(a=>clock-a.t<a.duration);
+  for(const a of particles){
+    const p=(clock-a.t)/a.duration;
+    c.save();c.translate(a.x,a.y);c.globalAlpha=Math.min(1,2*(1-p));
+    if(a.kind==='die'){
+      const u=a.value;
+      drawBall(c,u.nation,(u.side?1:-1)*p*85,-22-p*(1-p)*300,u.radius*(1-p*.65),u.type,u.face,'ouch',u.side,0,p*6);
+    }else if(a.kind==='skill'){
+      c.font='900 23px "Microsoft Yahei",sans-serif';c.textAlign='center';c.lineWidth=5;c.strokeStyle='#4c2917';c.fillStyle='#ffe967';
+      const text=commanderProfile(a.value.nation,opt).skill;
+      c.strokeText(text,0,-18*p);c.fillText(text,0,-18*p);
+    }else{
+      const boom=a.kind==='blast';if(!boom)c.translate(0,-8);
+      for(let j=0;j<(boom?13:5);j++){
+        c.rotate(boom?2.4:1.257);
+        if(boom)ellipse(62*p,0,30*(1-p),36*(1-p),['#ff742b','#fff7c8','#744a3b'][j%3]);
+        else {c.fillStyle=j%2?'#ffcf39':'#fff9da';c.fillRect(4+22*p,-1.8,10*(1-p),4)}
+      }
+    }
+    c.restore();
+  }
+  if(finishTime>0&&sim.winner!==null){
+    const u=sim.units.find(v=>v.type==='lord'&&v.side!==sim.winner);
+    const h=100*Math.min(1,finishTime*5);
+    c.save();c.translate(u.x,u.y);c.lineWidth=4;c.strokeStyle='#633821';
+    c.beginPath();c.moveTo(0,0);c.lineTo(0,-h);c.stroke();c.translate(0,-h);
+    const flag=new Path2D('M0 2Q14 -6 31 1T62 0V35Q50 40 31 35T0 37Z');
+    c.fillStyle='#fffdf0';c.fill(flag);c.lineWidth=2;c.stroke(flag);
+    ellipse(0,-2,5,5,'#fac937','#6a371d');c.restore();
+  }
+  c.restore();
+}
+
+</script>
+<script>
+'use strict';
+const icons={
+  coins:'<circle cx="12" cy="12" r="10.4" fill="#ffca3b" stroke="#784419"/><circle cx="12" cy="12" r="7" fill="#f5ae22" stroke="#ffed89"/><path d="M12 6 16 12 12 18 8 12Z" fill="#a65e1d" stroke="none"/>',
+  bracket:'<path d="M3 4h5v6H3M3 14h5v6H3M8 7h5v10H8m5-5h8"/>',
+  flag:'<path d="M5 21V3M5 4c5-5 10 5 16 0v10c-7 5-10-5-16 0" />',
+  army:'<path d="M4 13C2 1 21 0 20 13L19 19 15 21V13H9V21L5 19Z M3 12Q12 9 21 12M12 11V4" fill="currentColor" stroke-width="1.5"/>',
+  meadow:'<path d="m2 19 7-13 6 13zm11-5 4-7 6 12h-8M5 13l4-1 3 1"/><circle cx="13" cy="4" r="1" />',
+  check:'<path d="M4 12 10 18 21 6" stroke-width="3.5"/>',
+  sound:'<path d="M4 9h4l5-5v16l-5-5H4zM17 9q3 3 0 6m2-10q7 7 0 14"/>',
+  mute:'<path d="M4 9h4l5-5v16l-5-5H4zM17 10l5 5m0-5-5 5"/>',
+  swords:'<path d="M3 3L7 4 18 16 16 18 4 7Z M14 20 20 14M17 17 22 22 M21 3 17 4 13 8 16 11 20 7ZM9 14 5 18M10 20 4 14M7 17 2 22"/>',
+  bank:'<path d="M2 9L12 2 22 9ZM3 21H21M5 18V12M10 18V12M14 18V12M19 18V12"/>',
+  trophy:'<path d="M6 3H18V9A6 6 0 0 1 6 9ZM6 5H2Q1 12 6 11M18 5H22Q23 12 18 11M12 15V20M7 21H17"/>',
+  back:'<path d="M3 8h9a7 7 0 1 1-6 10M3 8l5-5M3 8l5 5"/>'
+};
+const icon=k=>`<svg class="${k==='coins'?'coin':''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${icons[k]}</svg>`;
+const coin=icon('coins');
+const sword=`<g stroke="#4b2b1c" stroke-width="3.4" stroke-linejoin="round">
+ <path d="M30 87L115 3 134 0 130 20 44 100Z" fill="#fbfaf1"/>
+ <path d="M40 92L130 4 128 18 43 100Z" fill="#8394a2" stroke="none"/>
+ <path d="M2 116L29 90 42 103 15 129Z" fill="#965432"/>
+ <path d="M12 80L20 74 56 110 50 119Z" fill="#ffbd33"/>
+ <circle cx="9" cy="122" r="8" fill="#f8bd34"/></g>`;
+$('#vs').innerHTML=`<svg viewBox="0 0 140 135">${sword}<g transform="translate(140) scale(-1 1)">${sword}</g>
+<text x="66" y="94" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="78" font-weight="1000" stroke="#49261b" stroke-linejoin="round" stroke-width="10" fill="#fff1a7" paint-order="stroke">VS</text></svg>`;
+drawBall($('#logo').getContext('2d'),'rome',72,94,45,'lord',1,'happy');
+const book=$('#book'),deck=$('#deck'),foot=$('#footer'),banner=$('#banner');
+const storageKey='roman-arena-v2';
+const empireName='神圣罗马帝国';
+let game,prior;
+try{
+  game=JSON.parse(localStorage.getItem(storageKey));
+  if(!game){
+    const old=JSON.parse(localStorage.getItem('roman-arena-v1'));
+    if(old?.pool?.length===8&&old.log?.length<8&&(old.log.length||old.phase==='fight')){
+      const i=old.log.length;
+      // An already committed old battle keeps its opponents on upgrade.
+      if(old.phase==='fight'&&i<7)old.legacy={index:i,pair:i<4?old.pool.slice(2*i,2*i+2):[2*i-8,2*i-7].map(j=>old.log[j].winner)};
+      prior=old;
+    }
+  }
+  muted=localStorage.getItem('rome-silent')==='1';
+}catch{}
+if(!game||!game.pool||game.pool.length!==8||game.log.length>10)game=newLeague();
+// Preserve the original first siege roster when resuming or replaying an old fight.
+for(const g of [game,prior])if(g){
+  if(!g.series){
+    if(g.log.length===8||g.log.length===7&&g.phase==='fight')g.oldSiege=true;
+    g.series=true;
+  }
+  // A match already played or in progress must replay under its original rules.
+  if(g.classicThrough==null)g.classicThrough=Math.max(6,g.log.length-(g.phase==='fight'?0:1));
+}
+function save(){
+  if(prior&&game.phase==='intro')return;
+  try{localStorage.setItem(storageKey,JSON.stringify(game));localStorage.setItem('rome-silent',muted?'1':'0')}catch{}
+}
+let index,pair,opt,odds,record,phase,replaying=false,paused=false,speed=1,accum=0,last=0;
+const lottery=$('#lottery'),paradeCtx=$('#parade').getContext('2d');
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let openingBackground,paradeTick=-1,drawClock;
+function showOpening(){
+  paused=false;
+  $('#resume').hidden=!prior;
+  if(!openingBackground){
+    openingBackground=document.createElement('canvas');
+    openingBackground.width=2240;openingBackground.height=840;
+    const p=openingBackground.getContext('2d');p.scale(2,2);drawScenery(p,'meadow',1444);
+    paradeCtx.scale(2,2);
+  }
+  paradeTick=-1;parade(0);
+}
+function parade(now){
+  if(reduced)now=0;
+  const tick=Math.floor(now/42);
+  if(tick===paradeTick)return;
+  paradeTick=tick;
+  const c=paradeCtx,t=now*.001;
+  c.drawImage(openingBackground,0,0,1120,420);
+  function actor(id,x,y,r,s,face,k){
+    c.fillStyle='#5b501f52';c.beginPath();c.ellipse(x,y+r-2,r*1.04,r*.2,0,0,Math.PI*2);c.fill();
+    const pulse=Math.sin(t*2.7+k*2);
+    drawBall(c,id,x,y-4*pulse,r,'lord',s?-1:1,Math.cos(t*1.8+k)>.998?'blink':face,s,0,.06*pulse);
+  }
+  actor('rome',131,296,84,0,'happy',2);
+  actor('ottoman',964,294,84,1,'happy',1);
+  ['saxony','mainz','austria','lubeck','nurnberg','bern','ulm','bohemia'].forEach((n,i)=>{
+    const front=i>=4,x=(front?392:313)+(i%4)*132;
+    actor(n,x,front?352:250,front?46:40,i%4>1?1:0,['','happy','','','happy','','happy',''][i],i+3);
+  });
+}
+function closeLots(){
+  clearInterval(drawClock);
+  if(lottery.open)lottery.close();
+}
+lottery.addEventListener('cancel',closeLots);
+function drawLots(){
+  const ids=survivors(game);
+  lottery.innerHTML=`<div class="draw-title">第 ${index+1} 战　·　存活名单 ${ids.length}/8</div>
+    <div class="tickets">${ids.map(n=>`<div class="ticket">${avatar(n)}<b>${nameOf(n)}</b></div>`).join('')}</div>
+    <div id="versus" aria-live="polite">正在抽签……</div>
+    <button class="link" data-do="reveal">直接看对阵　›</button>`;
+  lottery.showModal();faces();
+  const items=Array.from(lottery.querySelectorAll('.ticket'));
+  let tick=reduced?9:0;
+  function roll(){
+    const landed=tick>=9;
+    if(tick===9){
+      $('#versus').innerHTML=`<b>${nameOf(pair[0])}</b>　VS　<strong>${nameOf(pair[1])}</strong>`;
+      fx('coin');
+    }
+    if(!landed&&tick%2===0)fx('click');
+    if(tick<=9)items.forEach((el,k)=>{
+      const s=landed?pair.indexOf(ids[k]):k===tick%ids.length?0:k===(tick+Math.ceil(ids.length/2))%ids.length?1:-1;
+      el.className='ticket '+(s===0?'red':s===1?'blue':landed?'rest':'');
+    });
+    if(++tick>=19)closeLots();
+  }
+  roll();drawClock=setInterval(roll,92);
+}
+const round=i=>i>=7?'决战 '+(i-6)+'/3':i===6?'帝冠决赛':'第 '+(i+1)+' / 7 战';
+function siegeTrail(wins){
+  return '<div class="trail" aria-label="已胜 '+wins+' 轮">'+siegeStages.map((label,j)=>
+    '<span class="'+(j<wins?'passed':j===wins?'current':'')+'"><i>'+(j<wins?'✓':j+1)+'</i>'+label+'</span>').join('')+'</div>';
+}
+function avatar(id,side=0,mood=''){
+  return `<canvas width="168" height="168" data-id="${id}" data-side="${side}" data-mood="${mood}"></canvas>`;
+}
+function faces(){
+  document.querySelectorAll('canvas[data-id]').forEach(el=>{
+    const c=el.getContext('2d'),s=+el.dataset.side;c.clearRect(0,0,168,168);
+    drawBall(c,el.dataset.id,84,99,53,'lord',s?-1:1,el.dataset.mood,s);
+  });
+}
+function price(opt){
+  // Estimate from visible troop mix. Do not run or peek at this match.
+  const rough=(army,enemy)=>{
+    const count=(a,t)=>a.filter(u=>u.type===t).length;
+    let score=0;
+    for(const u of army){
+      if(u.type==='bow')score+=.8;
+      if(u.type==='cannon')score+=4;
+      if(u.type==='pike')score+=count(enemy,'knight')*.8;
+      if(u.type==='flail')score+=count(enemy,'guard')*.42;
+      if(u.type==='knight')score+=1.5;
+      if(u.type==='gun')score+=1.1;
+      if(u.type==='guard')score+=.25*count(enemy,'bow');
+    }
+    return score;
+  };
+  const edge=Math.max(-.13,Math.min(.13,(rough(opt.left,opt.right)-rough(opt.right,opt.left))*.013));
+  return [.5+edge,.5-edge].map(p=>Math.round(100/p)/100);
+}
+function tools(){
+  const living=survivors(game);
+  $('#schedule').innerHTML=`<span class="livingLabel">存活名单 <b>${living.length}/8</b></span><span class="littleFaces" aria-hidden="true">${living.map(n=>avatar(n)).join('')}</span><small></small>`;
+  faces();
+  $('#bank').innerHTML=`${coin} 罗马国库 <b>${game.bank+(phase==='fight'&&!replaying&&index<7?betInfo(game,odds).save:0)-(index===7&&phase!=='result'&&!replaying?expenses(game):0)}</b>`;
+  $('#sound').innerHTML=icon(muted?'mute':'sound');
+  $('#sound').title=muted?'打开音效':'关闭音效';
+  $('#sound').setAttribute('aria-label',$('#sound').title);
+}
+function getHud(){
+  $('#hud').innerHTML=pair.map((id,s)=>`<div class="hud ${s?'r':''} ${index>=7&&!s?'empire':''}"><b>${index>=7&&!s?empireName:nameOf(id)}</b><span>${icon('army')} <strong id="count${s}"></strong></span><div class="life" ${phase==='fight'?'':'hidden'}><i id="hp${s}"></i></div></div>`).join('')+
+    `<div class="stage">${icon(index>=7?'swords':'meadow')} ${round(index)} · ${siegeStages[index-7]||lands[opt.terrain][0]}<span id="timer"></span></div>`;
+  updateHud();
+}
+function updateHud(){
+  for(let s=0;s<=1;s++){
+    const u=sim.units.find(u=>u.type==='lord'&&u.side===s);
+    $('#hp'+s).style.width=100*u.hp/u.maxHp+'%';
+    $('#count'+s).textContent=sim.units.filter(u=>u.side===s&&u.active).length;
+  }
+  if(phase==='fight')$('#timer').textContent=' · '+sim.time.toFixed(1)+'s';
+}
+function setup(draw=false){
+  $('#opening').hidden=game.phase!=='intro';
+  $('#game').hidden=game.phase==='intro';
+  if(game.phase==='intro'){
+    phase='intro';showOpening();return;
+  }
+  index=game.log.length-(game.phase==='result'?1:0);
+  pair=fixture(game,index);record=game.log[index];
+  opt=fightOptions(game,index,game.orders);odds=record?.odds||price(opt);
+  loadArena(opt);replaying=false;paused=false;
+  bindDialogues(index,game,record);
+  if(game.phase==='result'){fastForward();showResult()}
+  else if(game.phase==='fight')start();
+  else{
+    phase='bet';tools();getHud();
+    banner.innerHTML='';$('#vs').hidden=false;
+    deck.className=index===7?'wide':'';
+    if(index===7)orderPanel();
+    else{betting();if(draw)drawLots()}
+  }
+}
+function troopList(a){
+  const counts={};for(const u of a.slice(1))counts[u.type]=(counts[u.type]||0)+1;
+  return Object.keys(counts).map(k=>`<span>${arms[k]}×${counts[k]}</span>`).join('');
+}
+function panel(s){
+  const id=pair[s],n=commanderProfile(id,opt),choose=phase==='bet',r=phase==='result',win=r&&s===record.side;
+  const roster=s?opt.right:opt.left;
+  const role=r?(win?'胜方':'败方'):phase==='fight'?(replaying?'回放':index>=7?(s?'守军':'远征军'):betInfo(game,odds).stake&&game.pick===s?'已押注':'出战中'):'';
+  const replies=[
+    ['妈妈，看城墙上！一、二、三……七只小手都在给我挥呢！','哎呀，说好只挥手的，怎么还给她指起路来了？'],
+    ['再赢一回就能回家啦！姐妹们，把小包袱都拎好哦～','咦？我的喜帖怎么全被你们折成纸飞机啦？！']
+  ];
+  const talk=r?(index>=7?replies[index-7][s]:win?n.win:n.lose):teamTalk[s]||dialogue.opening.find(line=>line.side===s)?.words||n.boast;
+  const tag=choose?'button':'div';
+  return `<${tag} class="team ${s?'blue':''} ${win?'selected':''}" data-team="${s}" ${choose?'aria-label="押 '+n.name+'"':''}>
+    <span class="row">
+      <span class="name">${avatar(id,s,r?(win?'happy':'sad'):'')}${n.name}</span>
+      <span class="odds">${choose?'<small>赔率</small>×'+odds[s].toFixed(2):'<small data-role="'+role+'">'+role+'</small>'}</span>
+    </span>
+    ${choose?'<span class="roster">'+troopList(roster)+'</span>':'<span class="quote" id="line'+s+'">「'+talk+'」</span>'}
+    <span class="ability"><b>${n.skill}</b>${n.desc}</span>
+    ${choose?'<span class="choose"></span>':''}
+    </${tag}>`;
+}
+function betting(){
+  deck.innerHTML=panel(0)+`<div class="ledger paper">
+    <div class="row"><span class="coins">${coin} 可分配 <b>${game.cash}</b></span><span class="return" id="pay"></span></div>
+    <label class="sum" for="rate"><span id="kept"></span><span class="gamble" id="risk"></span></label>
+    <input id="rate" aria-label="下注比例" type="range" min="0" max="100" step="5" value="${game.rate}">
+    <button id="go" class="primary" data-do="start"></button>
+    </div>`+panel(1);
+  foot.innerHTML=`<button data-do="inspect">${encounter(...pair)?'阵容与旧事':'阵容详解'}</button><span>·</span> ${index===0?'教会妈妈，选一方下注吧！存下的钱能在终战削弱奥斯曼。':index===6?'帝冠决赛，押中后本息全部存入国库。':lands[opt.terrain][1]}`;
+  $('#rate').oninput=e=>{game.rate=+e.target.value;updateBet()};
+  $('#rate').onchange=()=>{save();fx('click')};
+  updateBet();faces();
+}
+function updateBet(){
+  const {stake,save:kept,pay}=betInfo(game,odds);
+  $('#kept').innerHTML=`存入 ${100-game.rate}%　<strong>${kept}</strong>`;
+  $('#risk').innerHTML=`下注 ${game.rate}%　<strong>${stake}</strong>`;
+  $('#pay').innerHTML=stake?`押中返还 ${coin} ${pay}`:'全额存入国库';
+  $('#rate').style.background=`linear-gradient(90deg,#f7a526 ${game.rate}%,#e4ca8d ${game.rate}%)`;
+  $('#go').innerHTML=icon('swords')+(stake?'下注开战':'只看不押');
+  document.querySelectorAll('button.team').forEach((el,s)=>{
+    const active=game.pick===s&&!!stake;
+    el.classList.toggle('selected',active);el.setAttribute('aria-pressed',active);
+    el.querySelector('.choose').innerHTML=active?icon('check')+' 已选 '+nameOf(pair[s]):'押 '+nameOf(pair[s]);
+  });
+}
+function orderPanel(){
+  const rest=game.bank-expenses(game),recruits=imperialRecruits(game);
+  deck.innerHTML=`<div class="finish paper council">
+    <div class="scouts">${siegePlans.map((plan,j)=>{
+      const allies=recruits[j];
+      return `<button data-scout="${j}" aria-label="查看第${j+1}轮${plan.style}阵容">
+        <span>${j+1} · ${plan.style}</span><span class="badges">${allies.map(id=>avatar(id)).join('')}</span><b>›</b></button>`;
+    }).join('')}</div>
+    <div class="council-orders">
+    <div><div class="big">罗马的密令</div><p class="mini">剩余 ${coin} ${rest}　可多选</p><p class="mini">只付一次，三轮有效</p></div>
+    <div class="orders">${policies.map((p,i)=>{
+      const selected=game.orders.includes(i);
+      return `<button data-order="${i}" aria-pressed="${selected}" class="buy ${selected?'on':''}" ${!selected&&rest<p[3]?'disabled':''}>
+      <span>${selected?'✓ ':''}${p[1]}</span><small>${p[2]}</small><span>${coin} ${p[3]}</span></button>`;
+    }).join('')}</div>
+    <button class="primary" data-do="start">${icon('swords')} 出征</button></div></div>`;
+  foot.innerHTML=`<button data-scout="0">三轮阵容详解</button>　${nameOf(pair[0])}率七姐妹的部队出征。连赢三轮接大家回家，输一轮就嫁给奥斯曼姐姐！`;
+  faces();
+}
+function scout(stage){
+  if(index<7||!siegePlans[stage])return;
+  const i=stage+7,champ=game.log[6].winner;
+  const left=squad(game,champ,i),right=squad(game,'ottoman',i,game.orders);
+  const plan=usesExpedition(game,i)?siegePlans[stage]:null;
+  const enemy=plan||realms.ottoman;
+  const allies=left.filter(u=>u.nation!==champ);
+  const effects=game.orders.map(j=>['巨炮缺席',plan?arms[plan.reinforcement]+'援兵缺席':'一名援兵缺席','两名骑士第 18 秒抵达'][j]);
+  modal('决战 · 三轮阵容',`
+    <div class="scout-tabs">${siegeStages.map((name,j)=>`<button data-scout="${j}" aria-pressed="${j===stage}">${j+1} · ${name}</button>`).join('')}</div>
+    <section class="scout-side">
+      <h3>${avatar(champ)}${empireName} · ${nameOf(champ)}<small>${realms[champ].skill}</small></h3>
+      <div class="roster">${troopList(left)}</div>
+      <p class="mini">皇帝带领 ${left.length-1-allies.length} 名本家士兵，另有 ${allies.length} 位姐妹各派一名援兵。</p>
+      <div class="supporters">${allies.map(u=>`<div>${avatar(u.nation)}<b>${nameOf(u.nation)}</b>${arms[u.type]}</div>`).join('')}</div>
+    </section>
+    <section class="scout-side enemy">
+      <h3>${avatar('ottoman',1)}奥斯曼 · ${plan?.style||'宫廷守军'}<small>${enemy.skill}</small></h3>
+      <div class="roster">${troopList(right)}</div>
+      <p>${enemy.plan}</p>
+      <div class="mini">${effects.length?'密令已生效　'+effects.join('、'):'本轮未使用密令。'}${plan&&!game.orders.includes(1)&&phase==='bet'?' 密信可拦下一名'+arms[plan.reinforcement]+'。':''}</div>
+    </section>
+    <button class="primary" data-do="close">${phase==='bet'?'返回选密令':'回到看台'}</button>`);
+}
+function start(replay=false){
+  replaying=replay;
+  if(!replaying){game.phase='fight';save()}
+  phase='fight';accum=0;paused=false;last=performance.now();
+  bindDialogues(index,game,record);
+  loadArena(opt);tools();getHud();fx('go');
+  banner.innerHTML='';$('#vs').hidden=true;deck.className='';
+  deck.innerHTML=panel(0)+`<div class="paper ledger center">
+    <div class="big">${replaying?'战况回放':index>=7?['迎战奥斯曼','已赢一轮！','再赢一轮就回家！'][index-7]:'教会妈妈的看台'}</div>
+    ${index>=7?siegeTrail(index-7):''}
+    <div class="mini">${replaying?'重播本场战斗，不重复结算。':opt.tactic?'本轮考验 · '+siegePlans[opt.stage].style:index>=7?'连胜三轮接回姐妹，输一轮就要出嫁！':betInfo(game,odds).stake?'押 '+nameOf(pair[game.pick])+' '+betInfo(game,odds).stake+' 金币 · 押中返还 '+betInfo(game,odds).pay:'本场只观战，金币已存入国库。'}</div>
+    <div class="controls"><button id="pause" data-do="pause">暂停</button><button id="speed" data-do="speed">${speed}×</button><button data-do="skip">${replaying?'结束回放':'跳过战斗'}</button></div></div>`+panel(1);
+  if(index>=7){
+    const allies=opt.left.filter(u=>u.nation!==pair[0]).map(u=>nameOf(u.nation)+'·'+arms[u.type]);
+    foot.innerHTML=`<button data-scout="${opt.stage}">本轮阵容</button>　帝国援军　${allies.join('　')}`;
+  }else foot.textContent='击败对方主将获胜　·　阵营名下方是主将体力　·　空格暂停';
+  faces();
+}
+function fastForward(){
+  skipFX=true;
+  while(sim.winner===null)advance();
+  skipFX=false;
+}
+// Territory follows the entire defeated realm, even when only one new
+// regiment can be brought to the next battle.
+function domains(){
+  const owners=Object.fromEntries(game.pool.map(n=>[n,[n]]));
+  for(const r of game.log.slice(0,7)){
+    owners[r.winner].push(...owners[r.loser]);
+    delete owners[r.loser];
+  }
+  return owners;
+}
+function showResult(){
+  phase='result';paused=false;$('#paused').hidden=true;$('#vs').hidden=true;$('#bubble').innerHTML='';
+  if(!record)record=settle(game,sim.winner,odds,sim.time);
+  particles=[];finishTime=0;
+  save();tools();getHud();paint(sim.time,false);
+  const {side,winner,loser,stake,paid}=record,siege=index>=7,won=side===0;
+  const end=outcome(game),champion=nameOf(pair[0]);
+  let title=nameOf(winner)+(index===6?'统一了'+empireName+'！':' 获胜！');
+  let sub=nameOf(loser)+'前往奥斯曼后宫';
+  if(end==='home'){
+    title='三连胜，姐妹大团圆！';sub='妈妈！八个人，一个都没落下哦♡';
+  }else if(end==='wedding'){
+    title=champion+'也被娶走啦！';sub='奥斯曼姐姐的后宫，八姐妹到齐了♡';
+  }else if(siege){
+    title=index===7?'首战告捷！':'拿下两连胜！';
+    sub=index===7?'城门打开啦，还有两轮！':'七位姐妹就在宫门后，再赢一轮！';
+  }
+  const landsWon=siege?'':`<div class="sealrow"><small>领地</small>${Array.from({length:8},(_,i)=>'<span style="opacity:'+(i<domains()[winner].length?'1':'.27')+'">◆</span>').join('')}</div>`;
+  banner.innerHTML=`<div class="scroll">${avatar(winner,0,'happy')}<div><h2>${title}</h2><b>${sub}</b>${landsWon}</div>${avatar(loser,1,'sad')}</div>`;
+  deck.className=end?'wide':'';
+  if(end){
+    const hits=game.log.filter(r=>r.paid).length, bets=game.log.filter(r=>r.stake).length;
+    const lastLine=won?'妈妈，我们回来啦！今晚的桌子得再拼两张哦～':[
+      '呜呜，妈妈！我是来接人的，怎么自己先上花轿了呀？！',
+      '明明都赢过一回啦……妈妈，喜糖给你留了最大的一包。最甜的哦！',
+      '就差一点点呀！呜呜呜，早知道不帮姐姐挑嫁衣了，穿的是我！'
+    ][index-7];
+    deck.innerHTML=`<div class="finish paper">
+      <div><strong class="big">${won?'八姐妹凯旋':'奥斯曼的八人合照'}</strong>
+      <p class="mini">${empireName} · ${champion}　${won?'3 胜 0 负':(index-7)+' 胜 1 负'}</p>
+      <p class="mini">罗马押中 ${hits} / ${bets} 场　·　密令 ${expenses(game)} 金币</p></div>
+      <div class="strip">${game.pool.map(id=>avatar(id,0,won?'happy':'sad')).join('')}</div>
+      <button class="primary" data-do="again">${icon('back')} 再开一届</button>
+      <div class="farewell"><b>${champion}</b>　「${lastLine}」</div>
+    </div>`;
+    foot.innerHTML='大会结束　·　<button data-do="replay">回看最后一轮</button>　·　<button data-do="bracket">大会战报</button>';
+  }else if(siege){
+    deck.innerHTML=panel(0)+`<div class="ledger paper center">
+      <div class="big">决战连胜　${index-6} / 3</div>
+      ${siegeTrail(index-6)}
+      <div class="mini">下轮 · ${siegePlans[index-6].style}　双方回满体力</div>
+      <button class="primary" data-do="next">进军${siegeStages[index-6]}　›</button></div>`+panel(1);
+    foot.innerHTML=`<button data-do="replay">回放本轮</button>　<button data-scout="${index-6}">下轮阵容</button>　${imperialRecruits(game)[index-6].map(nameOf).join('、')}派兵助阵，密令继续生效。`;
+  }else{
+    const profit=stake?(paid?'押中！返还 '+paid+' 金币':'押错了，损失 '+stake+' 金币'):'只看不押';
+    const follow=index===6?'罗马国库共 '+game.bank+' 金币，准备远征。':'已存 '+record.save+' 金币，下场可分配 '+game.cash+' 金币';
+    deck.innerHTML=panel(0)+`<div class="ledger paper center">
+      <div class="big">${profit}</div><div class="mini">${follow}</div>
+      <button class="primary" data-do="next">${index===6?'筹备决战':'抽取下一场'}　›</button></div>`+panel(1);
+    foot.innerHTML=`<button data-do="replay">回放本场</button>${encounter(...pair)?'<button data-do="inspect">姐妹旧事</button>':''}　${nameOf(winner)}吞并${nameOf(loser)}，收编${arms[realms[loser].special]}。`;
+  }
+  faces();replaying=false;
+}
+
+function modal(title,content){
+  $('#page').innerHTML='<h2>'+title+'</h2>'+content;
+  if(!book.open)book.showModal();
+  book.scrollTop=0;faces();
+}
+function bracket(){
+  const living=survivors(game),holding=domains(),end=outcome(game);
+  const rows=Array.from({length:index+1},(_,i)=>{
+    const match=fixture(game,i),res=game.log[i];
+    const side=s=>match[s]?`<button data-info="${match[s]}">${avatar(match[s],s)}${nameOf(match[s])}</button>`:'<span>待定</span>';
+    return `<div class="bookrow ${i===index?'now':''}"><small>${i<7?i+1:'决'+(i-6)}</small>${side(0)}<strong>${res?res.side?'负　胜':'胜　负':'VS'}</strong>${side(1)}</div>`;
+  });
+  const areas=Object.entries(holding).filter(([,names])=>names.length>1).map(([owner,names])=>`<div class="domains"><b>${nameOf(owner)} ×${names.length}</b><span style="flex:2.6" class="mini">${names.map(nameOf).join('、')}</span></div>`).join('');
+  const note=end==='home'?'三连胜！冠军带着七位姐妹回到了教会妈妈身边。':end==='wedding'?'冠军也被娶走了，八位姐妹都在奥斯曼姐姐家。':living.length===1?'冠军已赢 '+(game.log.length-7)+' / 3 轮。决战输一轮，冠军也会被娶走。':'每场从存活名单中随机抽两位，赢家也可能马上再上场。点头像看诸侯志。';
+  const guests=game.log.filter(r=>r.loser!=='ottoman').map(r=>nameOf(r.loser));
+  modal('存活名单 · '+living.length+' / 8',`<div class="survivors">${living.map(n=>`<button class="candidate ${!record&&pair.includes(n)?'called':''}" data-info="${n}">${avatar(n)}${nameOf(n)}<small>${end?'已回家':!record&&pair.includes(n)?'本场出战':holding[n].length+' 块领地'}</small></button>`).join('')}</div>
+  <p class="mini">${note}</p>
+  <p><b>奥斯曼后宫</b>　${end==='home'?'已全部救回':guests.join('、')||'空空如也'}</p>
+  <b>大会战报</b>${rows.join('')}
+  ${game.log.length?'<p><b>领地归属</b></p>'+areas:''}
+  <p><button class="link" data-do="reset">重新开一届</button></p>`);
+}
+function inspect(id){
+  const list=id?[id]:pair;
+  const note=encounter(...pair);
+  const quote=note&&record?historyExchange(...pair).map((line,s)=>`<em><b>${nameOf(pair[s])}</b>　「${line}」</em>`).join(''):'';
+  const lore=note&&(!id||pair.includes(id))?`<p class="lore"><b>姐妹旧事</b>　${note[2]}${quote}</p>`:'';
+  modal(id?nameOf(id)+' · 诸侯志':'双方阵容',lore+list.map(n=>{
+    const realm=commanderProfile(n,opt),s=pair.indexOf(n),army=s===-1||id&&record&&index<7?squad(game,n,Math.min(game.log.length,7),game.orders):s?opt.right:opt.left;
+    const extra=army.filter(u=>u.nation!==n).map(u=>nameOf(u.nation)+'·'+arms[u.type]);
+    return `<div class="bookrow"><button>${avatar(n,Math.max(0,s))} ${realm.name}</button><strong>${realm.skill}</strong></div>
+    <p class="roster">${troopList(army)}</p>
+    ${extra.length?'<div class="mini">随队参战　'+extra.join('、')+'</div>':''}
+    <p>${realm.plan}</p><p class="mini">取材　${realm.history}</p>`;
+  }).join('')+`<button class="primary" data-do="${id?'bracket':'close'}">${id?'返回存活名单':'回到看台'}</button>`);
+}
+function how(){
+  modal('教会妈妈的观战手册',`<p><b>你是罗马宗座，大家的教会妈妈。</b>每场从存活名单里随机抽两位姐妹。赢家收下领地和一名特色兵，继续参加抽签。输家去奥斯曼姐姐的后宫等你。</p>
+  <p><b>选一方，分金币。</b>每场有 20 金币新税款，加上上场押中的返还。拖滑杆决定下注比例，余款存入国库，存后不能再押。赔率含本金，四舍五入到整枚。押错只损失本场下注。拖到最左可只看不押。</p>
+  <p><b>看她们自己打。</b>双方主将戴王冠，先倒下的一方输。34 秒仍未决胜就比较主将体力。可暂停、倍速、跳过与回放，押谁都不会影响战斗。</p>
+  <p><b>七姐妹轮流派兵。</b>皇帝保留自家的招牌兵，三轮分别带上三、三、四支姐妹部队。双方每轮恢复满血，依次应对骑兵冲阵、远程齐射和重盾近卫。点各轮的纹章看阵容。</p>
+  <p><b>帮冠军连赢三轮。</b>第七场返还自动入库。决战前可花 60 金币拦援军、60 金币拖延两名骑士或 100 金币拆炮。只付一次，三轮都有效。</p>
+  <p><b>救人还是出嫁？</b>三连胜就接回七位姐妹。输掉任何一轮，奥斯曼大姐姐就把冠军也娶走啦！</p>
+  <p class="mini">架空历史喜剧 · 仅使用局内金币 · 本机自动保存进度</p>
+  <button class="primary" data-do="close">回到看台</button>`);
+}
+function treasury(){
+  const rows=game.log.slice(0,7).map((r,i)=>`<div class="bookrow"><small>第 ${i+1} 战</small><b>${r.stake?nameOf(fixture(game,i)[r.pick]):'未下注'}</b> 押 ${r.stake}　返 ${r.paid} <strong>存入 ${r.save+(i===6?r.paid:0)}</strong></div>`);
+  modal('罗马国库 · '+$('#bank b').textContent+' 金币',`<p>每场新税款 20 金币。存入的钱只用于终战，不能取出再押。</p>
+    <p class="mini">60 金币拦援兵　·　60 金币拖骑士　·　100 金币拆巨炮</p>
+    ${rows.join('')||'<p>暂无结算记录。</p>'}
+    ${index>=7?'<p>决战密令　−'+expenses(game)+' 金币（一次付清，三轮生效）</p>':''}
+    <button class="link" data-do="help">查看详细规则</button>`);
+}
+function pause(){
+  if(phase!=='fight')return;
+  paused=!paused;$('#paused').hidden=!paused;$('#pause').textContent=paused?'继续':'暂停';
+}
+function run(action){
+  switch(action){
+    case 'begin':if(phase==='intro'){prior=null;game.phase='bet';save();setup(true)}break;
+    case 'resume':if(phase==='intro'&&prior){game=prior;prior=null;save();setup()}break;
+    case 'reveal':closeLots();break;
+    case 'start': if(phase==='bet')start();break;
+    case 'replay':if(phase==='result')start(true);break;
+    case 'skip':if(phase==='fight'){fastForward();showResult()}break;
+    case 'next':
+      if(phase==='result'&&!outcome(game)){
+        game.phase=index>=7?'fight':'bet';
+        game.pick=0;save();setup(true);
+      }
+      break;
+    case 'speed':speed=speed===1?2:speed===2?3:1;$('#speed').textContent=speed+'×';break;
+    case 'pause':pause();break;
+    case 'bracket':bracket();break;
+    case 'inspect':inspect();break;
+    case 'help':how();break;
+    case 'close':book.close();break;
+    case 'reset':modal('重新开一届？','<p>本届大会的记录和金币将清空，八位诸侯重新抽签。</p><div class="controls"><button data-do="close">取消</button><button data-do="again">重新抽签</button></div>');break;
+    case 'again':book.close();game=newLeague();$('#paused').hidden=true;save();setup();break;
+  }
+}
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('button');if(!btn)return;
+  if(btn.id==='sound'){muted=!muted;tools();save()}
+  unlockSound();fx('click');
+  if(btn.id==='schedule')bracket();
+  if(btn.id==='bank')treasury();
+  if(btn.id==='help')how();
+  if(btn.id==='close')book.close();
+  if(btn.dataset.team!=null&&phase==='bet'){
+    game.pick=+btn.dataset.team;if(!game.rate)game.rate=+($('#rate').value=50);
+    updateBet();save();fx('coin');
+  }
+  if(btn.dataset.info)inspect(btn.dataset.info);
+  if(btn.dataset.scout!=null)scout(+btn.dataset.scout);
+  if(btn.dataset.order!=null&&phase==='bet'&&index===7){
+    const item=+btn.dataset.order,list=game.orders;
+    if(list.includes(item))list.splice(list.indexOf(item),1);
+    else if(expenses(game)+policies[item][3]<=game.bank)list.push(item);
+    save();fx('coin');setup();
+  }
+  if(btn.dataset.do)run(btn.dataset.do);
+});
+window.addEventListener('keydown',e=>{
+  if(e.code==='Space'&&phase==='fight'&&!book.open){e.preventDefault();if(!e.repeat)pause()}
+});
+book.addEventListener('click',e=>{
+  if(e.target!==book)return;
+  const r=book.getBoundingClientRect();
+  if(e.x<r.left||e.x>r.right||e.y<r.top||e.y>r.bottom)book.close();
+});
+function frame(now){
+  const passed=Math.min(.1,Math.max(0,(now-last)/1000));last=now;
+  if(!document.hidden&&!book.open&&!paused&&!lottery.open){
+    if(phase==='intro')parade(now);
+    else if(phase==='fight'){
+      accum+=passed*speed;
+      while(accum>=1/60&&sim.winner===null){advance();accum-=1/60}
+      if(sim.winner!==null){
+        finishTime+=passed;
+        if(!saying?.lastStand)$('#bubble').innerHTML='';
+        const hold=saying?.lastStand?Math.max(.85,1.7-saying.age):.85;
+        if(finishTime>=hold){fx('coin');showResult()}
+      }
+      if(phase==='fight'){paint(sim.time+finishTime,true);updateHud()}
+    }else if(phase==='bet')paint(now*.001,false);
+  }
+  requestAnimationFrame(frame);
+}
+setup();save();requestAnimationFrame(frame);
+
+</script>
+</body>
+</html>
