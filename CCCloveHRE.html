@@ -3,16 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f2dfb3">
+<meta name="theme-color" content="#162537">
 <title>神罗姐妹花的比武！失败了就要嫁给奥斯曼大姐姐哦~</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#3c2519;--edge:#674427;--paper:#fff3d1;--tan:#d1aa69;--red:#af3028;--blue:#255d94;--serif:STKaiti,KaiTi,"Songti SC",SimSun,serif;--ui:"Microsoft Yahei","PingFang SC",sans-serif}
 body{margin:0;color:var(--ink);font-family:var(--ui);min-height:100vh;min-height:100svh;display:grid;place-items:center;
-background-color:#f3e3bd;
-background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='188' height='188'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.52' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.14' d='M0 0h188v188H0z'/%3E%3C/svg%3E"),radial-gradient(ellipse at 50% 33%,#fff8dccc 15%,#f3d79c77 80%,#cea868aa);}
-body:before,body:after{content:'';width:50vw;height:100%;left:0;top:0;position:fixed;z-index:-1;opacity:.34;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 430 840'%3E%3Cg fill='none' stroke='%23af8049' stroke-width='1.4'%3E%3Cpath d='M-20 155Q60 191 83 106T179 35L270 -10M-12 488Q83 481 75 388T128 204Q168 145 168 104T315 0M-14 732Q182 688 100 539T231 292M-14 739Q191 694 108 537T241 292M225 885Q202 701 170 608T242 405'/%3E%3Cpath stroke-dasharray='5 7' stroke-width='3' d='M-22 1Q25 44 19 141T108 295Q210 346 118 430T-2 623Q65 636 74 840'/%3E%3Cg transform='translate(46 522)'%3E%3Ccircle r='86'/%3E%3Ccircle r='80'/%3E%3Ccircle r='63'/%3E%3Cpath d='M0 -108L12 -12L105 0L12 12L0 108L-12 12L-105 0L-12 -12Z M-56 -56L0 -12L56 -56L12 0L56 56L0 12L-56 56L-12 0Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") left center/auto 100% no-repeat}
-body:after{left:auto;right:0;transform:rotate(180deg)}
+--opening-width:min(94vw,1040px,max(818px,calc((100svh - 330px)*2.62)));
+--arena-width:min(94vw,1310px,max(980px,calc((100svh - 360px)*2.65)));
+--panel-width:var(--arena-width);
+background-color:#142132;
+background-image:radial-gradient(ellipse at 50% 41%,#3f6175aa,transparent 78%),
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='94' viewBox='0 0 72 94'%3E%3Cg stroke='%23d8ab65' fill='none' opacity='.13'%3E%3Cpath d='M0 0L72 94M72 0L0 94'/%3E%3Cpath fill='%23d8ab65' d='M36 27l3 6-3 7-3-7zm0 27 3 7-3 6-3-6zm-15-7 5-3 5 3-5 3zm20 0 5-3 5 3-5 3z'/%3E%3Ccircle cx='36' cy='47' r='4' fill='%23253547'/%3E%3C/g%3E%3C/svg%3E"),
+ linear-gradient(90deg,#0c1622,#22354a 23%,#253e52 77%,#0c1622);
+background-attachment:fixed}
+body:has(#opening:not([hidden])){--panel-width:var(--opening-width)}
+.heraldry{position:absolute;width:0;height:0;overflow:hidden}
+.standards{position:fixed;top:0;left:0;width:100%;display:flex;justify-content:space-between;pointer-events:none;z-index:-1}
+.standards svg{--gutter:calc((100vw - var(--panel-width))/2);width:clamp(0px,calc(var(--gutter) - 16px),165px);height:auto;margin-inline:max(8px,calc((var(--gutter) - 165px)/2));filter:drop-shadow(0 5px 5px #05071199)}
+@media(max-width:1020px){.standards{display:none}}
 svg{height:1.2em;width:1.2em;flex-shrink:0;vertical-align:middle}
 button{font:inherit;font-weight:700;cursor:pointer;color:inherit;touch-action:manipulation;border:none;background:none;padding:0;transition:transform .15s,filter .15s,background .15s}
 button:hover:enabled{filter:brightness(1.06);transform:translateY(-2px)}
@@ -188,7 +197,8 @@ dialog .primary{font-size:16px;width:100%}
 .domains b{border-radius:7px;padding:4px;font-size:13px;text-align:center;flex:1 1 0;overflow-wrap:anywhere;background:#edcf8f;border:1px solid #be9048}
 .domains b:nth-of-type(2n){background:#ffedb7}
 @media(min-width:731px){
-  #game{width:min(94vw,1310px,max(980px,calc((100svh - 360px)*2.65)))}
+  #game{width:var(--arena-width);container-type:inline-size}
+  .brand h1{font-size:clamp(18px,2.15cqw,27px)}
   #deck:not(.wide){min-height:201px}
   #deck.wide{min-height:172px}
   .team{gap:7px}
@@ -203,7 +213,7 @@ dialog .primary{font-size:16px;width:100%}
   .domains b{font-size:11px}
 }
 /* The page before the first draw is a single illustrated invitation. */
-#opening{width:min(94vw,1040px,max(818px,calc((100svh - 330px)*2.62)));padding:7px;border-radius:25px;text-align:center;overflow:hidden;margin:14px 0}
+#opening{width:var(--opening-width);padding:7px;border-radius:19px;text-align:center;overflow:hidden;margin:14px 0}
 .panorama{position:relative;isolation:isolate;container-type:inline-size;line-height:1}
 #parade{display:block;width:100%;border-radius:17px 17px 5px 5px;border:2px solid #734c27}
 .date,.aside,.panorama h1{position:absolute}
@@ -331,10 +341,180 @@ dialog .primary{font-size:16px;width:100%}
  .scout-side h3{font-size:13px;gap:3px}.scout-side h3 canvas{width:35px}
  .supporters div{font-size:12px}.supporters canvas{width:39px}
 }
+/* Court furnishings. The dark fabric sits behind a raised brass rim. */
+:root{--brass:#d9ab57;--ruby:#922737;--enamel:linear-gradient(#384f64,#1b2a3f)}
+.brand h1{color:#ffe08b;text-shadow:0 2px #7d412e,0 4px 3px #0b111b}
+.brand h1 span{color:#fff0d2;text-shadow:0 1px #090e18}
+#logo{background:radial-gradient(circle,#bb4655,#752135);border:2px solid #ffc85e;border-radius:50%;box-shadow:0 0 0 2px #462921,0 3px 4px #06121e,inset 0 0 0 2px #641b28}
+header .flat,header .round,#schedule,.catalogue{background:var(--enamel);border:1.5px solid #efc779;color:#ffe5a9;text-shadow:0 2px #0b1927;box-shadow:0 0 0 2px #181320,inset 0 0 0 2px #141e30,inset 0 3px #698091,0 4px 5px #08111c88}
+header .flat,#schedule{border-radius:9px}
+#schedule{padding-inline:14px;height:44px}
+#schedule .livingLabel,#bank b{color:#ffe4a1}
+#schedule:hover{filter:brightness(1.13)}
+.arena{border-radius:13px;box-shadow:0 0 0 2px #321f1d,0 0 0 4px #f7c972,0 0 0 6px #4f2c22,0 9px 11px #030812ad}
+.arena:after{border-color:#885229;box-shadow:inset 0 0 0 1.5px #fff2a9,inset 0 0 13px #4c1f0c77}
+.stage{border:1px solid #ebc077;color:#ffeab3;background:var(--enamel);box-shadow:0 0 0 2px #342329,0 3px 2px #070b167a;border-radius:6px}
+.hud{background:linear-gradient(#c73845,#872134)}
+.hud.r{background:linear-gradient(#3989bc,#1b4e88)}
+.galleryFace canvas{width:2.6em;height:2.6em;vertical-align:middle;margin:-.71em .15em -.49em -.32em}
+#bubble:has(.galleryFace){border-color:#743139;box-shadow:0 0 0 2px #ffda83,0 4px 3px #30192380}
+#bubble.right:has(.galleryFace){border-color:#195a75}
+#opening,dialog,.paper,.team{
+  background:linear-gradient(112deg,#d1984733,transparent 18%,#fffef455 52%,transparent 79%,#ce904337),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='188' height='188'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.5' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.125' d='M0 0h188v188H0z'/%3E%3C/svg%3E"),#ffedc3;
+  border-color:#513123;
+  box-shadow:inset 0 0 0 2px #fff5c6,inset 0 0 0 4px #c49554,0 0 0 1.5px #ebc378,0 4px 0 1px #552f20,0 9px 13px #09101b66}
+#opening,dialog{box-shadow:0 0 0 2px #ffd577,0 0 0 5px #40231e,0 10px 26px #050811a3,inset 0 0 0 3px #8f542b,inset 0 0 0 5px #ffedaf,inset 0 0 0 7px #c89651}
+.team,.paper,dialog{border-radius:12px}
+.team.selected{box-shadow:inset 0 0 0 2px #ffdb87,inset 0 0 0 5px var(--side),0 0 0 2px #ffcc6b,0 4px 0 2px #49241f,0 8px 12px #110c1699}
+.team .name{font-family:var(--serif);font-size:clamp(22px,1.8vw,26px);-webkit-text-stroke:.35px}
+.choose,.controls button,.buy,.scouts button{border-radius:6px}
+.controls button.on,.buy.on,.scout-tabs button[aria-pressed=true]{background:linear-gradient(#9f3142,#782034);border-color:#531c2a;color:#ffedba;box-shadow:inset 0 0 0 1.5px #f1b756,0 2px #60272c}
+.primary,.controls .primary{color:#fff1be;background:linear-gradient(#c94b54,#a12b3b 55%,#83192c);
+ border:2px solid #541e24;border-radius:8px;box-shadow:inset 0 0 0 2px #f4cc73,inset 0 4px 0 #ff9f74,0 3px 0 #631f20,0 5px 4px #522a1d66;text-shadow:0 2px #59121b}
+.entrance button{min-width:0;min-height:51px;padding:9px 28px;white-space:nowrap}
+.entrance .primary{min-width:33%}
+.entrance .catalogue{padding:9px 22px;font-size:17px;border-radius:7px;border-color:#d5a956;box-shadow:0 0 0 1.5px #491f1d,inset 0 0 0 2px #141e30,0 4px #51291b}
+.catalogue small{display:inline-block;border-left:1px solid #d8ac6d;padding-left:.75em;margin-left:.4em;color:#ffdf8e}
+.entrance:before,.entrance:after{width:16%}
+.crest{width:1.55em;height:1.55em;background:#ffd66f;border:1px solid #956329;padding:.13em;border-radius:50% 50% 48% 48% / 25% 25% 70% 70%;vertical-align:-.41em;margin-right:.4em;box-shadow:0 2px #653420}
+.story{padding-top:clamp(12px,2.1vh,22px)}
+.story h2{letter-spacing:.015em}
+.story p{max-width:46em;text-wrap:pretty}
+.panorama h1 span{background:linear-gradient(#ca3f52,#8d1e32);border-block:.18cqw solid #ffcc66}
+.story:before,.story:after{content:"";position:absolute;width:clamp(24px,4.5vw,58px);aspect-ratio:1;left:19px;bottom:19px;
+ background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg stroke='%23a86826' fill='none' stroke-width='2'%3E%3Cpath d='M2 2V57H58M12 53Q10 6 29 30C42 48 6 48 6 19M41 53Q12 49 19 36C31 14 36 44 22 44Q15 53 58 53'/%3E%3Cpath d='M35 26L39 12 26 19Z' fill='%23a53936'/%3E%3C/g%3E%3C/svg%3E")}
+.story:after{left:auto;right:19px;transform:scaleX(-1)}
+footer{color:#ffedcf;text-shadow:0 1px 3px #0c101b}
+footer button{color:#ffda82;white-space:nowrap;text-decoration-color:#c48c46}
+dialog::backdrop,#lottery::backdrop{background:#080f1dc4;backdrop-filter:blur(4px)}
+dialog h2{color:#702330;font-size:25px}
+dialog h2:before,.draw-title:before{content:"◆";font-size:.7em;vertical-align:.08em;color:#b17a27;margin-right:.5em}
+#book:has(.rosterGrid){width:min(710px,94vw)}
+.rosterGrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+@media(min-width:731px){.rosterGrid button:nth-child(9){grid-column:2}}
+.rosterGrid button{display:grid;justify-items:center;gap:2px;border:1px solid #b58546;border-radius:8px;font-size:14px;padding:3px 0 6px;background:#f4deb0}
+.rosterGrid canvas{width:min(100%,64px);aspect-ratio:1}
+.rosterGrid small{color:#7d5429;font-size:12px}
+.rosterGrid button:nth-child(-n+8){background:#ffedb0;border-color:#ab6a2f}
+.rosterGrid button:nth-child(-n+8) small{color:#a32f37}
+.rosterGrid button[aria-pressed=true]{background:#fff9dd;box-shadow:0 0 0 2px var(--ruby);outline:none}
+.rosterGrid button:focus-visible{outline:2px solid #3068a4}
+.profile,.exchange{margin:15px 0;background:#fff6da;border:1.5px solid #c29350;border-radius:9px;padding:10px 16px}
+.profile h3{display:flex;align-items:center;gap:9px;margin:0 0 7px;color:var(--ruby)}
+.profile h3 small{font-size:14px;color:#875220}
+.profile canvas{width:42px;margin:-6px -4px}
+.profile p{font-size:14px;margin:6px 0}
+.profile+.controls button{width:43%;max-width:190px;min-height:41px}
+.exchange h3{font-size:14px;text-align:center;margin:0 auto 6px;border-bottom:1px solid #d8ad68;padding-bottom:8px}
+.exchange{margin:10px 0;padding:8px 14px}
+.exchange div{display:flex;gap:7px;align-items:center;padding:2px 0}
+.exchange div+div{flex-direction:row-reverse;text-align:right}
+.exchange canvas{width:44px}
+.exchange p{font-size:14px;line-height:1.55;margin:0}
+.exchange b{display:block;color:#a6252f}
+.exchange div+div b{color:#156661}
+.drill{margin:9px 0 0;color:#8e2933;font-weight:700;font-size:13px}
+@media(max-width:1100px),(max-height:760px){
+  .team .name{font-size:19px}#schedule{padding:0 9px;height:38px}
+}
+@media(max-width:900px){
+  .team .name{font-size:17px}.entrance button{padding-inline:18px}
+}
+@media(max-width:730px){
+  .arena{box-shadow:0 0 0 2px #341d1b,0 0 0 3px #f0bf6a,0 6px 3px #12111bd1}
+  .entrance button,.entrance .catalogue{font-size:clamp(12px,3.6vw,17px);padding:7px 3vw;min-height:43px;letter-spacing:0}
+  .catalogue small{font-size:.85em;padding-left:.35em;margin-left:0}
+  .entrance:before,.entrance:after,.story:before,.story:after{display:none}
+  .crest{font-size:.85em;margin-right:.15em}
+  #opening{margin:12px auto}
+  #schedule{height:34px;gap:5px;padding:0 4px}
+  .littleFaces canvas{width:min(8.2vw,36px);height:min(8.2vw,36px)}
+  .story h2{letter-spacing:0;font-size:clamp(15px,4.55vw,23px)}
+  .story p{font-size:clamp(14px,3.92vw,16px);line-height:1.66}
+  .rosterGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  .rosterGrid button:nth-child(13){grid-column:2}
+  .rosterGrid button{font-size:12px;gap:0;padding:1px 0 3px}
+  .rosterGrid canvas{width:40px}.rosterGrid small{font-size:10px}
+  .profile,.exchange{padding:8px;margin:10px auto}
+  .profile p,.profile .mini,.exchange h3,.exchange p{font-size:13px}
+  .profile+.controls button{font-size:13px;padding:4px}
+  .exchange canvas{width:38px}.exchange div{gap:2px}
+  .drill{font-size:12px}
+  dialog h2{font-size:21px;margin-bottom:13px}
+  .galleryFace canvas{width:2em;height:2em;margin:-.6em .1em -.3em}
+  .team .name{font-size:clamp(15px,4vw,18px)}
+}
+.reinforcements{display:flex;gap:2px 1em;justify-content:center;flex-wrap:wrap}
+.reinforcements span{white-space:nowrap}
+/* Keep the restart action beside the controls, or beside the roster on phones. */
+#restart{gap:5px;padding:0 10px;font-size:14px;background:linear-gradient(#903942,#672637)}
+#schedule{position:static;transform:none;margin-inline:auto}
+@media(min-width:731px){
+  @container (max-width:1160px){
+    .littleFaces canvas{width:36px;height:36px;margin-left:-9px}
+  }
+  @container (max-width:1060px){
+    #bank{font-size:0;gap:3px;padding-inline:8px}
+    #bank svg{width:20px;height:20px}
+    #schedule{width:auto;padding-inline:9px}
+    .littleFaces canvas{width:34px;height:34px;margin-left:-11px}
+  }
+  @container (max-width:900px){
+    .littleFaces canvas{width:30px;height:30px}
+  }
+}
+@media(max-width:730px){
+  #restart{order:5;height:34px;width:86px;font-size:13px;padding:0}
+  #schedule{width:calc(100% - 94px);margin:0}
+}
+@media(max-width:460px){
+  .littleFaces{padding-left:10px}
+  .littleFaces canvas{margin-left:calc(4vw - 30px)}
+}
+@media(max-width:355px){
+  #bank{padding-inline:5px}
+  #bank b{font-size:14px}
+}
 
 </style>
 </head>
 <body>
+<svg class="heraldry" aria-hidden="true" width="0" height="0">
+  <defs>
+    <linearGradient id="silk">
+      <stop stop-color="#ac5a18"/><stop offset=".14" stop-color="#ffca50"/><stop offset=".3" stop-color="#ffe68a"/>
+      <stop offset=".65" stop-color="#eeb33d"/><stop offset=".86" stop-color="#ffd966"/><stop offset="1" stop-color="#b1651e"/>
+    </linearGradient>
+    <g id="wing" fill="#25212a">
+      <path d="M49 41Q39 35 44 24L47 17 36 18 32 15 23 17 20 23 29 21 35 26 26 26 30 29 36 29 34 36 37 44Z"/>
+      <path d="M41 42Q28 35 20 28L6 21Q4 27 18 36L3 29Q2 36 17 43L2 38Q3 45 17 50L3 47Q4 54 20 56L5 56Q7 63 22 62L11 67Q18 72 30 65L24 72Q32 73 39 64L50 68 50 37Z"/>
+      <path d="M47 56L27 78 17 76 21 80 17 85 25 82 27 87 31 80 47 70 39 82 44 81 38 91 49 86 50 95 53 63Z"/>
+      <path d="M20 24L27 25 18 27 13 25 17 29 27 28" fill="#a42826"/>
+      <circle cx="33" cy="20" r="1.4" fill="#ffe78e"/>
+      <path d="M11 30Q28 47 39 47M13 42L24 47M16 51L25 53" fill="none" stroke="#f1b949" stroke-width="1.6"/>
+    </g>
+    <symbol id="eagle" viewBox="0 0 100 100">
+      <use href="#wing"/><use href="#wing" transform="translate(100 0) scale(-1 1)"/>
+      <path d="M39 13L36 3 45 8 50 1 55 8 64 3 61 13Z" fill="#a12629" stroke="#392125" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M37 43H63V56Q63 67 50 74Q37 67 37 56Z" fill="#b52a32" stroke="#ffdc75" stroke-width="3"/>
+      <path d="M40 53H60M50 46V68" stroke="#ffeece" stroke-width="4"/>
+    </symbol>
+    <symbol id="standard" viewBox="0 0 150 380">
+      <path d="M22 -10H128V331L75 292 22 331Z" fill="url(#silk)" stroke="#20151b" stroke-width="4"/>
+      <path d="M28 -8V319L75 285 122 319V-8M36 -8V303L75 275 114 303V-8" stroke="#8d4319" fill="none" stroke-width="2"/>
+      <path d="M32 0V310L75 280 118 310V0" stroke="#fff0a1" stroke-dasharray="4 3" stroke-width="2" fill="none"/>
+      <path d="M18 27H132V39H18Z" fill="url(#silk)" stroke="#5a301e" stroke-width="3"/>
+      <g fill="#fcd566" stroke="#50281b" stroke-width="3"><circle cx="12" cy="33" r="9"/><circle cx="138" cy="33" r="9"/></g>
+      <path d="M40 93L75 62 110 93M40 215L75 247 110 215" fill="none" stroke="#ae661c" stroke-width="2"/>
+      <path d="M75 78L83 90 75 102 67 90ZM75 209L83 221 75 233 67 221Z" fill="#9d2923" stroke="#fff2a1" stroke-width="2"/>
+      <use href="#eagle" x="31" y="111" width="88" height="88"/>
+      <path d="M22 328V343M128 328V343" stroke="#c48937" stroke-width="4"/>
+      <path d="M15 361L22 339 29 361ZM121 361L128 339 135 361Z" fill="url(#silk)"/>
+    </symbol>
+  </defs>
+</svg>
+<div class="standards" aria-hidden="true"><svg viewBox="0 0 150 380"><use href="#standard"/></svg><svg viewBox="0 0 150 380"><use href="#standard"/></svg></div>
 <section id="opening" class="paper" aria-label="大会序幕" hidden>
   <div class="panorama">
     <canvas id="parade" width="2240" height="840" aria-hidden="true"></canvas>
@@ -344,10 +524,13 @@ dialog .primary{font-size:16px;width:100%}
     <span class="aside sis">房间都收拾好啦 ♥</span>
   </div>
   <div class="story">
-    <h2>你是<b>罗马宗座</b>，大家的教会妈妈。</h2>
-    <p>奥斯曼姐姐想要娶走神圣罗马的好姐妹们！不要啊姐姐我把特兰西瓦尼亚送给你！（不是）总而言之，每场从<b>存活名单</b>里抽两位比武。赢家收走对方的领地，输家就要被送去<b>奥斯曼姐姐的后宫</b>哦 <span class="heart">♥</span></p>
+    <h2><svg class="crest" aria-hidden="true"><use href="#eagle"/></svg>你是<b>罗马宗座</b>，大家的教会妈妈。</h2>
+    <p>奥斯曼姐姐想要娶走神圣罗马帝国的好姐妹们！不要啊，姐姐！我把特兰西瓦尼亚送给你！（不是）总而言之，每场从<b>存活名单</b>里抽两位比武。赢家收走对方的领地，输家就要被送去<b>奥斯曼姐姐的后宫</b>哦 <span class="heart">♥</span></p>
     <p>别慌，妈妈！下注时给<b>国库</b>留点钱，决战就能拆炮、拦援军。冠军统一神圣罗马帝国后，再<b>连赢三轮</b>就能接大家回家。输一轮嘛……她也要嫁过去啦！</p>
-    <div class="entrance"><button class="primary" data-do="begin">抽出首战姐妹　›</button></div>
+    <div class="entrance">
+      <button class="catalogue" data-do="catalogue">诸侯名册 <small>14 选 8</small></button>
+      <button class="primary" data-do="begin">抽出首战姐妹　›</button>
+    </div>
     <button id="resume" data-do="resume" class="link" hidden>继续上届大会</button>
   </div>
 </section>
@@ -360,6 +543,7 @@ dialog .primary{font-size:16px;width:100%}
       <button id="sound" class="round" title="音效"></button>
       <button id="help" class="round" aria-label="玩法说明" title="玩法说明">?</button>
     </div>
+    <button id="restart" class="flat" data-do="reset" aria-haspopup="dialog" title="回到封面，重新抽签">重新开始</button>
   </header>
   <section class="arena" aria-label="比武场">
     <canvas id="field" width="2240" height="840" aria-label="双方纹章球军队自动作战"></canvas>
@@ -418,6 +602,36 @@ const realms = {
     boast:'妈妈，再往左看一点点……对，地图上那颗小星星就是我！', cry:'哼唧！本世界霸主只是蹲下来系了个鞋带！', lose:'奥斯曼姐姐，点名时请叫我全名，世界霸主乌尔姆！', win:'快拿地图来！嘿嘿，这下写得下我的全名了吧？',
     army:'pike pike bow bow guard guard halberd halberd', special:'guard'
   },
+  bavaria:{
+    name:'巴伐利亚', skill:'分头出击', desc:'骑士冲锋时，弩手补射', history:'1392 年分家后，巴伐利亚一度分成四个公国。', plan:'骑士一接近敌军就加速冲锋，弩手同时补射一轮。要是撞上长矛，白马可就跑不动啦。',
+    boast:'小马们听好，今天谁先冲过终点，谁就挑最大块的蛋糕！', cry:'驾！哎呀，马儿们，蛋糕在终点，不在我兜里呀！', lose:'呜，能把我的小马也带上吗？说好了跟它分一块蛋糕的……', win:'小马第一，我第二！嘿嘿，咱俩的奖品放同一个盘子里吧♡',
+    army:'knight knight knight guard guard pike bow bow', special:'knight'
+  },
+  brandenburg:{
+    name:'勃兰登堡', skill:'红鹰振翼', desc:'首名部下退场，全军加快攻击', history:'原任纽伦堡城堡伯爵的腓特烈，在 1415 至 1417 年间获得勃兰登堡和选帝权。', plan:'首名部下倒下后，全军攻速提高 32%，持续 6 秒。前排长矛能拦骑士，后面的弩手趁机补箭。',
+    boast:'嘘，等我的红鹰落在谁肩上，谁就要跟我回家哦～', cry:'羽毛都炸开了！姐妹们，趁现在替她出气呀！', lose:'小鹰，快飞去告诉妈妈……呜，怎么连你都坐进花轿啦！', win:'咻——回来啦！欸，鹰爪上怎么还挂着人家的城门钥匙呀？',
+    army:'pike pike pike pike guard halberd bow bow', special:'pike'
+  },
+  cologne:{
+    name:'科隆', skill:'钟声祈福', desc:'钟响一次，救治重伤的战友', history:'科隆大主教是选帝侯之一。科隆大教堂在 1248 年奠基，到了比武这年还没盖完。', plan:'第九秒敲响大钟，体力不足一半的部下各恢复 25 点体力。已经退场的姐妹可听不见啦。',
+    boast:'当当当～大教堂还没盖完，谁愿意来帮我搬块砖呀？', cry:'钟声响啦！擦擦眼泪，来领一枚平安小饼干～', lose:'呜……我去后宫这些日子，妈妈记得替我盯着工地呀！', win:'说好只借几块砖的，怎么连城墙都送我啦？谢谢妹妹♡',
+    army:'guard guard guard guard pike pike gun gun', special:'guard'
+  },
+  hamburg:{
+    name:'汉堡', skill:'港口护航', desc:'受击后弩手还击，盾卫减伤', history:'1241 年，汉堡和吕贝克约定共同对付路上的劫匪，保护来往商队。', plan:'全队第一次受伤时，弩手立刻还击一轮，护航的盾卫获得 5 秒减伤。还是要小心对面的连枷！',
+    boast:'呜——开船喽！没赶上的妹妹，举起小手挥两下呀！', cry:'弩手再来一轮！船尾那位，别把船桨也射出去呀！', lose:'等等呀，花轿能不能先靠岸？人家还穿着小救生衣呢！', win:'来时只有一船货，回去得拖一座城……哎呀，谁来帮忙划呀？',
+    army:'bow bow bow bow guard guard pike gun', special:'bow'
+  },
+  wurttemberg:{
+    name:'符腾堡', skill:'小鹿弹跳', desc:'敌军近身时弹开，手铳补射', history:'1442 年，符腾堡分成了以斯图加特和乌拉赫为中心的两部分。', plan:'敌人第一次靠近主将时，鹿角会弹开身边的敌军。还在场的手铳兵趁机补射一轮。',
+    boast:'不许笑嘛，鹿角上这只蝴蝶结，我自己够不着啦！', cry:'别揪我的蝴蝶结！嘿咻，统统给我弹开～', lose:'呜哇，花轿的帘子又挂在鹿角上了，姐姐先别抬呀！', win:'嘿嘿，新领地上有片小树林！这回总该找得到人帮我梳毛啦。',
+    army:'gun gun gun guard guard halberd halberd pike', special:'gun'
+  },
+  palatinate:{
+    name:'普法尔茨', skill:'开席啦', desc:'战友半血时开席，近战加速', history:'莱茵行宫伯爵既有选王权，也担任宫廷膳务官。', plan:'首位战友降到半血就开席，近战部队各回 15 点体力，攻速提高 20%，持续 5 秒。连枷专敲盾牌。',
+    boast:'开席前考考大家，谁知道我把最后一只烤鸡藏在哪儿啦？', cry:'姐妹们快来！再慢一步，鸡腿可就让人抢走啦！', lose:'呜，婚宴的菜单是我写的，可没人说新娘也是我呀！', win:'好啦，胜负分完了！鸡腿一人一只，妈妈吃鸡翅好不好呀？',
+    army:'flail flail flail halberd halberd halberd bow bow', special:'flail'
+  },
   ottoman:{
     name:'奥斯曼', skill:'近卫令', desc:'号令全军，加快攻击速度', history:'苏丹以近卫军守卫宫廷。至于在宫里收留落败诸侯，是这场大会的奇怪约定。', plan:'近卫令使全军攻速提升 5 秒。还会请后宫的两位姐妹派兵相助。',
     boast:'哎呀呀，七位妹妹都坐好啦，还空着姐姐身边这个位子呢♡', cry:'近卫们，去接妹妹啦！当心她新戴的皇冠哦～', lose:'好啦好啦，放人就是了。路上饿了记得拆开点心盒哦。', win:'人都到齐啦，教会妈妈也来嘛！我给你留了上座♡',
@@ -434,12 +648,15 @@ const lands = {
 const siegeStages=['新月城下','玫瑰庭院','星夜宫门'];
 const siegePlans=[
   {tactic:'charge',style:'骑兵冲阵',army:'cannon knight knight knight guard bow',reinforcement:'knight',
+   drill:{knight:{hp:7}},
    skill:'迎亲冲锋',desc:'骑兵加速冲阵，撞退前排',cry:'白马排好队呀！姐姐今天可是来迎亲的♡',
    plan:'骑士接近时加速冲锋，撞开前排。长矛能挡住冲势，长戟兵可以趁机围攻。'},
   {tactic:'volley',style:'远程齐射',army:'cannon knight knight bow bow gun guard',reinforcement:'gun',
+   drill:{bow:{damage:8},gun:{damage:8}},
    skill:'花雨齐射',desc:'弩手和手铳兵追加一轮齐射',cry:'一、二、三，撒花！欸，谁把花瓣换成箭了？',
    plan:'开战约七秒时，弩手和手铳兵会一起补射。盾卫能抵挡远程火力，骑兵有机会冲进后排。'},
   {tactic:'guard',style:'重盾近卫',army:'cannon knight knight guard guard flail flail gun',reinforcement:'guard',
+   drill:{guard:{hp:10},flail:{damage:10}},
    skill:'近卫令',desc:'全军攻速提高 40%，持续五秒',cry:'近卫们，守好大门！可别让新娘跑了呀～',
    plan:'盾卫挡住远射，连枷专打持盾部队。第八秒吹响近卫令，全军攻速提高 40%，持续五秒。'}
 ];
@@ -452,9 +669,10 @@ const policies = [
   ['horse','买错船票','两名骑士迟到 18 秒',60]
 ];
 const nameOf = id=>realms[id].name;
-function newLeague(){
-  const pool=Object.keys(realms).filter(n=>n!=='ottoman');
-  return {pool,seed:1+Math.floor(Math.random()*1e8),log:[],bank:0,cash:20,pick:0,rate:50,orders:[],phase:'intro',series:true,classicThrough:6};
+const candidates=Object.keys(realms).filter(n=>n!=='ottoman');
+function newLeague(seed=1+Math.floor(Math.random()*1e8)){
+  const pool=drawFrom([...candidates],seed,8);
+  return {pool,seed,log:[],bank:0,cash:20,pick:0,rate:50,orders:[],phase:'intro',series:true,classicThrough:6,strengthThrough:6};
 }
 function outcome(g,i=g.log.length){
   if(i<=7)return null;
@@ -476,7 +694,10 @@ function fixture(g,i){
   if(i>=7)return [bag[0],'ottoman'];
   if(g.legacy?.index===i)return g.legacy.pair;
   // One reproducible draw without replacement per match, independent of combat.
-  let state=(g.seed+Math.imul(i+1,0x9e3779b9))>>>0;
+  return drawFrom(bag,g.seed+Math.imul(i+1,0x9e3779b9),2);
+}
+function drawFrom(bag,seed,count){
+  let state=seed>>>0;
   function draw(){
     state=(state+0x6d2b79f5)>>>0;
     let z=Math.imul(state^(state>>>15),state|1);
@@ -484,7 +705,7 @@ function fixture(g,i){
     const roll=((z^(z>>>14))>>>0)/4294967296;
     return bag.splice(Math.floor(roll*bag.length),1)[0];
   }
-  return [draw(),draw()];
+  return Array.from({length:count},draw);
 }
 function field(g,i){
   return i>=7?'siege':['meadow','ford','ruins'][((g.tutor?0:g.seed)+i+Math.floor(i/3))%3];
@@ -505,8 +726,8 @@ function imperialRecruits(g){
     reserves.sort((a,b)=>rank(a)-rank(b));
     groups.push(reserves.splice(0,3));
   }
-  draft([['pike'],['halberd'],['wagon','guard'],['knight','bow'],['cannon']]);
-  draft([['guard'],['knight','bow'],['wagon','halberd','pike'],['cannon']]);
+  draft([['pike'],['halberd'],['wagon','guard'],['knight','bow','gun'],['flail','cannon']]);
+  draft([['guard'],['knight','bow','gun'],['wagon','halberd','pike'],['flail','cannon']]);
   // The last uncalled realm joins at the palace. Veterans reinforce the breach.
   const veterans=g.log.slice(0,7).map(r=>r.loser).filter(id=>!reserves.includes(id));
   const front=['cannon','halberd','wagon','knight'];
@@ -568,8 +789,9 @@ function squad(g,nation,i,orders=[]){
 }
 function fightOptions(g,i,orders=g.orders){
   const [a,b]=fixture(g,i);
+  const plan=usesExpedition(g,i)?siegePlans[i-7]:null;
   return {left:squad(g,a,i),right:squad(g,b,i,orders),seed:g.seed+i*7109,terrain:field(g,i),stage:i-7,
-    tactic:usesExpedition(g,i)?siegePlans[i-7].tactic:undefined};
+    tactic:plan?.tactic,drill:i>(g.strengthThrough??6)?plan?.drill:undefined};
 }
 function betInfo(g,odds){
   const amount=Math.round(g.cash*g.rate/100);
@@ -640,6 +862,35 @@ function drawBall(c,nation,x,y,r,type='lord',dir=1,mood='',team=0,swing=0,tilt=0
     path('M-19 16Q-9 12 -14 2L-6 -9 -10 -15 -4 -20 6 -18 12 -11 5 -9 2 -4 14 -8 19 -13 20 -4 3 3 -3 10 9 11 12 22 1 20 4 15 -8 14 -9 23 -19 20Z',white,null);
     line('M-12 9Q-27 6 -19 -12 Q-15 -19 -19 -22 M-13 6Q-30 1 -24 -13',white,3);
     path('M-8 -18L-11 -24 -4 -22 1 -26 6 -21 11 -23 7 -17Z',gold,null);
+  }else if(nation==='bavaria'){
+    c.transform(1,0,-.33,1,0,0);
+    for(let j=-2;j<=2;j++)for(let i=-3;i<=3;i++){
+      path('M'+(i*17)+' '+(j*26-13)+'l8.5 13 -8.5 13 -8.5 -13Z','#168ad2',null);
+    }
+    c.transform(1,0,.33,1,0,0);
+  }else if(nation==='brandenburg'){
+    path('M-3 -9L-10 -16 -3 -22 6 -19 2 -9 12 -14 27 -24 24 -12 14 -6 28 -10 23 -3 11 0 24 2 19 7 7 5 11 14 14 12 13 18 7 18 3 9 2 16 7 25 0 22 -7 25 -3 15 -4 9 -10 17 -15 16 -16 12 -11 13 -8 6 -21 8 -26 3 -13 0 -25 -3 -30 -11 -16 -6 -25 -13 -27 -23 -12 -13Z','#ce2639',null);
+    line('M-22 -11Q-18 -5 -6 -6 M6 -6Q18 -5 22 -11',gold,2.4);
+  }else if(nation==='cologne'){
+    rect(-8,-32,12,64,'#23202b');rect(-32,-7,64,12,'#23202b');
+  }else if(nation==='hamburg'){
+    rect(-32,-32,64,64,'#ce293c');
+    path('M-24 17V-4H-21V-15H-12V-4H-6V-15L0 -22 6 -15V-4H12V-15H21V-4H24V17H7V11A7 7 0 0 0 -7 11V17Z',white,null);
+    for(const a of [-21,12]){
+      rect(a,-18,3,4,white);rect(a+6,-18,3,4,white);rect(a+3,-12,3,6,red);
+    }
+    line('M0 -20V-27M-3 -25H3',white,2);
+  }else if(nation==='wurttemberg'){
+    rect(-32,-32,64,64,'#ffcb35');
+    for(const h of [-10,3,16]){
+      path('M-22 '+h+'q4 1 7 -7l1 6q6 2 9 -6l1 6q6 1 11 -7l-1 7q8 0 14 -6q-3 11 -35 12q-7 0 -7 -5Z','#24212c',null);
+    }
+  }else if(nation==='palatinate'){
+    rect(-32,-32,64,64,'#202235');
+    path('M-11 6L-5 -10 -8 -13 -5 -19 7 -17 13 -11 4 -10 0 -4 12 -7 18 -14 20 -9 17 -3 3 2 -2 10 8 12 10 22 2 22 4 17 -8 14 -10 22 -19 22 -13 16 -15 9Z',gold,null);
+    line('M-13 12Q-27 5 -20 -11Q-16 -18 -21 -19',gold,3.5);
+    path('M-6 -17L-10 -23 -3 -21 1 -26 5 -21 10 -23 7 -16Z',red,null);
+    line('M10 -10L16 -9',red,2.1);
   }else if(nation==='ottoman'){
     rect(-32,-32,64,64,'#167974');dot(-5,1,17,white);dot(2,-3,15,'#167974');
   }else if(nation==='rome'){
@@ -1177,7 +1428,7 @@ function drawBall(c,nation,x,y,r,type='lord',dir=1,mood='',team=0,swing=0,tilt=0
 </script>
 <script>
 // 固定 60 Hz。唯一的随机输入是 seed，观战速度、押注和音效都不会改变结果。
-function createBattle({ left, right, terrain = "meadow", seed = 1, tactic }) {
+function createBattle({ left, right, terrain = "meadow", seed = 1, tactic, drill }) {
   // 兵种          体力  速度  射程  攻击  间隔  弹速(0 为近战)
   const stats = {
     lord:    [314, 52,  83, 24, 1.18,   0],
@@ -1219,7 +1470,10 @@ function createBattle({ left, right, terrain = "meadow", seed = 1, tactic }) {
     for (let col = 0; col < columns.length; col++) {
       const line = columns[col];
       line.forEach(({ type, nation, delay = 0 }, i) => {
-        const [maxHp, speed, range, attackPower, interval, bullet] = stats[type];
+        const [hp, speed, range, power, interval, bullet] = stats[type];
+        const buff = side && nation === "ottoman" && drill?.[type];
+        const maxHp = buff?.hp ? Math.round(hp * (1 + buff.hp / 100)) : hp;
+        const attackPower = buff?.damage ? power * (1 + buff.damage / 100) : power;
         const lane = i - (line.length - 1) / 2;
         const start = [85, 350, 260, 168][col] - Math.abs(lane) * 14;
         const u = {
@@ -1271,9 +1525,13 @@ function createBattle({ left, right, terrain = "meadow", seed = 1, tactic }) {
       case "bohemia":
         if (men.some(u => u.hp < u.maxHp)) activate(team, 6);
         break;
+      case "bavaria":
       case "austria":
         if (men.some(u => u.active && u.charge && u.target !== null &&
-                    distance(u, units[u.target]) < 170)) activate(team, 4);
+                    distance(u, units[u.target]) < 170)) {
+          activate(team, 4);
+          if (team.name === "bavaria") volley(team, "bow");
+        }
         break;
       case "mainz":
         if (men.reduce((sum, u) => sum + u.maxHp - u.hp, 0) >= 300) {
@@ -1281,8 +1539,27 @@ function createBattle({ left, right, terrain = "meadow", seed = 1, tactic }) {
           for (const u of men) if (u.active) u.hp = Math.min(u.maxHp, u.hp + 41);
         }
         break;
+      case "brandenburg":
       case "saxony":
-        if (men.some(u => u.hp <= 0)) activate(team, 5);
+        if (men.some(u => u.hp <= 0)) activate(team, team.name === "saxony" ? 5 : 6);
+        break;
+      case "cologne":
+        if (b.time >= 9) {
+          activate(team, 0);
+          for (const u of men) if (u.active && u.hp < u.maxHp / 2) u.hp += 25;
+        }
+        break;
+      case "hamburg":
+        if (men.some(u => u.hp < u.maxHp)) {
+          activate(team, 5);
+          volley(team, "bow");
+        }
+        break;
+      case "palatinate":
+        if (men.some(u => u.active && u.hp <= u.maxHp / 2)) {
+          activate(team, 5);
+          for (const u of men) if (u.active && !u.bullet) u.hp = Math.min(u.maxHp, u.hp + 15);
+        }
         break;
       case "lubeck":
         if (b.time > 6.2) {
@@ -1290,17 +1567,22 @@ function createBattle({ left, right, terrain = "meadow", seed = 1, tactic }) {
           volley(team, "bow");
         }
         break;
-      case "ulm":
-        if (lord.hp <= lord.maxHp * .5) {
+      case "wurttemberg":
+      case "ulm": {
+        const foes = teams[1 - lord.side].men;
+        const antlers = team.name === "wurttemberg";
+        if (antlers ? foes.some(e => e.active && distance(lord, e) < 100) : lord.hp <= lord.maxHp * .5) {
           activate(team, 0);
-          lord.hp += 49;
-          for (const enemy of teams[1 - lord.side].men) {
+          if (antlers) volley(team, "gun");
+          else lord.hp += 49;
+          for (const enemy of foes) {
             if (enemy.active && distance(lord, enemy) < 140) {
               hits.push([lord, enemy, 12, 640, false]);
             }
           }
         }
         break;
+      }
       case "ottoman":
         if (tactic === "charge") {
           if (men.some(u => u.active && u.charge && u.target !== null &&
@@ -1366,13 +1648,15 @@ function createBattle({ left, right, terrain = "meadow", seed = 1, tactic }) {
     if (Math.abs(dx) > .1) u.face = Math.sign(dx);
     const charging = buff && f.name === "ottoman" && tactic === "charge";
     const haste = buff && f.name === "ottoman" && !charging;
-    const rate = haste ? (tactic === "guard" ? 1.4 : 1.18) : 1;
+    let rate = haste ? (tactic === "guard" ? 1.4 : 1.18) : 1;
+    if (buff && f.name === "brandenburg") rate = 1.32;
+    if (buff && f.name === "palatinate" && !u.bullet) rate = 1.2;
     u.cooldown = Math.max(0, u.cooldown - dt * rate);
     const back = u.type === "lord" && b.time < 12;
     const gap = back ? 207 : u.range + (e.type === "lord" && !u.bullet ? 14 : 0);
     let pace = u.speed;
     if (buff && f.name === "bern") pace *= 1.65;
-    if (buff && f.name === "austria" && u.charge) pace *= 1.55;
+    if (buff && (f.name === "austria" || f.name === "bavaria") && u.charge) pace *= 1.55;
     if (charging && u.charge) pace *= 1.48;
     if (terrain === "ford" && u.x > 500 && u.x < 620 && (u.y < 224 || u.y > 324)) pace *= .46;
     if (terrain === "ruins" && u.type !== "knight" && u.type !== "cannon" && u.type !== "wagon") pace *= 1.28;
@@ -1453,6 +1737,7 @@ function createBattle({ left, right, terrain = "meadow", seed = 1, tactic }) {
     if (!e.active) return;
     const f = teams[u.side], foe = teams[e.side];
     if (e.type === "guard" && ranged) power *= .63;
+    if (e.type === "guard" && foe.name === "hamburg" && foe.until > b.time) power *= .72;
     if (f.name === "saxony" && f.until > b.time) power *= 1.14;
     if (foe.name === "bohemia" && foe.until > b.time &&
         foe.men.some(v => v.active && v.type === "wagon" && distance(v, e) < 132)) power *= .70;
@@ -1606,7 +1891,7 @@ const encounters=[
     '我一喊投票你就躲起来，今天发军饷倒是来得好快嘛！',
     '嘻嘻，一张票就投一次，银子掉地上能捡好多次呀！',
     '你能召集大家选国王，那能不能也让我们投票选新娘呀？',
-    '才不要！刚才我一问谁想嫁过去，八个人全把手藏起来了！'],
+    '才不要！刚才我一问谁想嫁过去，大家都把手藏起来了！'],
   ['mainz','bohemia','美因茨和波希米亚都有选王权。波希米亚国王还担任宫廷的斟酒官。',
     '开会投票前，能不能请斟酒的那位先把杯子放下呀？',
     '呜，明明是你说要举杯表决的嘛！……诶，是举手？',
@@ -1626,7 +1911,37 @@ const encounters=[
     '我有一张选国王的票，你怎么比我还急着去开会呀？',
     '嘻嘻，陪你去嘛。咦？谁把选票换成奥斯曼姐姐的喜帖啦？',
     '能不能借我一张选票嘛？我就用一次，下回还你！',
-    '一届才投一次呀！你当是借我家的银勺子呢？']
+    '一届才投一次呀！你当是借我家的银勺子呢？'],
+  ['bavaria','palatinate','1329 年，维特尔斯巴赫家族签订分家协议，分出了上巴伐利亚和普法尔茨两支。',
+    '当年咱家分地的时候，说好了我切蛋糕，你先挑的吧？',
+    '对呀，可你后来又切了好几刀！我那块奶油呢？',
+    '表妹，咱们分家都这么久了，你怎么还来我家吃晚饭呀？',
+    '分家那张纸我看过啦！只写了分地，没写要分桌吃饭嘛♡'],
+  ['brandenburg','nurnberg','纽伦堡城堡伯爵腓特烈后来成为了勃兰登堡选帝侯。',
+    '你家伯爵来我这儿当选帝侯，落下的东西能寄过来吗？',
+    '可以呀！……欸，清单上这座城堡要怎么装箱呀？！',
+    '我家伯爵去你那儿当选帝侯，怎么连小鹰都跟着搬过去啦？',
+    '她自己飞来的哦！你每天天一亮就放炮，谁睡得着呀？'],
+  ['cologne','mainz','科隆和美因茨的大主教都是选帝侯，都有权投票选国王。',
+    '咱俩都有选国王的票，今天一起投给最可爱的那位好不好？',
+    '好呀！……奇怪，各投了自己一票，接下来怎么办呀？',
+    '开会选国王啦，科隆，你的选票藏哪儿去了？',
+    '怕被风吹走，拿块砖压住啦。唔……墙怎么砌起来了？！'],
+  ['hamburg','lubeck','1241 年，汉堡与吕贝克约定联手保护两城之间的商路，对付劫匪。',
+    '说好一块儿抓拦路的坏蛋！今天怎么是你堵在路上呀？',
+    '等你来换班呀，笨蛋！人家从早上站到现在，腿都麻啦！',
+    '上回咱俩一起护送商队，你猜今天谁半路把货抢走了？',
+    '哪有抢！你自己写的「沿途试吃」……欸？每人限一块？'],
+  ['wurttemberg','ulm','1376 年，乌尔姆牵头与另外十三座城市结盟。次年，城市同盟击败了符腾堡的军队。',
+    '说好和你单挑，结果你喊来了十三个姐妹！这次呢？',
+    '嘻嘻，她们说我长大啦！今天可以自己把你赶回去喽～',
+    '当年我们城市同盟打赢你，奖品里好像没这个小袋子呀？',
+    '这是冰袋！跟你们打完，我脑袋上的包比你还大呢！'],
+  ['palatinate','bohemia','在帝国宫廷的传统职务中，莱茵行宫伯爵负责膳食，波希米亚国王负责斟酒。',
+    '宫宴上我负责上菜，你负责斟酒。谁让你往汤里倒的呀？',
+    '呜，国王举着个碗喊「再来一碗」，我以为他换大杯了嘛！',
+    '我酒都倒完三轮了，负责上菜的姐姐，烤鸡呢？',
+    '在你那辆战车上呀！我一喊「上菜」，车夫就把菜拉走啦！']
 ];
 function encounter(a,b){
   return encounters.find(([x,y])=>(x===a&&y===b)||(x===b&&y===a));
@@ -1642,44 +1957,170 @@ const comebacks={
   nurnberg:{
     bern:'等等！我拿条围巾来……诶？你说感冒的是那门炮？！',
     austria:'哎呀，仪式还没开始呢，礼炮先忍一忍好嘛？',
-    saxony:'啊呀，别朝这边打喷嚏！银币掉草里好难找的！'
+    saxony:'啊呀，别朝这边打喷嚏！银币掉草里好难找的！',
+    bavaria:'呜哇，喷嚏还没打出来，我家小马先吓得打了个嗝！',
+    cologne:'要捂几只耳朵呀？钟楼上那群鸽子也捂上啦！',
+    hamburg:'朝我船帆打一个好嘛？嘻嘻，今天海上一点风都没有呢！',
+    wurttemberg:'等、等等！我一捂耳朵，鹿角就勾住袖子啦！',
+    palatinate:'是我胡椒粉撒多了嘛？来，给小克喝碗甜汤压一压～'
   },
   bern:{
     nurnberg:'要分两排吗？我家小克刚好能响两声哦～',
     bohemia:'都数齐了就上车吧！诶，长戟得买行李票哦。',
     mainz:'乖，轮到我点名啦！谁把弩弓藏在祈祷书里了？',
     saxony:'等等，数到我就发军饷嘛？那我再排一次！',
-    lubeck:'回家的船票我都备好啦！哪怕去了后宫，也要一起回来哦～'
+    lubeck:'回家的船票我都备好啦！哪怕去了后宫，也要一起回来哦～',
+    bavaria:'姐姐数脑袋哦，数腿的话，我家小马一匹要算俩呢！',
+    brandenburg:'咦，数完怎么多了一个？小鹰，快从姐姐头上下来！',
+    cologne:'都到齐就敲一下钟哦！敲两下的话，我就要开饭啦～',
+    hamburg:'别急着收队呀！码头上还有个妹妹抱着缆绳不肯松手呢！',
+    wurttemberg:'数完了嘛？后面的妹妹抓着我鹿角，说怕跟丢了……',
+    palatinate:'姐姐数人，我数碗！呀，怎么每个人都捧着两只碗呀？'
   },
   bohemia:{bern:'呀，妹妹们都跟着你上车了！快停车，姐姐还在外面呢！',
-    ulm:'我在第一排呀！别把我当靠垫，快起来啦！'},
+    ulm:'我在第一排呀！别把我当靠垫，快起来啦！',
+    bavaria:'我家小马晕车，也可以抱你嘛？前蹄已经搭上去啦！',
+    brandenburg:'小鹰一听要坐前排，把车夫挤下去啦！谁来赶车呀？！',
+    cologne:'去帝都顺路带几块砖嘛！……咦，轮子怎么陷下去了？',
+    hamburg:'我不晕船怎么会晕车嘛！……呜，刚才那句还算数吗？',
+    wurttemberg:'我坐敞篷的那辆！上回那辆也是我坐了以后才敞篷的……'},
   austria:{
     nurnberg:'这、这么快？人家连礼炮都还没装好呢！',
-    lubeck:'咦？婚书背面怎么还有一行小字，嫁妆包邮到奥斯曼？！'
+    lubeck:'咦？婚书背面怎么还有一行小字，嫁妆包邮到奥斯曼？！',
+    bavaria:'新娘那一栏写着「小白」……姐姐，你是来娶我家马的呀？',
+    brandenburg:'嘻嘻，婚书让小鹰叼走啦！想娶我得先学会飞哦～',
+    cologne:'好呀，等我家大教堂完工就办婚礼！你等得起的吧？',
+    hamburg:'签个字就行？哎哟，我还以为是码头的收货单呢！',
+    wurttemberg:'还没答应呢！我点头是在甩鹿角上的那只小虫子呀！',
+    palatinate:'呜，刚才试菜的时候，你说签的是菜单呀！'
   },
   mainz:{
     bern:'呜，我只许愿能接住你呀……是不是漏说了半句？',
     lubeck:'哎呀，许愿单送错啦！那是我订的防滑小皮靴！',
-    ulm:'才没有呢！我只许愿你蹲下来，跟我一样高嘛。'
+    ulm:'才没有呢！我只许愿你蹲下来，跟我一样高嘛。',
+    bavaria:'我许的是你倒在我怀里呀！哎呀呀，马跑过头啦！',
+    brandenburg:'我说的是让你摔进软绵绵的羽毛堆里！小鹰，快铺呀！',
+    hamburg:'别怕，上船来嘛。甲板晃成这样，摔了也不算平地摔啦！',
+    wurttemberg:'我只说想看看你帽子里有什么……真的不用整个人翻过来呀！',
+    palatinate:'我许的是天上掉馅饼呀！该不会刚好砸你脑袋上了吧？'
   },
   saxony:{
     nurnberg:'听不清耶，我家小克也想跟你合奏一声。捂耳朵！',
     bern:'是你口袋破啦！别动别动，姐姐拿针线来～',
     lubeck:'是零花钱的话，本店有新到的小裙子哦，包邮呢♡',
-    ulm:'送我一枚好嘛？竖起来刚好当城门！'
+    ulm:'送我一枚好嘛？竖起来刚好当城门！',
+    bavaria:'我猜是零花钱！小马已经熟门熟路把你往蛋糕店驮啦！',
+    brandenburg:'别晃啦！我家小鹰看见亮晶晶的东西就想叼回窝里！',
+    cologne:'哇，和我家募捐箱一个声音呢！要不要凑一对呀？',
+    hamburg:'是船票钱对不对？单程叮一下，来回刚好叮两下哦～',
+    wurttemberg:'咦，原来是你呀！我还以为林子里的小鹿又戴铃铛来找我了。',
+    palatinate:'摇得这么响，够请全桌吃饭了吧？来人呀，加菜♡'
   },
   lubeck:{
     bern:'诶？我家妹妹订的是毛线呀，想织围巾来着！',
     austria:'我订的是一箱喜糖！你这样还怎么抛给宾客呀？',
     mainz:'我订的是羽毛笔呀！拿这个签字，桌子都要穿啦！',
     saxony:'明明说好一手交钱一手交货，怎么隔那么远就发货呀！',
-    ulm:'一支就够啦，箱子一放下来，我家广场就满了！'
+    ulm:'一支就够啦，箱子一放下来，我家广场就满了！',
+    bavaria:'送错啦！小马要的是胡萝卜，只有尖尖那头有一点点像嘛！',
+    brandenburg:'难怪小鹰一见你就往我怀里钻！箭尾的羽毛哪儿来的呀？',
+    cologne:'我订的是搭脚手架用的木头呀，怎么全削尖啦？',
+    wurttemberg:'可以放门口嘛？上回我签收，角上挂着一整箱回的家！',
+    palatinate:'我订的明明是烤肉签！呀，倒也能串只整羊呢……'
   },
   ulm:{
     bohemia:'呀，难怪地图合不上！原来是我把车停在你家啦！',
     mainz:'找到啦！来，我把祈祷书里最大那张书签借给你～',
     saxony:'对不起嘛，刚刚把银币压在星星上，你就不见了……',
-    lubeck:'可算找着啦！你那份快递，我家船长绕了三圈耶！'
+    lubeck:'可算找着啦！你那份快递，我家船长绕了三圈耶！',
+    bavaria:'呀，小马把你舔了一口！她以为是蛋糕上那颗小糖星呢～',
+    brandenburg:'看见啦！小鹰说从天上看，你家跟她的窝差不多大哦！',
+    cologne:'哇，亮闪闪的！站我钟楼尖尖上给大家指路好不好？',
+    hamburg:'我还照着这颗星星开船呢！难怪越开离海越远呀……',
+    palatinate:'糟糕！刚才我以为是饼干屑，吹了好大一口气……'
+  },
+  bavaria:{
+    nurnberg:'裁判裁判！我家小克的炮弹已经过线啦，蛋糕给谁呀？',
+    bern:'慢点儿跑呀！围巾拖在后头，第二名已经踩上去啦！',
+    bohemia:'小马们，上车呀！一辆车过线，咱们全是第一名♪',
+    austria:'最大那块是婚礼蛋糕哦！上面站着的两位眼熟嘛？',
+    mainz:'咳咳，先投票决定终点在哪儿！我投我家餐桌一票～',
+    saxony:'嘿嘿，我押一枚银币给最胖那匹！她眼里都冒奶油啦！',
+    lubeck:'要几层呀？我家船刚运来一批糖，堆得比你还高呢！',
+    ulm:'哼，我提前在终点等着啦！……别、别把我连盘子端起来！',
+    brandenburg:'小鹰也报名啦！咦，比赛还没开始，嘴角怎么就沾上奶油了？',
+    cologne:'终点设在我家钟楼下好不好？我保证只收一口过路费♡',
+    hamburg:'过线了过线了！诶，那是拴船的绳子，快把我的船还来呀！',
+    wurttemberg:'呜，刚才明明是我的鹿角先碰线的！怎么不算嘛！'
+  },
+  brandenburg:{
+    bern:'小鹰的小爪爪好凉呀！回家前先让姐姐给她织两双袜子～',
+    bohemia:'哇，我一边肩膀一只翅膀！去你家还得我自己飞呀？',
+    austria:'嗯哼，聘礼都送到肩上啦！那我就把你俩一起收下喽♡',
+    mainz:'等一下，那是我的帽子！落在帽子上就只许带走帽子哦。',
+    saxony:'我把银币放左肩，小鹰会挑这边嘛？右边的盔甲刚擦亮呀！',
+    lubeck:'呀，自己会认路的小信差！送一封信要几条小鱼干呀？',
+    ulm:'看下面呀！你家鹰把我整个儿抓起来，也够不着肩膀啦！',
+    bavaria:'呀，她挑中了我家小马！跟你回家可以，记得给她留块蛋糕哦。',
+    cologne:'她在钟楼上坐稳啦！你要怎么把整座楼带回家呀？',
+    hamburg:'我肩上已经有只海鸥啦！你俩别挤，另一边也能站呀！',
+    wurttemberg:'说好了只停肩上哦！在我鹿角上筑巢要另付房租的！',
+    palatinate:'噢，难怪一直盯着我！……还是在盯我手上的鸡腿呀？'
+  },
+  cologne:{
+    nurnberg:'我家小克能把砖送到楼顶哦！至于落在哪儿嘛……嘿嘿。',
+    bern:'一人搬一块，排好队跟姐姐走！咦，怎么排到明年去啦？',
+    bohemia:'砖装满一车啦！上坡谁推呀？怎么全坐车上来了？！',
+    austria:'我帮你搬一块，你在教堂给我留个办婚礼的好日子嘛～',
+    saxony:'工钱日结嘛？要是等竣工才给，我得先写张遗嘱呀！',
+    lubeck:'来签收吧，砖免费！欸嘿，从港口搬上楼顶的运费另算哦。',
+    ulm:'我搬来啦！……喂喂，我在砖后面呢，别往上摞啦！',
+    bavaria:'小马拉着砖来啦！你可只说搬一块哦，怎么还连着一堵墙呀？',
+    brandenburg:'小鹰答应帮忙啦！她问能不能从一块面包屑开始练起？',
+    hamburg:'都装上船啦！等涨潮再卸，嘻嘻，能少爬好几级台阶呢！',
+    wurttemberg:'我来搭个架子吧！呀，谁把木板架在我鹿角上啦？！',
+    palatinate:'我负责给工地送午饭！咦，昨天那块面包怎么砌墙里了？'
+  },
+  hamburg:{
+    nurnberg:'呜呜，我两只手都在推炮呀！让小克朝天响两下行嘛？',
+    bern:'等一等，岸上还站着个小妹妹！……呀，那是我的倒影呀。',
+    bohemia:'两只手都举起来啦！快、快接一下缰绳，车要冲进河啦！',
+    austria:'刚才那位挥了两下哦！左手拿着捧花，右手举着婚书呢♡',
+    mainz:'举手的都记下啦！赞成掉头回岸的，比船上人还多呢。',
+    saxony:'诶，我只是挥手送你呀！把船票钱从我兜里放回去啦！',
+    ulm:'我站在桶上挥了半天啦！你怎么只捞了个桶上去呀？！',
+    bavaria:'我家小马也想挥两下！哎哟，站起来之前先让我下马呀！',
+    brandenburg:'小鹰刚扑腾了两下，你怎么把船开到她窝底下来啦？',
+    cologne:'船长妹妹，你有没有发现……挥手的那个是掌舵的呀？',
+    wurttemberg:'看见两根树枝在晃嘛？对对对，那是我在给你打招呼！',
+    palatinate:'没赶上船的来我这儿吃饭喽！哎，船上的不许往下跳呀！'
+  },
+  wurttemberg:{
+    nurnberg:'我站在炮管上帮你解哦！小克乖，忍住这个喷嚏呀！',
+    bern:'低头，姐姐帮你系好。咦，怎么连我的围巾也打进结里啦？',
+    bohemia:'来，把头伸进车窗里……嗯，先商量下待会儿怎么拔出来吧。',
+    austria:'好可爱呀，再添一层白纱嘛！我连捧花都给你备好啦♡',
+    mainz:'别乱动哦，我先祈祷一下。上回帮人解这个，最后用了剪刀……',
+    saxony:'蝴蝶结归你，上面那枚银扣归我，好不好嘛？',
+    lubeck:'呀，我认得！这款丝带解开就不能退货喽，还拆不拆呀？',
+    bavaria:'我够得着！等我骑上小马……呜，你俩别同时低头呀！',
+    brandenburg:'小鹰帮你叼下来啦！等等，只是帮忙，没说要送你呀！',
+    cologne:'来，靠着脚手架站好。我爬上一层……哇，好大一个死结！',
+    hamburg:'嘻嘻，正好学过解绳结！啊呀，这不是拴船才用的结嘛？',
+    palatinate:'你刚刚是不是偷吃点心啦？这只蝴蝶结是我系在盒子上的哦！'
+  },
+  palatinate:{
+    nurnberg:'小克刚打了个嗝，满场都是烤鸡味……你该不会藏炮膛里了吧？',
+    bern:'别藏啦，围巾都油汪汪的！姐姐今晚又要洗到半夜了呀。',
+    austria:'掀盖头那一刻我就知道啦！哪有新娘子还冒着热气的呀！',
+    mainz:'闭眼祈祷的时候听见有人啃鸡腿哦。要我学一遍给妈妈听嘛？',
+    saxony:'我拿银勺敲过每个盘子啦！只有你那只帽子底下响得闷闷的～',
+    lubeck:'货单上少了一只鸡，退回来的箱子里倒是多了副鸡骨架哦？',
+    ulm:'在我家门口！能不能先把鸡翅挪开，城里都晒不到太阳了！',
+    brandenburg:'我家小鹰在你身边转了八圈啦！你还不肯把锅盖掀开呀？',
+    cologne:'藏在大钟里了吧？刚才敲下去，啪嗒，掉出一颗烤蒜！',
+    hamburg:'我猜在船舱里！海鸥都排好队，一只一只往里钻呢～',
+    wurttemberg:'唔，怎么大家都盯着我看呀？我角上挂的明明是……鸡腿？！'
   }
 };
 
@@ -1731,13 +2172,44 @@ const panicLines={
   mainz:'妈妈快来主持公道呀！这门婚事我投反对票！',
   saxony:'我把银矿给你嘛！别把我也装进嫁妆箱呀！',
   lubeck:'呜，花轿都到港了！这门亲事还能退货吗？',
-  ulm:'妈妈快把我藏起来！这么小一颗，姐姐找不到的！'
+  ulm:'妈妈快把我藏起来！这么小一颗，姐姐找不到的！',
+  bavaria:'呜哇，马儿快掉头！那边是婚礼现场呀！',
+  brandenburg:'红鹰呀，叼我回家！别往奥斯曼姐姐怀里扔呀！',
+  cologne:'呜，谁在敲婚礼的钟呀？快把钟绳还给我嘛！',
+  hamburg:'呜呜，这艘船开往后宫？放我下船呀！',
+  wurttemberg:'呜呜，别往我鹿角上挂头纱呀！我不要嫁过去！',
+  palatinate:'只说好我来烤鸡的呀！怎么还得嫁给奥斯曼姐姐？'
 };
 const siegeLines=[
   ['呜呜，我是来接新娘回家的，怎么自己也要当新娘了？！','哎呀，轻点儿！姐姐的发簪都要被打飞啦～'],
   ['妈妈救我！明明赢了一回，怎么还要嫁过去呀？','欸，等等！谁偷偷把我家大门从里面打开啦？'],
   ['都赢两回了呀！我不要在最后一关上花轿，呜呜呜！','哎呀，你们七个怎么连行李都收拾好啦？舍不得姐姐吗？']
 ];
+const galleryLines={
+  nurnberg:['小克，响亮点！我最喜欢听你打喷嚏啦！','哼，姐姐打喷嚏，你只会叫我离远点儿！'],
+  bern:['是我家长戟兵！加油呀，回来给你织围巾♡','呜，姐姐那条围巾都等了一个冬天啦！'],
+  bohemia:['我家战车来啦！冲呀，副座给我留着哦！','说好坐姐姐旁边的，一听车响就跑啦？'],
+  austria:['呀，我的白马骑士！快来，接住我哦♡','等等！刚才是谁说只让姐姐抱的呀？'],
+  mainz:['盾举得真漂亮！我这票投给我家盾卫啦！','哼，姐姐天天陪你祈祷，一票都没捞着！'],
+  saxony:['长矛兵，加把劲儿！我给你打副银耳坠！','欸？姐姐问你讨一只，你都说银子贵！'],
+  lubeck:['我家弩手加油！这一吻，隔着城墙寄给你♡','姐姐就在旁边，给我寄一个还省邮费呢！'],
+  ulm:['我家盾卫，冲呀！你是全世界第二厉害的！','第一是你……那姐姐到底排第几呀？'],
+  bavaria:['骑士小姐冲呀！蛋糕上最大的草莓归你啦！','哼，昨晚你说那颗草莓要留给姐姐的！'],
+  brandenburg:['红鹰旗下的长矛兵，冲呀！看我给你比心♡','哼，昨天教你比心的两只手还在这儿呢！'],
+  cologne:['我家盾卫加油！回去我亲自为你敲钟！','姐姐想听你敲一声，你都说怕吵着邻居！'],
+  hamburg:['弩手姑娘冲呀！我在码头等你，老地方！','老地方？你们俩还背着姐姐约好啦？'],
+  wurttemberg:['手铳妹妹加油！砰一声，我就亲你一下♡','那姐姐现在鼓掌，啪、啪，也算两下吗？'],
+  palatinate:['连枷甩起来！最后那只鸡腿我给你留着！','呜，难怪姐姐的碗里只有一对鸡爪子！']
+};
+function galleryExchange(options){
+  if(!options?.tactic||!options.left?.length)return null;
+  const allies=options.left.filter(u=>u.nation!==options.left[0].nation&&galleryLines[u.nation]);
+  if(!allies.length)return null;
+  // At the palace the last uncalled sister leads the returning veterans.
+  const id=allies[options.stage===2?0:(options.seed>>>0)%allies.length].nation;
+  const [cheer,reply]=galleryLines[id];
+  return {id,cheer,reply};
+}
 // Each retort comes from a sister's actual contingent on the field.
 const reliefReplies={
   charge:{
@@ -1748,7 +2220,13 @@ const reliefReplies={
     mainz:'妈妈吩咐啦，盾牌一竖，今天谁都别想骑马进教堂！',
     saxony:'长矛放平～骑马的姐姐请留步！过路费嘛，七个妹妹！',
     lubeck:'呀，迎亲的马来啦？快把退婚信绑在弩箭上送过去！',
-    ulm:'嘿咻，举盾！呜哇，马儿看得见底下这么小的我吗？'
+    ulm:'嘿咻，举盾！呜哇，马儿看得见底下这么小的我吗？',
+    bavaria:'哒哒哒～猜猜看，哪匹马是来抢亲的呀？',
+    brandenburg:'红鹰旗这边排好长矛啦！姐姐要跳栏吗？',
+    cologne:'叮当～我拿盾敲了下钟，马儿怎么就回头啦？',
+    hamburg:'来，弩手瞄准缰绳！新娘嘛，咱们接走啦～',
+    wurttemberg:'嘘，马儿怕响吧？那我的手铳可得轻点儿打！',
+    palatinate:'哎呀，小马驹别追啦！这颗铁球可不能玩呀！'
   },
   volley:{
     nurnberg:'比谁撒的花多呀？小克，来朵大大的蘑菇花！',
@@ -1758,7 +2236,13 @@ const reliefReplies={
     mainz:'盾举高些呀！妈妈说了，接捧花可以，接弩箭可不行！',
     saxony:'呀，银子打的花吗？快拿长矛拨过来给我瞧瞧！',
     lubeck:'这招我熟呀！弩箭原箱退回，运费就由姐姐出吧♡',
-    ulm:'嘻嘻，我一整颗都躲在盾后面啦！你们瞄哪儿呀？'
+    ulm:'嘻嘻，我一整颗都躲在盾后面啦！你们瞄哪儿呀？',
+    bavaria:'花路留给我呀！我骑马过去跟弩手妹妹打个招呼～',
+    brandenburg:'我拿长矛接花球哦！咦，怎么串了三支箭？',
+    cologne:'嗒嗒嗒～箭落在盾上，听着像下春雨呢！',
+    hamburg:'姐姐，我也会撒花！这束弩箭可要接好哦～',
+    wurttemberg:'手铳妹妹，来合奏吧！你放礼花，我放礼炮♪',
+    palatinate:'呀，花瓣都给我甩飞啦！连枷要不先停一下？'
   },
   guard:{
     nurnberg:'盾墙排得好齐呀～小克，快敲敲门，咱们来接人啦！',
@@ -1768,17 +2252,30 @@ const reliefReplies={
     mainz:'欸，怎么还带了连枷呀？！妈妈，我的盾能换成铁的吗？',
     saxony:'长矛从盾缝里伸进去……嘘，给守门的姐姐挠挠痒♪',
     lubeck:'叩叩！盾墙后面的姐姐，弩箭到货啦，请开门签收哦！',
-    ulm:'盾墙有缝儿！你们先帮我拿一下盾，我挤进去开门呀！'
+    ulm:'盾墙有缝儿！你们先帮我拿一下盾，我挤进去开门呀！',
+    bavaria:'盾墙这么高？马儿，咱俩商量下，绕个弯好嘛！',
+    brandenburg:'姐姐们把盾挨紧点呀！不然我的长矛就溜进去啦！',
+    cologne:'我也有盾！往旁边挪挪，混进去就能开门啦～',
+    hamburg:'弩箭从门缝投进去……呀，门口怎么还有盾呀？',
+    wurttemberg:'手铳一响，开门接客！欸，怎么又多了一面盾？',
+    palatinate:'嘿咻，连枷抡圆咯！哪面盾想第一个飞上天呀？'
   }
 };
-function siegeOpening(tactic,orders){
+function siegeOpening(options,orders){
+  const {tactic}=options;
   const invitation={
     charge:orders.includes(2)?'咦？迎亲的骑士怎么有两位骑着马去坐船啦？！':'听，哒哒哒～姐姐派骑士来接新娘啦♡',
     volley:orders.includes(0)?'呜，礼炮又只剩轮子啦！弩手、手铳兵，替我撒花！':'庭院里的花够不够呀？弩手和手铳兵再撒一轮吧～',
     guard:orders.includes(1)?'咦，谁把赶来增援的盾卫拉走啦？盾墙上好大一个洞呀！':'最后一回啦！盾墙堵住宫门，连枷敲起喜鼓来～'
   };
-  return [{side:1,words:invitation[tactic]},
-    {side:0,replies:reliefReplies[tactic],words:'姐姐，等着瞧吧！今天我一定要把大家都接回家！'}];
+  const lines=[{side:1,words:invitation[tactic]}];
+  const gallery=galleryExchange(options);
+  if(gallery){
+    const {id,cheer,reply}=gallery;
+    lines.push({side:0,ally:id,words:reliefReplies[tactic][id]},
+      {side:0,gallery:id,words:cheer},{side:1,gallery:'ottoman',words:reply});
+  }else lines.push({side:0,words:'姐姐，等着瞧吧！今天我一定要把大家都接回家！'});
+  return lines;
 }
 function bindDialogues(i,g,rec){
   const pick=rec?.pick??g.pick;
@@ -1787,7 +2284,7 @@ function bindDialogues(i,g,rec){
   const exchange=(first,lines)=>lines.map((words,j)=>({side:j?1-first:first,words}));
   dialogue={opening:[],pending:null,round:i};
   const orders=rec?.orders??g.orders;
-  const tactical=i>=7&&opt.tactic&&siegeOpening(opt.tactic,orders);
+  const tactical=i>=7&&opt.tactic&&siegeOpening(opt,orders);
   if(i===9){
     dialogue.opening=tactical||exchange(0,[
       '已经赢了两回啦！姐妹们，再等我一下下就能回家了！',
@@ -1866,7 +2363,8 @@ function bindDialogues(i,g,rec){
   if(history)dialogue.opening=exchange(0,history);
   else{
     const first=betSide===1?1:0,id=ids[first];
-    dialogue.opening=exchange(first,[realms[id].boast,comebacks[id][ids[1-first]]]);
+    const answer=comebacks[id]?.[ids[1-first]]??'嘻嘻，打赢我再说嘛！妈妈还在看台上等着呢～';
+    dialogue.opening=exchange(first,[realms[id].boast,answer]);
   }
 }
 function loadArena(opt){
@@ -1878,7 +2376,7 @@ function loadArena(opt){
   $('#bubble').innerHTML='';
   paint(0,false);
 }
-function speak(u,words,priority=1){
+function speak(u,words,priority=1,gallery=null){
   if(!u||!u.active||!words||spoken.has(words))return;
   // A startled commander can interrupt banter but never the opening exchange.
   const lastStand=priority===4;
@@ -1894,15 +2392,20 @@ function speak(u,words,priority=1){
     }
     return;
   }
-  const label=nameOf(u.nation)+(u.type==='lord'?'':('·'+arms[u.type]));
-  saying={remaining:Math.min(4.3,Math.max(3.1,words.length*.13)),age:0,who:u.id,opening:priority===5,lastStand};spoken.add(words);
+  const label=gallery?(u.side?'奥斯曼姐姐':'后宫·'+nameOf(gallery)):
+    nameOf(u.nation)+(u.type==='lord'?'':('·'+arms[u.type]));
+  const opening=priority===5;
+  const remaining=opening&&opt.tactic?(gallery?3.2:2.4):Math.min(4.3,Math.max(3.1,words.length*.13));
+  saying={remaining,age:0,who:u.id,opening,lastStand,cheeringFor:gallery&&u.side===0?gallery:null};spoken.add(words);
   const bubble=$('#bubble');bubble.className=u.side?'right':'';
-  bubble.innerHTML='<b style="color:'+teamColor[u.side]+'">'+label+'</b>　'+words;
+  const portrait=gallery?'<span class="galleryFace">'+avatar(gallery,u.side,u.side?'sad':'happy')+'</span>':'';
+  bubble.innerHTML='<b style="color:'+teamColor[u.side]+'">'+portrait+label+'</b>　'+words;
+  if(gallery)faces();
   teamTalk[u.side]=words;
   const line=$('#line'+u.side);if(line)line.textContent='「'+words+'」';
   if(opt.tactic){
     const role=$('[data-team="'+u.side+'"] [data-role]');
-    if(role)role.textContent=u.nation!==pair[u.side]?label:role.dataset.role;
+    if(role)role.textContent=(gallery||u.nation!==pair[u.side])?label:role.dataset.role;
   }
 }
 function effect(kind,x,y,duration,value){
@@ -1913,24 +2416,28 @@ function advance(){
   if(skipFX)return;
   const time=sim.time;
   if(saying){
-    // Accelerated combat still leaves time to read the speech bubbles.
-    saying.remaining-=1/(60*(1+(speed-1)*.27));
+    // The first two tactical lines persist in the team cards during the cheers.
+    // Leave room for both spectators to speak before even a fast rout.
+    const stretch=(saying.opening&&opt.tactic) ? .055 : .27;
+    saying.remaining-=1/(60*(1+(speed-1)*stretch));
     saying.age+=1/(60*speed);
     if(saying.remaining<=0||(!saying.opening&&!saying.lastStand&&!sim.units[saying.who].active)){saying=null;$('#bubble').innerHTML=''}
   }
   const lord=side=>sim.units.find(u=>u.side===side&&u.type==='lord');
   if(!saying){
     const opening=dialogue.opening.shift();
-    const line=opening||(time>=10.3&&late.shift());
     const pending=dialogue.pending;
-    if(line?.replies){
-      const chief=lord(line.side);
-      const help=sim.units.filter(u=>u.side===line.side&&u.active&&u.nation!==chief.nation);
-      const ally=help.length?help[opt.seed%help.length]:null;
-      speak(ally||chief,ally?line.replies[ally.nation]:line.words,5);
-    }else if(line)speak(lord(line.side),line.words,opening?5:1);
-    else if(pending&&pending.expiry>=time)speak(pending.u,pending.words,pending.priority);
-    dialogue.pending=null;
+    if(opening){
+      const ally=opening.ally&&sim.units.find(u=>u.side===0&&u.active&&u.nation===opening.ally);
+      speak(ally||lord(opening.side),opening.words,5,opening.gallery);
+      if(pending?.priority!==4)dialogue.pending=null;
+    }else{
+      dialogue.pending=null;
+      if(pending?.priority===4)speak(pending.u,pending.words,4);
+      else if(time>=10.3&&late.length){
+        const line=late.shift();speak(lord(line.side),line.words);
+      }else if(pending&&pending.expiry>=time)speak(pending.u,pending.words,pending.priority);
+    }
   }
   for(const e of events){
     const u=sim.units[e.id],v=sim.units[e.target],{x,y}=e;
@@ -1989,8 +2496,10 @@ function paint(t,live){
   }
   const small=canvas.clientWidth<720;
   const active=sim.units.filter(u=>u.active).sort((a,b)=>a.y-b.y);
+  const favourite=live&&sim.winner===null&&saying?.cheeringFor&&active.find(u=>!u.side&&u.nation===saying.cheeringFor);
   for(const u of active){
     const R=u.radius*(live?1:1.24);
+    if(u===favourite)ellipse(u.x,u.y,R+11,12,'#ffbb3277','#ffea7d',3);
     ellipse(u.x,u.y,R+4,8,'#2d341c4d',teamColor[u.side],live?3:2);
   }
   for(const u of active){
@@ -2009,6 +2518,15 @@ function paint(t,live){
       c.fillStyle='#452524';c.beginPath();c.roundRect(u.x-w/2-2,u.y-1,w+4,8,4);c.fill();
       c.fillStyle=teamColor[u.side];c.fillRect(u.x-w/2,u.y+1,w*u.hp/u.maxHp,4);
     }
+  }
+  if(favourite){
+    const pulse=reduced?0:Math.sin(t*6);
+    const size=(small?1.25:1)+pulse*.11;
+    c.save();c.translate(favourite.x,Math.max(124,favourite.y-66-favourite.air-pulse*4));c.scale(size,size);
+    const heart=new Path2D('M0 11 C-27 -6 -9 -18 0 -8 C9 -18 27 -6 0 11Z');
+    c.strokeStyle='#72263c';c.lineWidth=5;c.stroke(heart);
+    c.fillStyle='#fa4463';c.fill(heart);c.strokeStyle='#fff0ae';c.lineWidth=2;c.stroke(heart);
+    ellipse(-6,-5,2.5,1.8,'#ffefdf');c.restore();
   }
   for(const s of sim.shots){
     const bomb=s.type==='cannon',p=bomb?(s.p-.6)*2.5:s.p;
@@ -2075,6 +2593,7 @@ const icons={
 };
 const icon=k=>`<svg class="${k==='coins'?'coin':''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${icons[k]}</svg>`;
 const coin=icon('coins');
+$('#restart').insertAdjacentHTML('afterbegin',icon('back'));
 const sword=`<g stroke="#4b2b1c" stroke-width="3.4" stroke-linejoin="round">
  <path d="M30 87L115 3 134 0 130 20 44 100Z" fill="#fbfaf1"/>
  <path d="M40 92L130 4 128 18 43 100Z" fill="#8394a2" stroke="none"/>
@@ -2102,6 +2621,7 @@ try{
   muted=localStorage.getItem('rome-silent')==='1';
 }catch{}
 if(!game||!game.pool||game.pool.length!==8||game.log.length>10)game=newLeague();
+else if(game.phase==='intro'&&game.strengthThrough==null)game=newLeague(game.seed);
 // Preserve the original first siege roster when resuming or replaying an old fight.
 for(const g of [game,prior])if(g){
   if(!g.series){
@@ -2110,6 +2630,7 @@ for(const g of [game,prior])if(g){
   }
   // A match already played or in progress must replay under its original rules.
   if(g.classicThrough==null)g.classicThrough=Math.max(6,g.log.length-(g.phase==='fight'?0:1));
+  if(g.strengthThrough==null)g.strengthThrough=Math.max(6,g.log.length-(g.phase==='fight'?0:1));
 }
 function save(){
   if(prior&&game.phase==='intro')return;
@@ -2144,7 +2665,7 @@ function parade(now){
   }
   actor('rome',131,296,84,0,'happy',2);
   actor('ottoman',964,294,84,1,'happy',1);
-  ['saxony','mainz','austria','lubeck','nurnberg','bern','ulm','bohemia'].forEach((n,i)=>{
+  game.pool.forEach((n,i)=>{
     const front=i>=4,x=(front?392:313)+(i%4)*132;
     actor(n,x,front?352:250,front?46:40,i%4>1?1:0,['','happy','','','happy','','happy',''][i],i+3);
   });
@@ -2327,6 +2848,8 @@ function scout(stage){
   const i=stage+7,champ=game.log[6].winner;
   const left=squad(game,champ,i),right=squad(game,'ottoman',i,game.orders);
   const plan=usesExpedition(game,i)?siegePlans[stage]:null;
+  const buffs=plan&&i>game.strengthThrough?Object.entries(plan.drill).map(([type,boost])=>
+    arms[type]+(boost.hp?'体力 +'+boost.hp:'伤害 +'+boost.damage)+'%').join('　'):'';
   const enemy=plan||realms.ottoman;
   const allies=left.filter(u=>u.nation!==champ);
   const effects=game.orders.map(j=>['巨炮缺席',plan?arms[plan.reinforcement]+'援兵缺席':'一名援兵缺席','两名骑士第 18 秒抵达'][j]);
@@ -2341,6 +2864,7 @@ function scout(stage){
     <section class="scout-side enemy">
       <h3>${avatar('ottoman',1)}奥斯曼 · ${plan?.style||'宫廷守军'}<small>${enemy.skill}</small></h3>
       <div class="roster">${troopList(right)}</div>
+      ${buffs?'<div class="drill">御前特训　'+buffs+'</div>':''}
       <p>${enemy.plan}</p>
       <div class="mini">${effects.length?'密令已生效　'+effects.join('、'):'本轮未使用密令。'}${plan&&!game.orders.includes(1)&&phase==='bet'?' 密信可拦下一名'+arms[plan.reinforcement]+'。':''}</div>
     </section>
@@ -2360,7 +2884,7 @@ function start(replay=false){
     <div class="controls"><button id="pause" data-do="pause">暂停</button><button id="speed" data-do="speed">${speed}×</button><button data-do="skip">${replaying?'结束回放':'跳过战斗'}</button></div></div>`+panel(1);
   if(index>=7){
     const allies=opt.left.filter(u=>u.nation!==pair[0]).map(u=>nameOf(u.nation)+'·'+arms[u.type]);
-    foot.innerHTML=`<button data-scout="${opt.stage}">本轮阵容</button>　帝国援军　${allies.join('　')}`;
+    foot.innerHTML=`<button data-scout="${opt.stage}">本轮阵容</button>${galleryLink()}<span class="reinforcements">帝国援军${allies.map(a=>'<span>'+a+'</span>').join('')}</span>`;
   }else foot.textContent='击败对方主将获胜　·　阵营名下方是主将体力　·　空格暂停';
   faces();
 }
@@ -2430,6 +2954,7 @@ function showResult(){
       <button class="primary" data-do="next">${index===6?'筹备决战':'抽取下一场'}　›</button></div>`+panel(1);
     foot.innerHTML=`<button data-do="replay">回放本场</button>${encounter(...pair)?'<button data-do="inspect">姐妹旧事</button>':''}　${nameOf(winner)}吞并${nameOf(loser)}，收编${arms[realms[loser].special]}。`;
   }
+  if(siege)foot.insertAdjacentHTML('beforeend',galleryLink());
   faces();replaying=false;
 }
 
@@ -2437,6 +2962,39 @@ function modal(title,content){
   $('#page').innerHTML='<h2>'+title+'</h2>'+content;
   if(!book.open)book.showModal();
   book.scrollTop=0;faces();
+}
+function catalogue(focus=game.pool[0]){
+  if(phase!=='intro'||!candidates.includes(focus))return;
+  const n=realms[focus];
+  const list=[...game.pool,...candidates.filter(id=>!game.pool.includes(id))];
+  const oldFocus=book.open;
+  modal('帝国诸侯名册',`<div class="rosterGrid">${list.map((id,j)=>
+    `<button data-realm="${id}" aria-pressed="${id===focus}">${avatar(id)}<span>${nameOf(id)}</span>
+      <small>${j<8?'参赛':'候补'}</small></button>`).join('')}</div>
+    <div class="profile" aria-live="polite">
+      <h3>${avatar(focus,0,'happy')}${n.name} <small>${n.skill}</small></h3>
+      <div class="roster">${troopList(squad(game,focus,0))}</div>
+      <p>${n.plan}</p><div class="mini">${n.history}</div>
+    </div>
+    <div class="controls"><button data-do="redraw">${icon('back')} 重抽八位</button>
+      <button class="primary" data-do="close">就这八位！</button></div>`);
+  if(oldFocus)book.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+}
+function galleryLink(){
+  return galleryExchange(opt)?'<button data-do="gallery">后宫看台 ♡</button>':'';
+}
+function gallery(){
+  if(index<7||!opt.tactic)return;
+  const scenes=[];
+  for(let i=index;i>=7;i--){
+    const lines=galleryExchange(fightOptions(game,i));
+    if(!lines)continue;
+    const {id,cheer,reply}=lines;
+    scenes.push(`<section class="exchange"><h3>第 ${i-6} 轮 · ${siegeStages[i-7]}　${nameOf(id)}的${arms[realms[id].special]}来啦！</h3>
+      <div>${avatar(id,0,'happy')}<p><b>${nameOf(id)}</b>${cheer}</p></div>
+      <div>${avatar('ottoman',1,'sad')}<p><b>奥斯曼姐姐</b>${reply}</p></div></section>`);
+  }
+  modal('后宫看台 ♡',scenes.join('')+'<button class="primary" data-do="close">回到比武场</button>');
 }
 function bracket(){
   const living=survivors(game),holding=domains(),end=outcome(game);
@@ -2470,10 +3028,10 @@ function inspect(id){
   }).join('')+`<button class="primary" data-do="${id?'bracket':'close'}">${id?'返回存活名单':'回到看台'}</button>`);
 }
 function how(){
-  modal('教会妈妈的观战手册',`<p><b>你是罗马宗座，大家的教会妈妈。</b>每场从存活名单里随机抽两位姐妹。赢家收下领地和一名特色兵，继续参加抽签。输家去奥斯曼姐姐的后宫等你。</p>
+  modal('教会妈妈的观战手册',`<p><b>你是罗马宗座，大家的教会妈妈。</b>每届从十四位诸侯中抽八位参赛，每场再从存活名单中抽两位比武。赢家收下领地和一名特色兵，继续参加抽签。输家去奥斯曼姐姐的后宫等你。</p>
   <p><b>选一方，分金币。</b>每场有 20 金币新税款，加上上场押中的返还。拖滑杆决定下注比例，余款存入国库，存后不能再押。赔率含本金，四舍五入到整枚。押错只损失本场下注。拖到最左可只看不押。</p>
   <p><b>看她们自己打。</b>双方主将戴王冠，先倒下的一方输。34 秒仍未决胜就比较主将体力。可暂停、倍速、跳过与回放，押谁都不会影响战斗。</p>
-  <p><b>七姐妹轮流派兵。</b>皇帝保留自家的招牌兵，三轮分别带上三、三、四支姐妹部队。双方每轮恢复满血，依次应对骑兵冲阵、远程齐射和重盾近卫。点各轮的纹章看阵容。</p>
+  <p><b>七姐妹轮流派兵。</b>皇帝保留自家的招牌兵，三轮分别带上三、三、四支姐妹部队。双方每轮恢复满血，依次应对骑兵冲阵、远程齐射和重盾近卫。点各轮的纹章看阵容和特训加成。错过加油声，点「后宫看台」就能补看。</p>
   <p><b>帮冠军连赢三轮。</b>第七场返还自动入库。决战前可花 60 金币拦援军、60 金币拖延两名骑士或 100 金币拆炮。只付一次，三轮都有效。</p>
   <p><b>救人还是出嫁？</b>三连胜就接回七位姐妹。输掉任何一轮，奥斯曼大姐姐就把冠军也娶走啦！</p>
   <p class="mini">架空历史喜剧 · 仅使用局内金币 · 本机自动保存进度</p>
@@ -2493,6 +3051,9 @@ function pause(){
 }
 function run(action){
   switch(action){
+    case 'catalogue':catalogue();break;
+    case 'redraw':if(phase==='intro'){game=newLeague();save();showOpening();catalogue();fx('coin')}break;
+    case 'gallery':gallery();break;
     case 'begin':if(phase==='intro'){prior=null;game.phase='bet';save();setup(true)}break;
     case 'resume':if(phase==='intro'&&prior){game=prior;prior=null;save();setup()}break;
     case 'reveal':closeLots();break;
@@ -2511,8 +3072,15 @@ function run(action){
     case 'inspect':inspect();break;
     case 'help':how();break;
     case 'close':book.close();break;
-    case 'reset':modal('重新开一届？','<p>本届大会的记录和金币将清空，八位诸侯重新抽签。</p><div class="controls"><button data-do="close">取消</button><button data-do="again">重新抽签</button></div>');break;
-    case 'again':book.close();game=newLeague();$('#paused').hidden=true;save();setup();break;
+    case 'reset':
+      modal('重新开始？','<p>确认后会清空本届进度和金币，回到封面，重新抽出八位姐妹。</p><div class="controls"><button data-do="close">取消</button><button class="on" data-do="again">回到封面</button></div>');
+      break;
+    case 'again':
+      book.close();closeLots();
+      game=newLeague();replaying=false;$('#paused').hidden=true;
+      save();setup();
+      window.scrollTo(0,0);
+      break;
   }
 }
 document.addEventListener('click',e=>{
@@ -2528,6 +3096,7 @@ document.addEventListener('click',e=>{
     updateBet();save();fx('coin');
   }
   if(btn.dataset.info)inspect(btn.dataset.info);
+  if(btn.dataset.realm)catalogue(btn.dataset.realm);
   if(btn.dataset.scout!=null)scout(+btn.dataset.scout);
   if(btn.dataset.order!=null&&phase==='bet'&&index===7){
     const item=+btn.dataset.order,list=game.orders;
