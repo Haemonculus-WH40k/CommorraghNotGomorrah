@@ -13,3 +13,6 @@
 - [战锤短篇](/CommorraghNotGomorrah/ShortStory)
 - [战锤跑团](/CommorraghNotGomorrah/Trpg)
 
+附赠一个不知道为什么在这里的小游戏反正我玩得很开心：
+[神罗姐妹花的比武逃婚！失败了要嫁给奥斯曼姐姐哟](CCCloveHRE.html)
+
