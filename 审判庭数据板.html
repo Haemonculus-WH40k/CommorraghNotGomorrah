@@ -323,6 +323,19 @@ section.current,section.preview{background:linear-gradient(125deg,#301c1a,#211b1
 .furyDone{font-size:13px;line-height:1.8}
 }
 
+#manualUnit>.hint{margin-bottom:12px}
+#manualUnit .grid,#manualUnit .manualName{gap:0 9px}
+#manualUnit .manualName{display:grid;grid-template-columns:2fr 1fr 1fr}
+#manualUnit .line{margin:13px 0 0}
+#manualUnit details{border-block:1px solid var(--edge);padding:9px 0}
+#manualUnit details[open] summary{color:var(--gold)}
+#manualUnit summary{font-size:13px}
+#manualUnit .check{align-self:end;min-height:35px}
+#manualUnit label{min-width:0}
+#manualUnit input:not([type=checkbox]),#manualUnit select{padding-inline:6px}
+@media(max-width:540px){#manualUnit .manualName{grid-template-columns:repeat(2,minmax(0,1fr))}#manualUnit .manualName label:first-child{grid-column:span 2}#manualUnit .line button{width:100%}#manualUnit .grid{gap:0 6px}#manualUnit .g6{grid-template-columns:repeat(3,minmax(0,1fr))}#manualUnit label{font-size:12px}#manualUnit .line .hint{margin:0}.arrival .line{max-width:300px}.arrival .line button{width:100%}}
+
+
 @media screen{
 .gearHeading,.targetTitle,.gearTools,.defControl,.defControl label,.defHint,.turnBar,.remaining,.actTabs{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
 .gearHeading .grow{min-width:85px;flex:1 1 115px;overflow-wrap:anywhere}
@@ -422,7 +435,17 @@ section.current,section.preview{background:linear-gradient(125deg,#301c1a,#211b1
 .initRow output{text-align:right;color:var(--gold);font-variant-numeric:tabular-nums}
 .initRow input[aria-invalid=true]{border-color:var(--red)}
 .initRow input[aria-invalid=true]+output{color:var(--red)}
+.reservePanel{border-top:1px solid var(--edge);padding-top:9px}
+.reservePanel summary{color:var(--gold);font-weight:600}
+.reservePanel>div{max-height:min(35vh,280px);overflow:auto}
+.reserveRow{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:8px 11px;border-left:2px solid #b0834a;background:#181416;margin-top:6px}
+.reserveRow strong{color:var(--gold);font-weight:400}
+.reserveRow .hint{font-size:12px;margin:0}
 @media(max-width:540px){
+ .reserveRow{padding:8px;gap:5px 8px;grid-template-columns:auto minmax(0,1fr) auto}
+ .reserveRow strong{font-size:12px}
+ .reserveRow>:first-child,.reserveRow>div{grid-row:1 / span 2}
+ .reserveRow button.mini{padding:5px 7px}
  .orderRow{grid-template-columns:49px minmax(0,1fr) auto auto;gap:6px;padding:7px}
  .orderRow .mini{padding-inline:7px;min-height:36px}
  .orderRow .hint{font-size:11px}
@@ -443,6 +466,9 @@ section.current,section.preview{background:linear-gradient(125deg,#301c1a,#211b1
 .bestiary .foeHeading span{color:var(--gold);font:italic 14px Georgia,serif}
 .bestiary #enemyGo{width:100%;justify-content:center;padding:10px}
 .bestiary #enemyGo:disabled{opacity:.48;cursor:not-allowed}
+.bestiary .enemySetup{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,.7fr) minmax(0,1fr) minmax(0,1fr);column-gap:10px}
+.bestiary #enemyPlan{margin:1px 0 10px}
+@media(max-width:540px){.bestiary .enemySetup{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}}
 @media(max-width:540px){.bestiary #enemyGroup{display:grid;grid-template-columns:repeat(4,1fr)}.bestiary #enemyGroup button{justify-content:center;padding:7px 4px}.bestiary .foeBrief{padding:8px}.bestiary .foeBrief .stats span{font-size:11px}}
 
 
@@ -591,6 +617,65 @@ body:is(.severalDice,.manyDice) .publicSeal .crest{width:50px}
 }
 }
 @media print{#diceTray{display:none!important}}
+
+#qProtection{display:grid;grid-template-columns:116px repeat(6,minmax(0,1fr));margin:0 0 10px;background:#181515;border:1px solid var(--edge);line-height:1.5;font-size:12px;color:var(--muted);text-align:center}
+#qProtection b{color:var(--gold);font-weight:600}
+.guardPart,.guardKey{display:grid;align-content:center;padding-block:4px}
+.guardKey{background:#2a211c}
+.guardPart{border-left:1px solid var(--edge)}
+.guardPart span+span{color:var(--cream);white-space:nowrap}
+.guardPart b{font-size:14px}
+.guardPart i{font-style:normal;color:#977956}
+.guardedZone{background:#20312a;box-shadow:inset 0 2px #779f85;color:#b3d8bd}
+@container (max-width:560px){
+ #qProtection{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .guardKey{grid-column:1/-1;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:3px 9px}
+ .guardPart:nth-child(2){border-left:0}
+ #qProtection:has(.wideGuard){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@container (max-width:296px){
+ #qProtection{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+.modeCost{font-size:12px;color:var(--gold);white-space:nowrap}
+.atlasLayout{display:grid;grid-template-columns:minmax(0,1fr) 229px;gap:14px;align-items:start}
+.atlasLayout section{padding:14px;min-width:0}
+.mapFrame{border:1px solid #86663b;background:#0e1414}
+#mapBoard{width:100%;height:auto;display:block;cursor:crosshair;touch-action:none;user-select:none}
+.mapBar,.mapBar>span,.mapDeploy,#mapOrders,.mapRow{display:flex;align-items:center}
+.mapBar{gap:6px;flex-wrap:wrap;margin-bottom:11px;justify-content:space-between}
+.mapBar>span{gap:0}
+.mapBar>span>*+*{margin-left:-1px}
+.mapBar .mini,.mapBar select{font-size:12px;padding:5px 9px;line-height:1.5;min-height:30px;margin-block:0}
+.mapBar select{max-width:108px;padding:0 5px}
+.mapBar [aria-pressed=true],.mapRow .mini[aria-pressed=true]{background:#603126;color:#ffda9a;border-color:#cf8d52;z-index:1}
+#mapHelp{color:var(--muted);font-size:12px;margin:7px 0 11px}
+#mapOrders{border-top:1px solid var(--edge);padding:12px 0 2px;gap:8px;flex-wrap:wrap}
+#mapOrders .hint{margin:3px 0 0}
+.mapPair{color:var(--cream);font-size:16px}
+.mapPair strong{color:var(--teal);margin-left:8px;white-space:nowrap}
+.mapPair span{color:var(--gold)}
+.mapRoster h2{margin:0 0 11px;padding-bottom:9px}
+.mapRoster .line{gap:5px}
+.mapDeploy{justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:9px}
+.mapList{max-height:52vh;overflow-y:auto;scrollbar-width:thin}
+.mapRow{background:#191616;border:1px solid #46372e;margin-bottom:5px}
+.mapRow.selected{border-color:#c49655;background:#34271e}
+.mapRow.mark{border-color:#bb6251;background:#341d1d}
+.mapRow .mini{padding:4px;margin-right:5px}
+.mapMember{padding:8px 6px;border:none;flex:1;justify-content:flex-start;background:none;min-width:0;text-align:left}
+.mapMember>span:first-child{font:600 15px Consolas,monospace;border-radius:50%;border:1px solid;min-width:29px;height:29px;display:grid;place-items:center}
+.mapMember b{font-weight:500;color:var(--cream)}
+.mapMember span span{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.mapMember span.condition{color:var(--red)}
+.mapPrivacy{padding-top:8px;border-top:1px solid var(--edge);margin-top:12px}
+.mapPrivacy .hint{margin-top:0}
+.mapPrivacy .line{margin:7px 0 0}
+@media(max-width:1160px){.atlasLayout{grid-template-columns:minmax(0,1fr) 209px;gap:10px}.atlasLayout section{padding:10px}.mapBar{justify-content:flex-start}.mapBar .mini{padding-inline:7px}}
+@media(max-width:995px){.atlasLayout{display:block}.mapList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(211px,100%),1fr));gap:6px}.mapRow{margin:0}.mapPrivacy{display:flex;align-items:center;gap:7px;justify-content:space-between;flex-wrap:wrap}.mapPrivacy .line{margin:0}}
+@media(max-width:600px){.mapBar{gap:5px}.mapBar .mini{padding-inline:7px}.mapBar select{font-size:12px}.mapPair{font-size:14px}#mapOrders .grow{flex-basis:100%}.mapPaper{margin-bottom:10px}.mapList{grid-template-columns:1fr 1fr}.mapMember{gap:5px;padding:7px 4px}.mapMember b{font-size:13px}.mapMember>span:first-child{min-width:23px;height:23px;font-size:12px}.mapMember span span{font-size:10px}.mapRow .mini{padding:3px;margin-right:4px}#mapHelp{margin-bottom:6px}#mapOrders{padding-top:6px}}
+@media(max-width:365px){.mapList{grid-template-columns:1fr}}
+
 </style></head>
 <body>
 <aside id="rail"></aside>
@@ -697,7 +782,7 @@ function parseRolls(s,n,max=10,label='骰点'){
 function initiative(a,b){return b.init-a.init||b.ag-a.ag||b.tie-a.tie}
 function nextTurn(state){
  const available=state.units.filter(u=>!u.out)
- if(!available.length)return
+ if(!available.length&&!state.reserves?.length)return
  const next=available.find(u=>!u.acted)
  if(next)next.acted=true
  if(available.every(u=>u.acted)){
@@ -1121,6 +1206,7 @@ function followUps(x,a,s,work,ts,auto){
 }
 
 const paths={
+ map:'M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17',
  attack:'M12 2v6m0 8v6M2 12h6m8 0h6 M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0 M11 12h2',
  queue:'M3 5h3v3H3zM10 6.5h11M3 12h3v3H3zM10 13.5h11M3 19h3M10 19h7',
  crit:'M5 15l-2-4 1-5 4-3h8l4 3 1 5-2 4-3 1v5H8v-5z M7 10l3 1-2 2z M17 10l-3 1 2 2z M12 15v1M11 19v2M14 19v2',
@@ -1662,6 +1748,54 @@ function editKit(i,j){act(()=>{
  if(j!==-2)equipment(i)
 })}
 
+// A short combat profile. Manual entries and file imports use the same roster validation.
+function manualEntry(){
+ return btn('手动添加角色','manualCombatant()','plus')
+}
+function combatTalentField(u){
+ return area('uTalents','战斗天赋（每行一项或用逗号分隔）',(u.talents||[]).join('\n'),2)
+}
+function readManualTalents(){
+ const talents=val('uTalents').split(/[\n,，、;；]/).map(v=>v.trim()).filter(Boolean)
+ demand(talents.length<=150&&talents.every(t=>t.length<=500),'最多 150 个天赋，每项不超过 500 字。')
+ return talents
+}
+function manualCombatant(){
+ const choices=[...(state.armory||[]).map((w,j)=>[guns.length+j,'收藏 · '+w.weapon]),...guns.map((w,i)=>[i,w[0]+' · '+w[1]])]
+ const optional=(key,title,ph,max)=>textField(key,title,'',ph,'type="number" inputmode="numeric" min="0" max="'+max+'"')
+ modal('手动添加角色','<form id="manualUnit" onsubmit="event.preventDefault();enlistManual()">'+
+  small('只填姓名即可参战。其余是可改的示例值，先攻留空时自动掷骰。')+
+  '<div class="manualName">'+textField('uname','角色姓名','','姓名或代号','autocomplete="off" maxlength="96" required')+
+   select('uside','阵营',['友方','敌方','中立'].map(v=>[v,v]),'友方')+optional('uinit','最终先攻','自动',999)+'</div>'+
+  grid(6,...[['uws','武技 WS',35],['ubs','射术 BS',35],['ustrength','力量 S',30],['utough','坚韧 T',30],['uag','敏捷 Ag',30],['uwp','意志 WP',30]].map(([key,label,v])=>num(key,label,v,0,200)))+
+  grid(3,num('umax','承伤上限',10,1),optional('uhp','剩余承伤','满值',999),select('udodge','闪避',[[-1,'未受训'],[0,'受训'],[10,'+10'],[20,'+20']],-1))+
+  grid(3,num('allAP','全身 AP',0),optional('utb','基础 TB','按坚韧',99),optional('udefTB','受击 TB','用基础 TB',198))+
+  grid(2,select('manualMain','主武器',choices,0),select('manualSecond','第二件武器',[[-1,'无'],...choices],25))+
+  '<details><summary>分部位护甲、力量加值与天赋</summary>'+
+   small('各部位留空时使用全身 AP。')+grid(6,...parts.map((part,i)=>optional('ap'+i,part,'同上',999)))+
+   grid(2,optional('usb','力量加值 SB','按力量',99),chk('up','原始护甲'))+
+   textField('uTalents','战斗天赋（逗号分隔）','','如 左右开弓，双武器射击，枪手','maxlength="1600"')+'</details>'+
+  '<div class="line">'+small('加入后可继续管理装备或添加自定义武器。')+'<span class="grow"></span><button type="submit" class="primary">'+ico('check',16)+'加入战斗</button></div></form>')
+ $('manualUnit').oninput=()=>$('feedback')?.remove()
+ $('manualUnit').addEventListener('invalid',e=>{const panel=e.target.closest('details');if(panel)panel.open=true},true)
+ $('uname').focus({preventScroll:true})
+}
+function enlistManual(){act(()=>{
+ const optional=k=>val(k)!==''?number(k):undefined
+ const talents=readManualTalents()
+ const weapons=['manualMain','manualSecond'].map(k=>+val(k)).filter(i=>i>=0).map(i=>{
+  if(i<guns.length)return hand(i)
+  const raw=state.armory[i-guns.length]
+  return {...raw,i:-1,ammo:raw.clip??0}
+ })
+ const u=profileUnit({name:required('uname'),side:val('uside'),init:optional('uinit'),
+  ws:number('uws'),bs:number('ubs'),strength:number('ustrength'),tough:number('utough'),ag:number('uag'),wp:number('uwp'),
+  max:number('umax'),hp:optional('uhp'),dodge:+val('udodge'),tb:optional('utb'),defTB:optional('udefTB'),sb:optional('usb'),
+  ap:parts.map((_,i)=>optional('ap'+i)??number('allAP')),primitive:$('up').checked,talents,weapons})
+ addParticipants([u],u.side==='友方')
+})}
+
+
 const $=id=>document.getElementById(id)
 const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")
 const sign=n=>n>0?'+'+n:String(n),pad=n=>(''+n).padStart(2,'0'),id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2)
@@ -1705,14 +1839,14 @@ const closePop=()=>$('pop').close()
 function saveAs(name,content,format='text/plain'){
  const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(new Blob([content],{type:format+';charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
-const pages={attack:'攻击结算',queue:'先攻与状态',crit:'致命伤害',psy:'灵能检定',fear:'恐惧检定',roll:'骰子与查表',doc:'帝国文书'}
-const englishNames=['ATTACK RESOLUTION','INITIATIVE','CRITICAL EFFECTS','PSYCHIC POWERS','FEAR & SHOCK','ROLL TABLES','DISPATCH']
+const pages={attack:'攻击结算',queue:'先攻与状态',map:'战术地图',crit:'致命伤害',psy:'灵能检定',fear:'恐惧检定',roll:'骰子与查表',doc:'帝国文书'}
+const englishNames=['ATTACK RESOLUTION','INITIATIVE','TACTICAL MAP','CRITICAL EFFECTS','PSYCHIC POWERS','FEAR & SHOCK','ROLL TABLES','DISPATCH']
 const key='inquisition.dh1.v1'
 let page='attack',state={version:1,round:1,units:[],logs:[],nodes:[],links:[],scenes:[],brief:null,doc:null},undos=[]
 function validState(x){
  const int=Number.isSafeInteger,str=s=>typeof s==='string',array=Array.isArray
  return x&&x.version===1&&(x.manualOrder==null||typeof x.manualOrder==='boolean')&&(!('armory' in x)||array(x.armory)&&x.armory.every(validWeapon))&&int(x.round)&&x.round>0&&['units','logs','nodes','links','scenes'].every(k=>array(x[k]))&&
- new Set(x.units.map(u=>u.id)).size===x.units.length&&validGrapples(x.units)&&new Set(x.nodes.map(n=>n.id)).size===x.nodes.length&&
+ new Set(x.units.map(u=>u.id)).size===x.units.length&&validGrapples(x.units)&&validMap(x)&&validReserves(x)&&new Set(x.nodes.map(n=>n.id)).size===x.nodes.length&&
  x.units.every(u=>validProfile(u)&&str(u.side)&&['offAmmo','cover'].every(k=>!(k in u)||(int(u[k])&&u[k]>=0))&&(!('group' in u)||str(u.group))&&(!('mask' in u)||array(u.mask)&&u.mask.length===6&&u.mask.every(b=>typeof b==='boolean'))&&u.max>0&&u.max<=999&&u.tie>0&&u.tie<10000&&u.tb>=0&&u.tb<=99&&str(u.name)&&str(u.id)&&[u.hp,u.max,u.crit,u.init,u.ag,u.tie,u.tb,u.ammo].every(int)&&u.hp>=0&&u.hp<=u.max&&u.crit>=0&&!(u.hp&&u.crit)&&array(u.ap)&&u.ap.length===6&&u.ap.every(a=>int(a)&&a>=0)&&array(u.effects)&&u.effects.every(e=>str(e.name)&&int(e.time)&&(e.levels==null||int(e.levels)&&e.levels>0)))&&
  x.logs.every(l=>str(l.time)&&str(l.title)&&str(l.body))&&x.nodes.every(n=>str(n.name)&&str(n.id)&&str(n.note)&&str(n.kind))&&x.links.every(l=>str(l.a)&&str(l.b)&&str(l.label)&&l.a!==l.b&&[l.a,l.b].every(v=>x.nodes.some(n=>n.id===v)))&&
  x.scenes.every(s=>str(s.name)&&str(s.body)&&s.body.trim())&&(!x.brief||(array(x.brief)&&x.brief.length===7&&x.brief.every(str)))&&(!x.doc||[x.doc.title,x.doc.body,x.doc.ref,x.doc.seal,x.doc.sender].every(str))
@@ -1736,14 +1870,14 @@ function historyView(){
  (state.logs.map((l,i)=>'<article>'+line('<b>'+esc(l.title)+'</b>',small(esc(l.time)),btn('复制','copy(state.logs['+i+'].body)','copy','mini'))+'<div class="pre">'+esc(l.body)+'</div></article>').join('')||small('尚无记录。攻击结算后可选择记入战报。')))
 }
 function exportLog(){saveAs('审判庭记录.txt',state.logs.map(l=>l.time+' '+l.title+'\n'+l.body).join('\n\n'))}
-function storageView(){modal('本机存档',small('保存角色与装备、先攻、状态、记录、随机表和文书。当前未结算的操作不会保存。旧版案件和关系板数据留在备份内。请在更换浏览器、移动网页或清理缓存前导出 JSON。存档含 GM 私密资料。')+line(btn('导出存档','saveAs(\'审判庭存档.json\',JSON.stringify(state),\'application/json\')','save','primary'),btn('导入 JSON',"$('file').click()")))}
+function storageView(){modal('本机存档',small('保存角色与装备、先攻、增援、地图、状态、记录、随机表和文书。当前未结算的操作不会保存。旧版案件和关系板数据留在备份内。请在更换浏览器、移动网页或清理缓存前导出 JSON。存档含 GM 私密资料。')+line(btn('导出存档','saveAs(\'审判庭存档.json\',JSON.stringify(state),\'application/json\')','save','primary'),btn('导入 JSON',"$('file').click()")))}
 $('file').onchange=async e=>{
  const file=e.target.files[0];e.target.value='';if(!file)return
  try{
   if(file.size>5e6)throw Error()
   const x=JSON.parse(await file.text());if(!validState(x))throw Error()
   if(!confirm('导入后将替换当前存档，可在本次会话撤销。继续？'))return
-  checkpoint();clearDiceHistory();state=x;locked=false;quick={};advanced=false;f=newFight();save();resetLink();closePop();render();notify('存档已载入')
+  checkpoint();clearDiceHistory();closeMapScreen();mapDraft=null;state=x;locked=false;quick={};advanced=false;f=newFight();save();resetLink();closePop();render();notify('存档已载入')
  }catch{notify('无法导入，请检查 JSON 格式、版本和大小（≤5 MB）。')}
 }
 function coreLink(n){
@@ -1751,8 +1885,11 @@ function coreLink(n){
 }
 function rulesView(){
  modal('规则依据 · Dark Heresy 1e',`<p>战斗判定以英文《Dark Heresy Rulebook》第一版及《Errata v3.0》为准。对手库另收录一版《Creatures Anathema》的生物数据，条目列明出处。下列页码为印刷页，当前英文核心书 PDF 页序多 1。汉化措辞取自本地 CHM v6.4，表项可展开核对英文。未混用二版、Genesys 或其他系统规则。</p>
- <p><a href="PDF原文/Dark Heresy Rulebook.pdf#page=188" target="_blank" rel="noopener">打开英文核心书</a>　<a href="PDF原文/Errata-v3.0.pdf#page=2" target="_blank" rel="noopener">打开勘误</a></p><h3>快速战斗</h3><p>导入「角色与能力」版式的 Excel 角色或战斗数据 JSON。选角色、武器、攻击方式和目标，点「掷骰攻击」。可直接确认，或带着骰点转入详细判定。已保存的角色下次打开仍在先攻表。单独导出角色可用「管理装备」。</p>
+ <p><a href="PDF原文/Dark Heresy Rulebook.pdf#page=188" target="_blank" rel="noopener">打开英文核心书</a>　<a href="PDF原文/Errata-v3.0.pdf#page=2" target="_blank" rel="noopener">打开勘误</a></p><h3>快速战斗</h3><p>点「手动添加角色」可以填姓名直接加入，其他值为可编辑的示例。也可导入「角色与能力」版式的 Excel 角色或战斗数据 JSON。选角色、武器、攻击方式和目标，点「掷骰攻击」。可直接确认，或带着骰点转入详细判定。已保存的角色下次打开仍在先攻表。单独导出角色可用「管理装备」。</p>
+ <p>全自动和半自动射击都需完整动作，普通单发需半动作（核心书 p.189–192、勘误 p.11）。</p>
  <p>选定目标后可直接填掩体 AP，选择遮挡部位。实际距离留空按手选射距，填入米数会自动更新射距。可预先勾选「确认正义之怒」，也可在伤害出现天然 10 后直接补判，沿用刚才的攻击、反应与伤害骰。</p>
+ <p>六部位预览显示原护甲 AP 和首击减伤，绿色标出有掩体的部位。悬停可看穿甲后的各项数值。连射逐发结算，掩体可能损耗。</p>
+ <p>「战术地图」用名单选人，点空格放置，再点另一枚棋子指定目标。可带入直线距离，视线、地形和掩体由 GM 判定。公示地图每次只更新一张玩家图。先攻表可预约未来轮次的增援，新遭遇会清空地图和预约。</p>
  <p>手填「受击 TB」只影响本次减伤。「记住」可保存这个数值，填回基础值再记住即可恢复默认。「目标资料」可查对手能力、出处和例外条件。</p>
  <p>在「调整顺序」中移动单位，可保留实际先攻值和已行动标记。「下一位」始终结束先攻表中正在行动的角色的回合。删除单位后可撤销。</p>
  <p>擒抱按核心书 p.190、197–199 处理。命中后以敏捷反应抵抗。进入擒抱的双方都不能闪避或招架，外人近战 +20，射入混战 −20。争夺控制或挣脱需力量对抗。控制方获胜造成徒手伤害及一级虚弱，部位由 GM 确定。普通徒手攻击另见勘误 p.11。</p>
@@ -1779,15 +1916,15 @@ function rulesView(){
  <p>文书采用固定版式，正文可直接导出 PNG。计时与轮次推进属于桌面管理约定。</p>`)
 }
 function closeNav(){document.body.classList.remove('open')}
-function go(k){page=k;closeNav();render();window.scrollTo(0,0)}
+function go(k){const restore=mapTravel(k);page=k;closeNav();render();restore?.();window.scrollTo(0,0)}
 function render(){
- const index=Object.keys(pages).indexOf(page),category=index<5?'战斗终端':'GM 工具'
- $('rail').innerHTML='<div class="brand"><div class="vex">'+crest+'</div>'+'<div>审判庭数据板<small>DARK HERESY · 1E</small></div></div><nav>'+Object.entries(pages).map(([k,v],i)=>(i===0?'<h4>战斗终端</h4>':i===5?'<h4>GM 工具</h4>':'')+btn(v,"go('"+k+"')",k,k===page?'active':'')).join('')+'</nav><footer>'+btn('规则依据','rulesView()','book')+btn('本机存档','storageView()','save')+'<small>DH 1E　 /　 ERRATA 3.0</small></footer>'
+ const index=Object.keys(pages).indexOf(page),category=index<6?'战斗终端':'GM 工具'
+ $('rail').innerHTML='<div class="brand"><div class="vex">'+crest+'</div>'+'<div>审判庭数据板<small>DARK HERESY · 1E</small></div></div><nav>'+Object.entries(pages).map(([k,v],i)=>(i===0?'<h4>战斗终端</h4>':i===6?'<h4>GM 工具</h4>':'')+btn(v,"go('"+k+"')",k,k===page?'active':'')).join('')+'</nav><footer>'+btn('规则依据','rulesView()','book')+btn('本机存档','storageView()','save')+'<small>DH 1E　 /　 ERRATA 3.0</small></footer>'
  $('menu').innerHTML=ico('menu')
  $('trail').innerHTML=category+'　<span> / </span>　<b>'+pages[page]+'</b>'
  $('ops').innerHTML=diceSwitch()+btn('撤销','undo()','undo')+btn('记录','historyView()','log')
  $('app').innerHTML='<div class="heading">'+hiveSky()+'<div><small>0'+(index+1)+'　 /　 '+englishNames[index]+'</small><h1>'+pages[page]+'</h1></div><div class="line" id="actions"></div></div><div id="view"></div>'
- ;({attack:showAttack,queue:showQueue,crit:showCrit,psy:showPsy,fear:showFear,roll:showRoll,doc:showDoc})[page]()
+ ;({attack:showAttack,queue:showQueue,map:showMap,crit:showCrit,psy:showPsy,fear:showFear,roll:showRoll,doc:showDoc})[page]()
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav()})
 
@@ -1994,7 +2131,7 @@ function tacticsUI(){
  (f.h.every(w=>!closeHand(w))&&f.h[0].target!==f.h[1].target?n('gap','两首要目标相距 m',0,9999,'step="any"'):'')+
  small('完整动作。混持需两项双武器天赋才算受训。与近战武器同目标的手枪按交战中处理。'):pair?small('声明已具备对应天赋与前置。完整动作，同一目标，一次检定。两击分别过甲，合计后只扣一次 TB。')+
  sel('combine','合击致命伤害类型（GM 裁定）',['主手属性','副手属性']):'')+
- line(ch('byDistance','按各目标米数算射距'),ch('pool','掩体与身甲合用一次 Pen'),ch('riders','结算附加检定'))+(f.riders?small('在各目标的「附加检定」核对 T、WP、Ag。压制、电击、剧毒与燃烧弹可在攻击后统一掷骰。')+line(ch('effects','确认时把新增状态写入先攻表')):''),'queue')
+ detailRangeLink()+line(ch('byDistance','按各目标米数算射距'),ch('pool','掩体与身甲合用一次 Pen'),ch('riders','结算附加检定'))+(f.riders?small('在各目标的「附加检定」核对 T、WP、Ag。压制、电击、剧毒与燃烧弹可在攻击后统一掷骰。')+line(ch('effects','确认时把新增状态写入先攻表')):''),'queue')
 }
 function extrasUI(){
  const {sel,n,checks,txt}=fields(f,'scene-')
@@ -2331,17 +2468,55 @@ const activeUnit=()=>state.units.find(u=>!u.out&&!u.acted)
 function updateQueue(fn){checkpoint();fn();save();resetLink();if(page==='attack')showTable();else showQueue()}
 function showQueue(){
  const u=activeUnit()
- $('actions').innerHTML=(state.units.length?btn('调整顺序','showOrder()','queue'):'')+btn('添加单位','editUnit(-1)','plus','primary')
+ $('actions').innerHTML=(state.units.length?btn('调整顺序','showOrder()','queue'):'')+btn('预约增援','showNpc(true)','plus')+btn('添加单位','editUnit(-1)','plus','primary')
  $('view').innerHTML=block('第 '+state.round+' 轮',
  line('<h3>'+(u?'行动中　'+esc(u.name):'等待可行动单位')+'</h3>',btn('结束当前回合','updateQueue(advanceTurn)','arrow','primary'),btn('结束本轮','finishRound()'))+
  (u?turnSummary(u)+small(esc(turnTags(u).join(' · ')))+u.effects.map(e=>warn(esc(effectName(e))+'　'+esc(Object.hasOwn(statusTips,e.name)?statusTips[e.name]:'请核对状态效果。'))).join(''):'')+
- small((state.manualOrder?'手动顺序 · 新增单位排在末尾。点「调整顺序」可恢复按先攻值排序。':'先攻 = 1d10 + 敏捷加值，同值比敏捷，再比附加骰。')+'轮末恢复反应，限时状态减 1（含本轮）。跳过行动由 GM 确认。'), 'queue',btn('新遭遇','clearQueue()','','mini'))+
+ small((state.manualOrder?'手动顺序 · 新增单位排在末尾。点「调整顺序」可恢复按先攻值排序。':'先攻 = 1d10 + 敏捷加值，同值比敏捷，再比附加骰。')+'轮末恢复反应，限时状态减 1（含本轮）。跳过行动由 GM 确认。')+reservePanel(), 'queue',btn('新遭遇','clearQueue()','','mini'))+
  (state.units.length?state.units.map((v,i)=>{
  const actions=line(v.out?'':btn(v.grapple?'处理擒抱':'发起攻击','chooseAttacker('+i+')','attack','mini'),btn('装备','equipment('+i+')','','mini'),v.out?'':btn('作为目标','openTarget('+i+')','attack','mini'),btn('调整','editUnit('+i+')','','mini'),btn('状态','addStatus('+i+')','','mini'),btn(v.reactUsed?'反应已用':'反应可用','flip('+i+',0)','',v.reactUsed?'mini dim':'mini'),btn(v.out?'返回':'退场','flip('+i+',1)','','mini'))
  return '<section class="unit '+(u===v?'current':'')+(v.out||v.acted?' dim':'')+'">'+line('<strong class="index">'+v.init+'</strong><div class="grow"><h3>'+esc(v.name)+'</h3>'+small(esc(v.side)+'　Ag '+v.ag+'　同分顺位值 '+v.tie+(v.out?'　已退场':v.acted?'　已行动':''))+'</div>','<b>承伤 '+v.hp+' / '+v.max+'</b><span class="bad">致命 '+v.crit+'</span><span>弹药 '+(v.weapons?v.weapons.filter(w=>!closeHand(w)).map(w=>esc(w.weapon)+' '+w.ammo).join(' / ')||'—':v.ammo+' / '+(v.offAmmo??0))+(v.cover?'　掩体 '+v.cover:'')+'</span>')+
  '<div class="meter"><div style="width:'+Math.round(100*v.hp/v.max)+'%"></div></div>'+
  grappleBadge(v)+(v.effects.length?line(...v.effects.map((e,j)=>btn(esc(effectName(e))+' '+(e.time?e.time+'轮':'持续')+' ×','removeStatus('+i+','+j+')','','mini status'))):'')+actions+'</section>'
  }).join(''):block('还没有参战单位',small('添加一个或一组同类单位，也可以先加载三名示例。')+line(btn('添加单位','editUnit(-1)','plus'),btn('加载示例','examples()'))))
+}
+function reservePanel(){
+ const plans=state.reserves
+ if(!plans?.length)return ''
+ return '<details class="reservePanel" open><summary>待命增援 · '+plans.reduce((n,g)=>n+g.count,0)+' 名</summary><div>'+
+  plans.map((g,i)=>'<div class="reserveRow">'+
+   '<strong>第 '+g.round+' 轮</strong><div><b>'+esc(g.name)+' × '+g.count+'</b>'+
+   small(esc(g.side)+(g.template===g.name?'':' · '+esc(g.template))+(g.count>1&&g.together?' · 同组共用先攻':''))+'</div>'+
+   btn('提前进场','updateQueue(()=>deployReserves('+i+'))','','mini')+btn('取消预约','cancelReserve('+i+')','','mini')+
+   '</div>').join('')+'</div></details>'
+}
+function cancelReserve(i){
+ const plan=state.reserves[i]
+ updateQueue(()=>{
+  state.reserves.splice(i,1)
+  if(!state.reserves.length)delete state.reserves
+ })
+ notify('已取消 '+plan.name+' × '+plan.count+' 的预约 · 可撤销')
+}
+function joinQueue(list,select=true){
+ const before=activeUnit()
+ state.units.push(...list)
+ sortUnits()
+ if(select&&before!==activeUnit())enterCurrentTurn()
+}
+function deployReserves(index){
+ if(!state.reserves?.length)return
+ const plans=state.reserves.filter((g,i)=>index==null?g.round<=state.round:i===index)
+ if(!plans.length)return
+ const list=makeNpcParty(plans)
+ state.reserves=state.reserves.filter(g=>!plans.includes(g))
+ if(!state.reserves.length)delete state.reserves
+ // Round advancement selects the next actor once, after all arrivals.
+ joinQueue(list,index!=null)
+ const summary='第 '+state.round+' 轮 · '+list.length+' 名增援'+(index==null?'':'提前')+'进场'
+ log('增援 · '+summary,list.map(u=>u.side+' · '+u.name+'　先攻 '+u.init).join('\n'))
+ // End-of-turn actions may close a roll dialog or open a result dialog in the same event.
+ queueMicrotask(()=>notify(summary))
 }
 function baseUnit(){return {id:id(),name:'',side:'敌方',init:8,ag:32,tie:diceRoll(),max:10,hp:10,tb:3,ap:[2,2,2,4,2,2],crit:0,ammo:30,offAmmo:18,primitive:false,effects:[],out:false,reactUsed:false,acted:false}}
 function sortUnits(){
@@ -2462,7 +2637,7 @@ function openInitiativeRoll(){
    state.manualOrder=false
    rankByInitiative(units)
    state.units.sort(initiative)
-   if(activeUnit()?.id!==before)chooseActor(activeUnit()?.id)
+   if(activeUnit()?.id!==before)enterCurrentTurn()
    closePop()
   })
   const summary=units.length+' 名单位 · '+(activeUnit()?'行动中 '+activeUnit().name+' · 先攻 '+activeUnit().init:'本轮均已行动')
@@ -2479,12 +2654,13 @@ function editUnit(i){
  modal(i<0?'添加参战单位':'调整单位',grid(2,textField('uname','名称',u.name,'如 邪教徒'),select('uside','阵营',['敌方','友方','中立'].map(v=>[v,v]),u.side))+
  grid(3,num('uag','敏捷 Ag',u.ag,0,200),textField('uinit','最终先攻',i<0?'':u.init,'留空自动','type="number" min="0" max="999"'),i<0?num('count','数量',1,1,30):num('ut','同分顺位值',u.tie,1,999),
  num('umax','承伤上限',u.max,1),num('uhp','剩余承伤',u.hp),num('uc','累计致命',u.crit),num('utb','基础 TB',u.tb,0,99),textField('udefTB','受击 TB',u.defTB??'','默认用基础 TB','type="number" min="0" max="198"'),u.weapons?'':num('uammo','主手弹药',u.ammo,0,9999),u.weapons?'':num('uoff','副手弹药',u.offAmmo??0,0,9999))+
- unitExtraFields(u)+armourFields(u)+small('受击 TB 只用于抵扣伤害，留空沿用基础 TB。'+(state.manualOrder?'先攻表正按手动顺序排列，修改先攻值不会移位。':''))+line(chk('up','原始护甲',u.primitive),i<0?chk('group','同组共用先攻'):chk('acted','已行动',u.acted))+
+ unitExtraFields(u)+armourFields(u)+(i<0?'':combatTalentField(u))+small('受击 TB 只用于抵扣伤害，留空沿用基础 TB。'+(state.manualOrder?'先攻表正按手动顺序排列，修改先攻值不会移位。':''))+line(chk('up','原始护甲',u.primitive),i<0?chk('group','同组共用先攻'):chk('acted','已行动',u.acted))+
  line(btn('保存','saveUnit('+i+')','check','primary'),i>=0?btn('移除','removeUnit('+i+')'):''))
  if(i<0)$('umax').oninput=()=>$('uhp').value=$('umax').value
 }
 function saveUnit(i){act(()=>{
  const u={...(state.units[i]||baseUnit()),name:required('uname'),side:val('uside'),ag:number('uag'),max:number('umax'),hp:number('uhp'),crit:number('uc'),ws:number('uws'),bs:number('ubs'),sb:number('usb'),wp:number('uwp'),tough:number('utough'),dodge:+val('udodge'),ammo:$('uammo')?number('uammo'):state.units[i].ammo,offAmmo:$('uoff')?number('uoff'):state.units[i].offAmmo,tb:number('utb'),defTB:val('udefTB')?number('udefTB'):undefined,size:+val('usize'),strength:val('ustrength')?number('ustrength'):undefined,ap:parts.map((_,j)=>number('ap'+j)),primitive:$('up').checked}
+ if(i>=0&&val('uTalents')!==$('uTalents').defaultValue.trim())u.talents=readManualTalents()
  if(u.max<u.hp||u.hp&&u.crit)throw Error('剩余承伤不能超过上限，且有致命伤害时应为 0。')
  const roll=()=>val('uinit')?number('uinit'):diceRoll()+(u.initBonus??Math.floor(u.ag/10))
  u.init=roll()
@@ -2511,11 +2687,12 @@ function changePresence(i,remove){
  const u=state.units[i],old=activeUnit()
  if(remove||!u.out){
   unlinkGrapple(u)
+  if(state.battleMap)state.battleMap.tokens=state.battleMap.tokens.filter(p=>p.id!==u.id)
   for(const v of state.units)if(v.feintTarget===u.id)delete v.feintTarget
  }
  if(remove)state.units.splice(i,1)
  else u.out=!u.out
- if(!state.units.length){state.round=1;delete state.manualOrder}
+ if(!state.units.length){if(!state.reserves?.length)state.round=1;delete state.manualOrder}
  if(!state.units.some(v=>!v.out)){quick={};return}
  // 仅剩已行动单位时结算轮末。还有可行动单位时不消耗其回合。
  if(!activeUnit())return advanceTurn()
@@ -2527,14 +2704,18 @@ function changePresence(i,remove){
  }
 }
 function clearQueue(){
+ const extra=state.reserves?.length||state.battleMap?'新遭遇会清空地图和待命增援。':''
  if(state.units.some(u=>u.side==='友方'&&u.weapons)){
-  modal('开始新遭遇',small('保留友方会重新掷先攻，保留他们的装备、余弹、伤势和状态。清空全部会移除所有参战单位。两种方式都保留战报。')+
+  modal('开始新遭遇',small('保留友方会重新掷先攻，保留他们的装备、余弹、伤势和状态。清空全部会移除所有参战单位。两种方式都保留战报。'+extra)+
   line(btn('保留友方','startEncounter(true)','queue','primary'),btn('清空全部','startEncounter(false)'),btn('取消','closePop()')))
- }else if(confirm('清空先攻和状态，开始新遭遇？'))startEncounter(false)
+ }else if(confirm(extra+'清空先攻和状态，开始新遭遇？'))startEncounter(false)
 }
 function startEncounter(keep){updateQueue(()=>{
  closePop()
  delete state.manualOrder
+ delete state.reserves
+ closeMapScreen()
+ delete state.battleMap
  state.units=keep?state.units.filter(u=>u.side==='友方'):[]
  state.round=1
  for(const u of state.units){
@@ -2548,7 +2729,10 @@ function startEncounter(keep){updateQueue(()=>{
 function advanceTurn(){
  const round=state.round
  nextTurn(state)
- if(state.round!==round)for(const unit of state.units)delete unit.actions
+ if(state.round!==round){
+  for(const unit of state.units)delete unit.actions
+  deployReserves()
+ }
  enterCurrentTurn()
 }
 function enterCurrentTurn(){
@@ -2712,7 +2896,7 @@ function chooseAttacker(i){
  if(page!=='attack')go('attack');else showTable()
 }
 function setQuickTarget(target){
- Object.assign(quick,{target,tb:null,def:0,cover:null,mask:null,distance:''})
+ Object.assign(quick,{target,mapRange:false,tb:null,def:0,cover:null,mask:null,distance:''})
 }
 function chooseVictim(i){
  if(quick.target===state.units[i].id)return
@@ -2756,8 +2940,8 @@ function squadCard(u,target=false){
 }
 function tableIntro(){
  return '<section class="arrival"><div class="orderSigil">'+crest+'</div><small>INQUISITIO　 /　 MUSTER</small><h2>组建本次遭遇</h2>'+
- '<p>导入角色卡，添加对手，就能从角色的武器中选择攻击。</p>'+
- line(btn('导入角色','openSheets()','plus','primary'),btn('快速添加对手','showNpc()','queue'))+
+ '<p>导入或手动添加角色，再添加对手，选择武器发起攻击。</p>'+
+ line(btn('导入角色','openSheets()','plus','primary'),manualEntry(),btn('快速添加对手','showNpc()','queue'))+
  small('支持本地「角色与能力」版式 .xlsx 和战斗角色 .json，可多选。')+
  '<div class="trial">'+btn('试用示例战斗','demoParty()','roll')+'<span>一名侍僧与两名邪教徒</span></div></section>'
 }
@@ -2766,10 +2950,10 @@ function showTable(){
  advanced=false;pendingStrike=null;receipt='';result=null
  const host=$('view'),list=quickActors()
  host.oninput=host.onchange=null;host.removeEventListener('change',refreshRates)
- $('actions').innerHTML=(list.length?btn('导入角色','openSheets()','plus','primary')+btn('添加对手','showNpc()','queue'):'')+btn('详细判定','openDetail()','attack')
+ $('actions').innerHTML=(list.length?btn('导入角色','openSheets()','plus','primary')+manualEntry()+btn('添加对手','showNpc()','queue'):'')+btn('详细判定','openDetail()','attack')
  const entry='<input hidden id="sheets" multiple type="file" accept=".xlsx,.json" onchange="importSquad(Array.from(this.files));this.value=\'\'">'
  if(!list.length){
-  host.innerHTML=entry+tableIntro()+(state.units.length?line(btn('查看退场单位',"go('queue')",'queue')):'')
+  host.innerHTML=entry+tableIntro()+(state.reserves?.length?line(btn('查看待命增援',"go('queue')",'queue')):'')+(state.units.length?line(btn('查看退场单位',"go('queue')",'queue')):'')
   return
  }
  if(!list.some(u=>u.id===quick.actor))chooseActor(activeUnit()?.id||list[0].id)
@@ -2778,6 +2962,7 @@ function showTable(){
  if(u.grapple)quick.target=u.grapple.other
  const opponents=list.filter(v=>v!==u&&(!u.grapple||v.id===u.grapple.other)).sort((a,b)=>Number(a.side===u.side)-Number(b.side===u.side))
  if(!opponents.some(t=>t.id===quick.target))setQuickTarget('')
+ syncMapRange()
  const w=issuedHand(u,quick.slot),m=closeHand(w)
  const actions=firingModes(w,{flow:0}).filter(v=>v!==7)
  if(!actions.includes(quick.mode))quick.mode=actions[0]
@@ -2794,14 +2979,15 @@ function showTable(){
  btn('自定义武器','customWeapon('+i+')','plus','mini')+btn('管理属性','editUnit('+i+')','','mini')+btn('管理装备','equipment('+i+')','','mini')+'</span></h2>'+
  (u.grapple?grapplePanel(u):'<div class="gearDeck">'+kit.map((v,j)=>'<button class="weaponCard" aria-pressed="'+(j===quick.slot)+'" onclick="tableWeapon('+j+')"><span class="weaponGlyph">'+gearIcon(v)+'</span><span class="grow"><strong>'+esc(v.weapon)+(v.jammed?' · 故障':'')+'</strong>'+small(weaponCaption(v,u))+'</span>'+
  (closeHand(v)?'':'<span class="rounds">'+v.ammo+'<small>'+(v.clip?'/ '+v.clip:'发')+'</small></span>')+'</button>').join('')+'</div>'+
- '<div class="line chooseMode"><b>攻击方式</b>'+actions.map(k=>'<button aria-pressed="'+(quick.mode===k)+'" onclick="setAction('+k+')">'+modes[k]+(k===1?' '+w.semi+' 发':k===2?' '+w.full+' 发':'')+'</button>').join('')+'</div>'+
+ '<div class="line chooseMode"><b>攻击方式</b>'+actions.map(k=>'<button aria-pressed="'+(quick.mode===k)+'" onclick="setAction('+k+')">'+modes[k]+(k===1?' '+w.semi+' 发':k===2?' '+w.full+' 发':'')+'</button>').join('')+'<span class="modeCost">'+costName(attackActions(u,prepareQuick()).at(-1).cost)+'</span></div>'+
  '<div class="substance">'+small((u.role?esc(u.role)+'　':'')+(m?'WS '+w.skill+' · SB '+w.sb:'BS '+w.skill)+(w.note?'　'+esc(w.note):''))+
  (!m&&w.clip&&w.ammo<w.clip&&!w.jammed?'<button type="button" class="mini" title="GM 直接补满，不扣动作" onclick="refillWeapon()">装填至 '+w.clip+' 发</button>':'')+'</div>'+turnBar(u,w))+'</section>'
  const victimBlock='<section class="choice focusCard"><h2 class="targetTitle"><em>3</em> '+(u.grapple?'擒抱对象':'选择目标')+'<span class="grow"></span>'+(t?defenseControls(t):'')+'</h2>'+
  (opponents.length?'<div class="targetDeck">'+opponents.map(v=>squadCard(v,true)).join('')+'</div>':
  line(btn('快速添加对手','showNpc()','plus','primary'),btn('再导入角色','openSheets()')))+
  (u.grapple?(t?line(btn('目标资料','targetDetails()','book','mini'),btn('删除目标','removeUnit('+state.units.indexOf(t)+')','','mini removeCombatant')):''):(t?quickOptions(u,t,w):small('请先选择一个目标。')))+'</section>'
- const extra=state.logs[0]?.title?.startsWith('攻击')?'<details class="lastRound"><summary>上次战报 · '+esc(state.logs[0].title)+'</summary><div class="pre">'+esc(state.logs[0].body)+'</div></details>':''
+ const last=state.logs.find(l=>!l.title.startsWith('增援 · '))
+ const extra=last?.title?.startsWith('攻击')?'<details class="lastRound"><summary>上次战报 · '+esc(last.title)+'</summary><div class="pre">'+esc(last.body)+'</div></details>':''
  host.innerHTML=entry+'<div class="battleTable">'+side+'<div class="commands">'+gear+victimBlock+extra+'</div></div>'
  if(t&&!u.grapple)tableOdds()
  revealCards()
@@ -2844,10 +3030,10 @@ function quickOptions(u,t,w){
  if(t.grapple)quick.def=0
  const def=t.grapple?'<label>目标反应<select id="qDef" disabled><option value="0">擒抱中 · 无法反应</option></select></label>':select('qDef','目标反应',defs,quick.def,"quickField('def',+this.value)")
  const extra=num('qMod','GM 修正',quick.extra,-999,999,'oninput="quickField(\'extra\',+this.value)"')
- const distance=melee?'':textField('qMetres','实际距离 m',quick.distance,'留空按射距','type="number" inputmode="decimal" min="0" max="99999" step="any" oninput="quickField(\'distance\',this.value)"')
+ const distance=melee?'':textField('qMetres','实际距离 m',quick.distance,'留空按射距','type="number" inputmode="decimal" min="0" max="99999" step="any" oninput="quick.mapRange=false;quickField(\'distance\',this.value)"')
  const fury='<div class="furyOption">'+chk('qFury','确认正义之怒',quick.fury,"quickField('fury',this.checked)")+'</div>'
- return '<div class="qChoices">'+(melee?'':range+distance)+aim+extra+def+(melee?'':quickCoverFields(t))+fury+'</div>'+
- '<div class="targetInfo">'+btn('更多修正、双持与多目标','openDetail()','','mini moreCombat')+btn('目标资料','targetDetails()','book','mini')+btn('删除目标','removeUnit('+state.units.indexOf(t)+')','','mini removeCombatant')+'</div>'+
+ return '<div class="qChoices">'+(melee?'':range+distance)+aim+extra+def+(melee?'':quickCoverFields(t))+fury+'</div>'+protectionCard(u,t,w)+
+ '<div class="targetInfo">'+(melee?'':mapRangeButton(u,t))+btn('更多修正、双持与多目标','openDetail()','','mini moreCombat')+btn('目标资料','targetDetails()','book','mini')+btn('删除目标','removeUnit('+state.units.indexOf(t)+')','','mini removeCombatant')+'</div>'+
  quickDiceFields()+'<div id="qNotice"></div><div class="launch"><div id="qOdds"></div><button class="primary" id="qRoll" onclick="quickRoll()">'+ico('roll')+' 掷骰攻击</button></div>'
 }
 function targetDetails(){
@@ -2915,6 +3101,7 @@ function tableOdds(){
  const run=$('qRoll')
  if(!run)return
  run.disabled=true
+ refreshProtection()
  $('qRF').closest('label').hidden=!quick.fury
  $('qCheck').closest('label').hidden=true
  $('qReactDie').closest('label').hidden=!!findUnit(quick.target)?.grapple
@@ -2927,6 +3114,7 @@ function tableOdds(){
   validateQuickFields()
   const x=prepareQuick(),u=findUnit(x.shooter),t=x.ts[0],p=plan(x)[0]
   const a=shoot(x,p,{...x.shots[0],die:'01'})
+  refreshProtection(x,a.w)
   if(x.byDistance&&$('qRange'))$('qRange').value=a.w.range
   $('qOdds').innerHTML='<span>目标值 <strong>'+a.goal+'</strong>　'+(a.melee?'WS':'BS')+' '+a.w.skill+(a.mod?' '+sign(a.mod):'')+'</span>'+
    small((a.ammo?'耗弹 '+a.ammo+'　':'')+esc(t.name)+' · TB '+t.tb+(t.cover&&!a.melee?' · 掩体 '+t.cover+' AP（'+coverLabel(t.mask)+'）':'')+(x.byDistance?' · 距离 '+t.distance+' m':'')+(quick.fury?' · 正义之怒':''))
@@ -3646,7 +3834,8 @@ function resolveGrapple(next){act(()=>{
 
 // Profile pages use printed numbering. These are combat excerpts, not complete character sheets.
 // Core ch. XII + errata v3 pp.2–3, Creatures Anathema (2008) ch. V. Melee bonuses exclude SB.
-const bestiary=(()=>{
+const bestiary=makeBestiary()
+function makeBestiary(){
  const npcs=[]
  for(const [template,name,weapons] of [[0,'邪教徒','自动手枪、匕首'],[1,'卫兵','激光步枪、剑'],[2,'打手','霰弹枪、链锯剑'],[3,'练习靶','徒手']]){
   npcs.push({category:'示例',template,name,en:'',hint:weapons})
@@ -3766,7 +3955,7 @@ const bestiary=(()=>{
   {size:20,initBonus:20,dodge:10,traits:[...tyranids,'超常力量 ×2','狂怒冲锋','狂怒突击','盲斗','战斗大师','异常生理'],
    tips:['采用档案所列巨爪总伤害 1d10+14，按包含粉碎猛击处理。察觉它 −30。变色鳞、触须、肉钩和毒素另判。']})
  return npcs
-})()
+}
 
 
 function foeUnit(entry){
@@ -3774,14 +3963,26 @@ function foeUnit(entry){
  const d=entry.data
  return profileUnit(d)
 }
-function showNpc(){
- modal('快速添加对手','<div class="bestiary">'+
+function showNpc(reserve=false){
+ modal(reserve?'预约增援':'快速添加对手','<div class="bestiary">'+
  '<div id="enemyGroup">'+['全部',...new Set(bestiary.map(v=>v.category))].map((k,i)=>'<button class="mini" aria-pressed="'+(!i)+'" onclick="filterFoes(this)">'+k+'</button>').join('')+'</div>'+
  textField('enemyQuery','搜索','', '输入中文名、英文名或武器','type="search" oninput="filterFoes()"')+
  '<div id="enemyPicker"></div><div id="enemyDetails" aria-live="polite"></div>'+
- grid(2,textField('enemyName','称呼（可选）','','留空使用模板名'),num('enemyCount','数量',1,1,30))+
+ '<div class="enemySetup">'+textField('enemyName','称呼（可选）','','留空使用模板名','maxlength="96"')+
+ num('enemyCount','数量',1,1,30,'oninput="previewNpc()"')+
+ select('enemySide','阵营',['敌方','友方','中立'].map(side=>[side,side]),'敌方')+
+ num('enemyRound','进场轮次',state.round+Number(reserve),state.round,Math.min(Number.MAX_SAFE_INTEGER,state.round+9999),'oninput="previewNpc()"')+'</div>'+
+ '<div id="enemyGrouping" hidden>'+chk('enemyTogether','同组共用先攻')+'</div>'+
+ '<div class="hint" id="enemyPlan" aria-live="polite"></div>'+
  '<button id="enemyGo" class="primary" onclick="spawnNpc()">'+ico('plus',16)+'加入战斗</button></div>')
- filterFoes()
+ filterFoes();previewNpc()
+}
+function previewNpc(){
+ $('feedback')?.remove()
+ const round=+val('enemyRound'),later=round>state.round
+ $('enemyGrouping').hidden=+val('enemyCount')<2
+ $('enemyGo').innerHTML=ico('plus',16)+(later?'确认预约':'加入战斗')
+ $('enemyPlan').textContent='当前第 '+state.round+' 轮 · '+(later?'第 '+round+' 轮开始时进场，可在先攻表取消或提前进场。':'填未来轮次可预约增援。')
 }
 // Include common aliases from the local first-edition Chinese handbook.
 const foeAliases={
@@ -3828,18 +4029,51 @@ function showFoe(){
  u.notes.slice(1).map(v=>small(esc(v))).join('')+small('特殊能力、条件加值和非人形部位须由 GM 核对。')+'</details>':'')+
  small(source)+'</div>'
 }
+// Only keep the plan at booking time. Create individual profiles and roll initiative on arrival (p.188).
+function validReserves(x){
+ if(!('reserves' in x))return true
+ if(!Array.isArray(x.reserves))return false
+ // Local storage is read before the top-level bestiary has been initialized.
+ const names=new Set(makeBestiary().map(entry=>entry.name))
+ return x.reserves.every(g=>g&&names.has(g.template)&&typeof g.name==='string'&&g.name.trim()&&g.name.length<=96&&
+  ['敌方','友方','中立'].includes(g.side)&&Number.isSafeInteger(g.round)&&g.round>x.round&&
+  Number.isInteger(g.count)&&g.count>=1&&g.count<=30&&typeof g.together==='boolean')
+}
+function makeNpcParty(plans){
+ const used=new Set(state.units.map(u=>u.name)),list=[]
+ for(const plan of plans){
+  const entry=bestiary.find(e=>e.name===plan.template),base=plan.name
+  const first=foeUnit(entry)
+  for(let i=0;i<plan.count;i++){
+   const u=i===0?first:plan.together?{...structuredClone(first),id:id(),tie:diceRoll()}:foeUnit(entry)
+   u.side=plan.side
+   u.name=base
+   let j=1
+   if(plan.count>1||used.has(base))while(used.has(u.name=base+' '+j))j++
+   used.add(u.name)
+   list.push(u)
+  }
+ }
+ return list
+}
 function spawnNpc(){act(()=>{
  demand($('enemyType'),'请选择对手模板。')
- const entry=bestiary[+val('enemyType')],n=number('enemyCount'),used=new Set(state.units.map(u=>u.name))
- const list=Array.from({length:n},()=>{
-  const u=foeUnit(entry),base=val('enemyName')||u.name
-  u.name=base
-  let j=1
-  if(n>1||used.has(base))while(used.has(u.name=base+' '+j))j++
-  used.add(u.name)
-  return u
- })
- addParticipants(list)
+ const template=bestiary[+val('enemyType')].name
+ const plan={template,name:val('enemyName')||template,count:number('enemyCount'),side:val('enemySide'),
+  round:val('enemyRound')?number('enemyRound'):state.round,together:$('enemyTogether').checked}
+ if(plan.round>state.round){
+  // Scheduling doesn't touch the current attack or hand-entered rolls.
+  checkpoint()
+  state.reserves=[...(state.reserves||[]),plan].sort((a,b)=>a.round-b.round)
+  save();closePop()
+  if(page==='queue')showQueue()
+  else if(!quickActors().length)showTable()
+  notify('第 '+plan.round+' 轮 · '+plan.name+' × '+plan.count+' 已预约，可在先攻表查看。')
+ }else{
+  const list=makeNpcParty([plan])
+  if(page==='queue')updateQueue(()=>{joinQueue(list);closePop()})
+  else addParticipants(list)
+ }
 })}
 
 
@@ -4223,6 +4457,495 @@ function previewQuickDice(x,p){
   }
   return true
  }catch(e){box.className='bad';box.textContent=e.message;return false}
+}
+
+
+// Quick combat only. Each location is a possible first hit on fresh cover.
+function protectionCard(u,t,w){
+ return '<div id="qProtection" role="group" aria-label="'+esc(t.name)+'的部位防护" hidden></div>'
+}
+function refreshProtection(x,w){
+ const strip=$('qProtection')
+ if(!strip)return
+ strip.hidden=!x
+ if(!x){strip.replaceChildren();return}
+ const t=x.ts[0]
+ const rows=parts.map((name,loc)=>{
+  // absorb can wear down cover. Never share this scratch target with another location or the roll.
+  const copy={...t,net:0}
+  const row=absorb(x,[copy],{k:0,w,loc},[1],[])
+  wound(x,copy,row,{},0)
+  const total=row.stop+row.block+row.tb,ap=t.ap[loc]
+  const detail=name+' · 原 AP '+ap+' → 修正 AP '+row.armour+' · Pen '+w.pen+
+   '　护甲 '+row.block+' + 掩体 '+row.stop+' + TB '+row.tb+' = 首击减伤 '+total+
+   (row.cover?'。后续命中按剩余掩体重算。':'')
+  return '<div role="img" aria-label="'+detail+'" title="'+detail+'" class="guardPart'+(row.cover?' guardedZone':'')+
+   (ap>99||total>99?' wideGuard':'')+'"><span>'+name+'</span><span>'+ap+' <i>/</i> <b>'+total+'</b></span></div>'
+ })
+ strip.innerHTML='<div class="guardKey"><span>原 AP / <b>首击减伤</b></span><span>Pen '+w.pen+' · TB '+t.tb+'</span></div>'+rows.join('')
+}
+
+// Physical distances are opt-in. The grid and obstacles are GM aids, not additional attack rules.
+function validMap(x){
+ if(!Object.hasOwn(x,'battleMap'))return true
+ const m=x.battleMap,cell=c=>Number.isInteger(c)&&c>=0&&c<160
+ const unique=(list,get)=>new Set(list.map(get)).size===list.length
+ return !!m&&[.5,1,2,3,5,10,20].includes(m.scale)&&['cargo','nave','blank'].includes(m.layout)&&
+ ['tokens','fog','tiles'].every(k=>Array.isArray(m[k])&&m[k].length<=160)&&
+ m.tokens.every(p=>p&&cell(p.c)&&typeof p.id==='string'&&x.units.some(u=>u.id===p.id&&!u.out)&&Number.isInteger(p.n)&&p.n>0&&p.n<=160)&&
+ unique(m.tokens,p=>p.id)&&unique(m.tokens,p=>p.n)&&unique(m.tokens,p=>p.c)&&
+ m.fog.every(cell)&&unique(m.fog,c=>c)&&m.tiles.every(t=>t&&cell(t.c)&&['crate','wall','post'].includes(t.kind))&&unique(m.tiles,t=>t.c)
+}
+function combatMap(){
+ return state.battleMap||{scale:2,layout:'cargo',tokens:[],fog:[],tiles:mapTerrain('cargo')}
+}
+function mapTerrain(layout){
+ const tiles=[],mark=(kind,rows)=>rows.forEach(([x,y])=>tiles.push({kind,c:y*16+x}))
+ if(layout==='cargo'){
+  mark('crate',[[2,1],[3,1],[3,2],[4,7],[4,8],[5,8],[10,2],[10,1],[11,1],[12,7],[12,8],[13,8]])
+  mark('wall',[[5,2],[5,3],[10,6],[10,7],[7,0],[8,0],[7,9],[8,9]])
+ }else if(layout==='nave'){
+  for(const x of [3,6,9,12])mark('post',[[x,2],[x,7]])
+  mark('wall',[[0,2],[0,7],[1,2],[1,7],[13,4],[13,5]])
+ }
+ return tiles
+}
+function mapDistance(a,b,m=combatMap()){
+ return Number((Math.hypot(a%16-b%16,(a>>4)-(b>>4))*m.scale).toFixed(6))
+}
+function mapMetres(a,b){
+ const m=state.battleMap,pa=m?.tokens.find(p=>p.id===a),pb=m?.tokens.find(p=>p.id===b)
+ return pa&&pb?mapDistance(pa.c,pb.c,m):null
+}
+function mapDisplay(d){return Number(d.toFixed(2))+' m'}
+function mapRangeButton(u,t){
+ const d=mapMetres(u.id,t.id)
+ return d==null?'':btn('取地图距离 '+mapDisplay(d),'takeMapRange()','map','mini')
+}
+function takeMapRange(){
+ const d=mapMetres(quick.actor,quick.target)
+ if(d==null||!$('qMetres'))return
+ quick.mapRange=true
+ $('qMetres').value=String(d);quickField('distance',String(d))
+}
+function syncMapRange(){
+ if(!quick.mapRange)return
+ const d=mapMetres(quick.actor,quick.target)
+ quick.distance=d==null?'':String(d)
+ if(d==null)delete quick.mapRange
+}
+function mapPos(c){return String.fromCharCode(65+c%16)+(1+(c>>4))}
+function boardSelection(){
+ const m=combatMap(),a=m.tokens.find(p=>p.id===atlas.actor),b=m.tokens.find(p=>p.id===atlas.target)
+ return {m,a,b}
+}
+let atlas={},mapScreen=null
+function closeMapScreen(){
+ if(mapScreen&&!mapScreen.closed)mapScreen.close()
+ mapScreen=null
+}
+window.addEventListener('pagehide',closeMapScreen)
+function showMap(){
+ const list=quickActors(),first=list.find(u=>u.id===(advanced?f.shooter:quick.actor))||activeUnit()||list[0]
+ const target=advanced?f.ts[f.h[0].target]?.link:quick.target
+ atlas={actor:first?.id,target:list.find(u=>u.id===target&&u!==first)?.id,tool:'move',ruler:[]}
+ $('actions').innerHTML=btn('导出玩家图','shareMap(false)','save')+btn('公示地图','shareMap(true)','map','primary')
+ $('view').innerHTML='<div class="atlasLayout"><section class="mapPaper">'+
+  '<div class="mapBar" id="mapBar"></div><div class="mapFrame"><canvas id="mapBoard" width="2144" height="1376" aria-label="战术棋盘，16 列 10 行。可拖动棋子，或选择单位后点空格。"></canvas></div>'+
+  '<div id="mapHelp" role="status"></div><div id="mapOrders"></div></section><section class="mapRoster" id="mapRoster"></section></div>'
+ bindMapPointer()
+ paintMapUI()
+}
+
+
+function paintMapUI(){
+ const {m,a,b}=boardSelection(),roster=$('mapRoster'),scroll=roster.querySelector('.mapList')?.scrollTop||0
+ const tool=(k,label)=>'<button class="mini" aria-pressed="'+(atlas.tool===k)+'" onclick="changeMapTool(\''+k+'\')">'+label+'</button>'
+ const group=(...items)=>'<span>'+items.join('')+'</span>'
+ const opts=(k,label,values,v,fn)=>'<select aria-label="'+label+'" id="'+k+'" onchange="'+fn+'">'+values.map(([key,title])=>'<option value="'+key+'" '+(key===v?'selected':'')+'>'+title+'</option>').join('')+'</select>'
+ $('mapBar').innerHTML=group(tool('move','移动'),tool('ruler','测距'))+
+  group(tool('crate','货箱'),tool('wall','墙体'),tool('erase','擦除'))+
+  group(tool('fog','遮蔽'),tool('reveal','揭开'))+
+  group(opts('mapLayout','场景',[['cargo','货运甲板'],['nave','礼拜堂'],['blank','空白格网']],m.layout,'mapLayoutChange(this.value)'),
+  opts('mapScale','每格米数',[.5,1,2,3,5,10,20].map(v=>[v,v+' m / 格']),m.scale,'mapEdit(m=>m.scale=+this.value)'))
+ const list=quickActors(),actor=list.find(u=>u.id===atlas.actor),target=list.find(u=>u.id===atlas.target)
+ const cards=list.map(u=>{
+  const i=state.units.indexOf(u),p=m.tokens.find(p=>p.id===u.id),masked=m.fog.includes(p?.c)
+  const tag=p?(masked?'已遮蔽 · ':'')+mapPos(p.c):'待放置'
+  const status=u.effects.map(effectName).concat(turnTags(u))
+  return '<div class="mapRow '+(u===actor?'selected':u===target?'mark':'')+'"><button onclick="mapPick('+i+')" aria-pressed="'+(u===actor)+'" class="mapMember"><span style="color:'+mapColor(u)+'">'+(p?pad(p.n):'＋')+'</span>'+
+   '<span><b>'+esc(u.name)+'</b><span>'+esc(u.side)+' · '+u.hp+'/'+u.max+(u.crit?' · 致命 '+u.crit:'')+' · '+tag+'</span>'+
+   (status.length?'<span class="condition">'+esc(status.join(' · '))+'</span>':'')+'</span></button>'+
+   (p&&u!==actor&&a?'<button class="mini" aria-label="瞄准 '+esc(u.name)+'" title="选为目标" aria-pressed="'+(u===target)+'" onclick="mapAim('+i+')">'+ico('attack',16)+'</button>':'')+'</div>'
+ }).join('')
+ roster.innerHTML='<h2>第 '+state.round+' 轮<span class="grow"></span>'+btn('先攻表',"go('queue')",'queue','mini')+'</h2>'+
+  (list.length?'<div class="mapDeploy">'+btn('一键布阵','deployMap()','plus','mini')+'<span>已放置 '+m.tokens.length+' / '+list.length+'</span></div>'+
+   '<div class="mapList">'+cards+'</div>':small('还没有可用单位。先到攻击页导入角色或添加对手。')+btn('组建遭遇',"go('attack')",'plus','wide'))+
+  (a?line(btn('撤下棋子','withdrawMapToken()','','mini'),btn('取消选中','mapPick(-1)','','mini')):'')+
+  '<div class="mapPrivacy">'+small('遮蔽区内的棋子与地形不公示。玩家图仅标阵营与编号。')+
+  line(btn('遮蔽全图','fillMapFog(true)','','mini'),btn('全部揭开','fillMapFog(false)','','mini'))+'</div>'
+ if(roster.querySelector('.mapList'))roster.querySelector('.mapList').scrollTop=scroll
+ const ad=actor&&a,bd=target&&b
+ let detail=actor?esc(actor.name):'请选择单位'
+ if(ad&&bd)detail+=' <span>→</span> '+esc(target.name)+' <strong>'+mapDisplay(mapDistance(a.c,b.c))+'</strong>'
+ else if(ad)detail+=' <span>· '+mapPos(a.c)+'</span>'
+ const hint=ad?'半移 / 整移 / 冲锋 / 奔跑　'+moveSpeeds(actor).join(' / ')+' m':actor?'点击空格放置棋子，或一键布阵。':'可先布置地形。'
+ $('mapOrders').innerHTML='<div class="grow"><div class="mapPair">'+detail+'</div>'+small(hint)+'</div>'+
+   (ad&&bd?btn(sameMapDetail(a,b)?'带入详细判定':'带入攻击','attackFromMap()','attack','primary')+btn('调换双方','swapMapPair()','','mini'):btn('回到攻击',"go('attack')",'arrow','mini'))
+ mapHint()
+ renderBattleMap($('mapBoard'))
+}
+function mapHint(){
+ const hints={move:'拖动可移动。点名单选人，再点另一枚棋子指定目标。视线与掩体由 GM 判定。',ruler:'点两个格子测直线距离，也可直接拖出测距线。',crate:'点选或框选放置货箱。掩体 AP 与遮挡部位在攻击页指定。',wall:'点选或框选画墙。视线与通行由 GM 判定。',erase:'点选或框选擦除地形，保留棋子与遮蔽。',fog:'点选或框选区域，对玩家隐藏地形和棋子。',reveal:'点选或框选区域，解除遮蔽。'}
+ const r=atlas.ruler,dist=r.length===2?mapPos(r[0])+' → '+mapPos(r[1])+'　'+mapDisplay(mapDistance(...r)):r.length?mapPos(r[0])+'　请选择终点':''
+ $('mapHelp').textContent=dist||hints[atlas.tool]
+}
+function changeMapTool(k){
+ atlas.tool=k;atlas.ruler=[];paintMapUI()
+}
+function mapEdit(fn){
+ const m=structuredClone(combatMap())
+ fn(m)
+ if(JSON.stringify(m)===JSON.stringify(combatMap())){paintMapUI();return}
+ checkpoint();state.battleMap=m;syncMapRange();save();paintMapUI()
+}
+function mapLayoutChange(layout){
+ if(!confirm('替换当前地形？棋子、比例和遮蔽区会保留。'))return paintMapUI()
+ mapEdit(m=>{m.layout=layout;m.tiles=mapTerrain(layout)})
+}
+function fillMapFog(on){mapEdit(m=>m.fog=on?Array.from({length:160},(_,i)=>i):[])}
+function mapPick(i){
+ atlas.actor=state.units[i]?.id;atlas.target=null
+ changeMapTool('move')
+}
+function mapAim(i){
+ const id=state.units[i]?.id
+ atlas.target=atlas.target===id?null:id
+ changeMapTool('move')
+}
+function swapMapPair(){
+ const id=atlas.actor;atlas.actor=atlas.target;atlas.target=id;changeMapTool('move')
+}
+function withdrawMapToken(){
+ atlas.target=null;mapEdit(m=>m.tokens=m.tokens.filter(p=>p.id!==atlas.actor))
+}
+function sameMapDetail(a,b){return advanced&&!receipt&&a.id===f.shooter&&b.id===f.ts[f.h[0].target]?.link}
+function attackFromMap(){
+ const {a,b}=boardSelection()
+ if(!a||!b)return
+ const u=findUnit(a.id)
+ if(u.grapple&&u.grapple.other!==b.id)return notify('正在擒抱，只能选择擒抱对象。')
+ if(sameMapDetail(a,b)){go('attack');useDetailRange();return}
+ if(quick.actor!==a.id)chooseActor(a.id)
+ if(quick.target!==b.id)setQuickTarget(b.id)
+ quick.mapRange=true;syncMapRange()
+ advanced=false;go('attack')
+}
+function placeMapToken(m,id,c){
+ const p=m.tokens.find(v=>v.id===id)
+ if(p){p.c=c;return}
+ let n=1
+ while(m.tokens.some(v=>v.n===n))n++
+ m.tokens.push({id,c,n})
+}
+function deployMap(){
+ const m=combatMap(),available=quickActors().filter(u=>!m.tokens.some(p=>p.id===u.id))
+ if(!available.length)return notify('所有参战单位均已放置。')
+ mapEdit(board=>{
+  const open=Array.from({length:160},(_,c)=>c).filter(c=>!m.tokens.some(p=>p.c===c)&&!m.tiles.some(p=>p.c===c))
+  for(const u of available){
+   if(!open.length){notify('空地已用完，部分单位仍待放置。');break}
+   const x=u.side==='友方'?2:u.side==='敌方'?13:7
+   const score=c=>Math.abs(c%16-x)*5+Math.abs((c>>4)-4)*2+((c>>4)%2)
+   open.sort((c,d)=>score(c)-score(d))
+   placeMapToken(board,u.id,open.shift())
+  }
+ })
+}
+function mapCells(a,b){
+ const area=[]
+ for(let y=Math.min(a>>4,b>>4);y<=Math.max(a>>4,b>>4);y++){
+  for(let x=Math.min(a%16,b%16);x<=Math.max(a%16,b%16);x++)area.push(y*16+x)
+ }
+ return area
+}
+function mapGesture(start,end){
+ const m=combatMap(),tool=atlas.tool
+ if(tool==='ruler'){
+  atlas.ruler=start!==end?[start,end]:atlas.ruler.length===1?[atlas.ruler[0],end]:[start]
+  return paintMapUI()
+ }
+ if(tool!=='move')return mapEdit(board=>{
+  const area=mapCells(start,end)
+  if(tool==='fog'||tool==='reveal'){
+   const fog=new Set(board.fog)
+   for(const c of area)tool==='fog'?fog.add(c):fog.delete(c)
+   board.fog=[...fog]
+  }else{
+   board.tiles=board.tiles.filter(t=>!area.includes(t.c))
+   if(tool!=='erase')for(const c of area)board.tiles.push({c,kind:tool})
+  }
+ })
+ const from=m.tokens.find(p=>p.c===start),to=m.tokens.find(p=>p.c===end)
+ if(to&&start===end){
+  if(!atlas.actor||atlas.actor===to.id||!m.tokens.some(p=>p.id===atlas.actor))return mapPick(state.units.findIndex(u=>u.id===to.id))
+  return mapAim(state.units.findIndex(u=>u.id===to.id))
+ }
+ if(to)return notify('该位置已有棋子。')
+ const id=from?.id||atlas.actor
+ if(!id)return notify('请先在参战名单中点选一个单位。')
+ mapEdit(board=>placeMapToken(board,id,end))
+}
+function bindMapPointer(){
+ const board=$('mapBoard')
+ const cell=e=>{
+  const box=board.getBoundingClientRect(),x=Math.floor(((e.clientX-box.left)*1072/box.width-24)/64),y=Math.floor(((e.clientY-box.top)*688/box.height-24)/64)
+  return x>=0&&x<16&&y>=0&&y<10?16*y+x:null
+ }
+ let drag=null
+ board.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0||cell(e)==null)return
+  board.setPointerCapture(e.pointerId)
+  drag={start:cell(e),end:cell(e)}
+ }
+ board.onpointermove=e=>{
+  if(!e.isPrimary||!drag||cell(e)==null||cell(e)===drag.end)return
+  drag.end=cell(e)
+  renderBattleMap(board,false,drag)
+ }
+ board.onpointerup=e=>{
+  if(!e.isPrimary||!drag)return
+  const start=drag.start,end=cell(e)
+  drag=null
+  if(end==null)return paintMapUI()
+  mapGesture(start,end);renderBattleMap(board)
+ }
+ board.onpointercancel=()=>{drag=null;renderBattleMap(board)}
+}
+
+
+function mapColor(u){return u.side==='友方'?'#92e9cc':u.side==='敌方'?'#ff967a':'#f8d07a'}
+function mapCenter(c){return [56+c%16*64,56+(c>>4)*64]}
+function mapLine(ctx,color,w,...points){
+ ctx.beginPath()
+ for(let i=0;i<points.length;i+=2)ctx.lineTo(points[i],points[i+1])
+ ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke()
+}
+function mapCircle(ctx,x,y,r,fill,stroke,width=1){
+ ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2)
+ if(fill){ctx.fillStyle=fill;ctx.fill()}
+ if(stroke){ctx.lineWidth=width;ctx.strokeStyle=stroke;ctx.stroke()}
+}
+function mapLabel(ctx,text,x,y,size,color){
+ ctx.fillStyle=color;ctx.font='bold '+size+'px Consolas,"Microsoft YaHei",monospace';ctx.fillText(text,x,y)
+}
+function mapTile(ctx,kind){
+ if(kind==='post'){
+  mapCircle(ctx,0,0,29,'#151416','#99795a',2)
+  mapCircle(ctx,0,0,24,'#493a30','#c39d69',3)
+  mapCircle(ctx,0,0,17,'#2a241e','#927955',1.5)
+  for(let i=0;i<8;i++){
+   mapLine(ctx,'#a0855b',2,-3,-17,0,-20,3,-17)
+   ctx.rotate(Math.PI/4)
+  }
+  return
+ }
+ if(kind==='crate'){
+  ctx.fillStyle='#443429';ctx.fillRect(-27,-27,54,54)
+  ctx.fillStyle='#291f1a';ctx.fillRect(-20,-20,40,40)
+  for(let i=0;i<4;i++){
+   mapLine(ctx,'#8a6a45',6,-19,-19,0,0)
+   mapLine(ctx,'#b5955f',1,-19,-20,1,0)
+   mapLine(ctx,'#a58857',2,-26,-26,26,-26)
+   mapLine(ctx,'#85694b',3,-20,-20,20,-20)
+   mapCircle(ctx,-23,-23,1.5,'#dfb569')
+   ctx.rotate(Math.PI/2)
+  }
+  ctx.fillRect(-8,-8,16,16)
+  mapLine(ctx,'#d29c58',2,-5,-3,5,-3,-5,3,5,3)
+ }else{
+  ctx.fillStyle='#141919';ctx.fillRect(-30,-30,60,60)
+  ctx.fillStyle='#454947';ctx.fillRect(-30,-20,60,40)
+  for(let i=0;i<2;i++){
+   for(let k=-25;k<25;k+=12)mapLine(ctx,'#bf9656',6,k,-22,k+6,-29)
+   mapLine(ctx,'#92978a',2,-29,-18,29,-18)
+   mapLine(ctx,'#212524',3,-19,-12,-19,12)
+   mapCircle(ctx,-24,-12,2,'#a5a084')
+   ctx.rotate(Math.PI)
+  }
+  ctx.fillStyle='#2d3332';ctx.fillRect(-14,-14,28,28)
+  for(let k=-9;k<10;k+=6)mapLine(ctx,'#606661',2,-11,k,11,k)
+ }
+}
+function mapFloor(ctx,m){
+ ctx.fillStyle='#0e1414';ctx.fillRect(0,0,1072,688)
+ for(let i=0;i<16;i++)for(const y of [13,677])mapLabel(ctx,String.fromCharCode(65+i),56+i*64,y,16,'#ad956c')
+ for(let i=0;i<10;i++)for(const x of [12,1060])mapLabel(ctx,i+1,x,56+i*64,16,'#ad956c')
+ const light=ctx.createRadialGradient(536,344,10,536,344,630)
+ light.addColorStop(0,'#33413e');light.addColorStop(1,'#131d1f')
+ ctx.fillStyle=light;ctx.fillRect(24,24,1024,640)
+ ctx.strokeStyle='#8d7c58';ctx.lineWidth=1;ctx.strokeRect(23,23,1026,642)
+ for(let c=0;c<160;c++){
+  const [x,y]=mapCenter(c)
+  ctx.fillStyle='rgba(9,14,15,'+((c*37%17)*.008)+')';ctx.fillRect(x-32,y-32,64,64)
+  ctx.strokeStyle='#72878360';ctx.lineWidth=1;ctx.strokeRect(x-32,y-32,64,64)
+  if(m.layout==='blank')continue
+  ctx.strokeStyle='#91a39816';ctx.strokeRect(x-28,y-28,56,56)
+  mapLine(ctx,'#a5b3a280',1.5,x-26,y-32,x-32,y-32,x-32,y-26)
+  if(m.layout==='cargo'&&[0,9].includes(c>>4)){
+   for(let k=-24;k<=24;k+=8)mapLine(ctx,'#77938d2c',3,x+k,y-24,x+k,y+24)
+  }
+ }
+ if(m.layout==='blank')return
+ ctx.save();ctx.translate(536,344)
+ const ink='#b8a16b75'
+ for(const r of [84,98,115,119])mapCircle(ctx,0,0,r,null,ink,1)
+ for(let i=0;i<72;i++){
+  mapLine(ctx,ink,i%6?1:2,0,-114,0,i%6?-108:-100)
+  ctx.rotate(Math.PI/36)
+ }
+ for(const s of [-1,1]){
+  ctx.save();ctx.scale(s,1)
+  for(let i=0;i<4;i++)mapLine(ctx,ink,5,16,-12+i*12,62-i*10,-34+i*15,76-i*10,-34+i*15)
+  mapLine(ctx,ink,3,3,32,31,53,9,47)
+  ctx.restore()
+ }
+ mapLine(ctx,ink,6,-14,-48,14,-48);mapLine(ctx,ink,6,-14,48,14,48)
+ mapLine(ctx,ink,10,0,-46,0,46)
+ for(const y of [-10,0,10])mapLine(ctx,ink,4,-16,y,16,y)
+ ctx.restore()
+}
+function drawMeasure(ctx,a,b,m,aim){
+ const [x,y]=mapCenter(a),[u,v]=mapCenter(b),color=aim?'#ffcf82':'#9cf4dc'
+ ctx.save()
+ ctx.setLineDash([8,6]);mapLine(ctx,color,3,x,y,u,v);ctx.setLineDash([])
+ if(!aim)for(const [px,py] of [[x,y],[u,v]])mapCircle(ctx,px,py,10,'#163532',color,2)
+ const cx=Math.max(72,Math.min(1000,(x+u)/2)),cy=(y+v)/2+(Math.min(y,v)>68?-39:39)
+ const d=mapDisplay(mapDistance(a,b,m))
+ ctx.fillStyle='#0d1618';ctx.fillRect(cx-62,cy-16,124,32);ctx.strokeStyle=color;ctx.lineWidth=1.5;ctx.strokeRect(cx-62,cy-16,124,32)
+ mapLabel(ctx,d,cx,cy+1,20,color)
+ ctx.restore()
+}
+function drawMapPiece(ctx,p,u,player){
+ const [x,y]=mapCenter(p.c),color=mapColor(u),selected=!player&&p.id===atlas.actor,target=!player&&p.id===atlas.target
+ ctx.save();ctx.translate(x,y)
+ if(selected||target){
+  for(let i=0;i<4;i++){
+   mapLine(ctx,selected?'#ffe4a1':'#ff8366',3,-30,-16,-30,-30,-16,-30)
+   ctx.rotate(Math.PI/2)
+  }
+ }
+ mapCircle(ctx,0,0,24,'#101618',color,2.5)
+ mapCircle(ctx,0,0,19,color+'1f',color+'88',1)
+ mapLabel(ctx,pad(p.n),0,1,23,color)
+ if(!player){
+  ctx.fillStyle='#120d0e';ctx.fillRect(-24,21,48,9)
+  ctx.fillStyle=u.crit?'#db583c':'#4b3330';ctx.fillRect(-22,23,44,5)
+  ctx.fillStyle=color;ctx.fillRect(-22,23,44*u.hp/u.max,5)
+  if(u.effects.length||u.grapple){
+   mapCircle(ctx,21,-20,10,'#9b3223','#ffb488',1)
+   mapLabel(ctx,'!',21,-19,15,'#ffdfa0')
+  }
+ }
+ ctx.restore()
+}
+function renderBattleMap(canvas,player=false,drag=null){
+ const ctx=canvas.getContext('2d',{willReadFrequently:player}),{m,a,b}=boardSelection()
+ ctx.setTransform(2,0,0,2,0,0);ctx.textAlign='center';ctx.textBaseline='middle'
+ mapFloor(ctx,m)
+ const fog=new Set(m.fog)
+ for(const t of m.tiles){
+  if(player&&fog.has(t.c))continue
+  ctx.save();ctx.translate(...mapCenter(t.c));mapTile(ctx,t.kind);ctx.restore()
+ }
+ for(const c of fog){
+  const [x,y]=mapCenter(c)
+  ctx.fillStyle=player?'#0c1112':'#100e19ba';ctx.fillRect(x-32,y-32,64,64)
+  if(!player)for(let d=0;d<=48;d+=16)for(const s of [-1,1])mapLine(ctx,'#9383ac66',1,x+s*32,y+s*(d-32),x+s*(d-32),y+s*32)
+ }
+ if(!player&&a&&b&&atlas.tool==='move'&&!drag)drawMeasure(ctx,a.c,b.c,m,true)
+ for(const p of m.tokens){
+  if(player&&fog.has(p.c))continue
+  const unit=findUnit(p.id)
+  if(unit&&!unit.out)drawMapPiece(ctx,p,unit,player)
+ }
+ if(player)return
+ if(drag){
+  const {start,end}=drag
+  if(['ruler','move'].includes(atlas.tool)){
+   const origin=atlas.tool==='move'&&!m.tokens.some(p=>p.c===start)&&a?a.c:start
+   drawMeasure(ctx,origin,end,m,false)
+  }else{
+   ctx.fillStyle='#e6bd776b'
+   for(const c of mapCells(start,end)){
+    const [x,y]=mapCenter(c);ctx.fillRect(x-31,y-31,62,62)
+   }
+  }
+ }else if(atlas.ruler.length===2)drawMeasure(ctx,...atlas.ruler,m,false)
+ else if(atlas.ruler.length)mapCircle(ctx,...mapCenter(atlas.ruler[0]),12,null,'#8ef4d6',3)
+}
+function shareMap(publish){
+ // A fresh raster only. No GM canvas, unit data, or hidden DOM enters the popup.
+ const image=document.createElement('canvas');image.width=2144;image.height=1376
+ renderBattleMap(image,true)
+ const subtitle='第 '+state.round+' 轮　·　每格 '+combatMap().scale+' 米'
+ if(!publish){
+  const link=document.createElement('a')
+  link.download='战术地图 · '+subtitle+'.png';link.href=image.toDataURL('image/png');link.click();return
+ }
+ if(!mapScreen||mapScreen.closed)mapScreen=window.open('','_blank','popup,width=1150,height=820')
+ if(!mapScreen)return notify('浏览器拦截了公示窗口。可允许弹窗后重试，或导出玩家图。')
+ try{
+  const d=mapScreen.document
+  mapScreen.opener=null;d.title='战术地图 · '+subtitle
+  d.body.style='margin:0;background:#0e1414;color:#efcd96;text-align:center;font:16px/48px "Microsoft YaHei",sans-serif'
+  d.body.innerHTML='<div>'+subtitle+'　　<span style="color:#92e9cc">● 友方</span>　<span style="color:#ff967a">● 敌方</span>　<span style="color:#f8d07a">● 中立</span></div>'
+  const img=d.createElement('img');img.alt='战术地图';img.style='display:block;width:100vw;height:calc(100vh - 48px);object-fit:contain'
+  img.src=image.toDataURL('image/png');d.body.append(img);mapScreen.focus()
+  notify('已公示当前地图。移动或编辑后，再点公示更新。')
+ }catch{mapScreen=null;notify('无法更新公示窗口，请重新公示。')}
+}
+
+
+// Keep dice typed before a short trip to the map, but never transfer them to a different attack.
+let mapDraft=null
+function mapTravel(next){
+ if(page==='attack'&&next==='map'&&!advanced&&$('qDie')){
+  const {actor,target,slot,mode}=quick
+  mapDraft={actor,target,slot,mode,rolls:[...document.querySelectorAll('.quickDice input')].map(el=>[el.id,el.value,el.dataset.rolled])}
+ }
+ if(next==='map')return
+ const draft=mapDraft;mapDraft=null
+ if(page!=='map'||next!=='attack'||!draft||advanced)return
+ return ()=>{
+  if(!$('qDie')||['actor','target','slot','mode'].some(k=>quick[k]!==draft[k]))return
+  for(const [key,value,rolled] of draft.rolls){
+   $(key).value=value
+   if(rolled)$(key).dataset.rolled=rolled
+  }
+  tableOdds()
+ }
+}
+function detailRangeLink(){
+ if(!f.shooter||!state.battleMap?.tokens.some(p=>p.id===f.shooter)||!f.ts.some(t=>t.link))return ''
+ const ds=f.ts.map(t=>mapMetres(f.shooter,t.link))
+ const different=!f.byDistance||f.ts.some((t,i)=>ds[i]!=null&&ds[i]!==t.distance)
+ return line(btn('取地图距离','useDetailRange()','map','mini'),small(ds.some(d=>d==null)?'需将所有关联目标放上地图。':
+  (different?'地图测距 · ':'已按地图距离 · ')+ds.map(mapDisplay).join(' / ')))
+}
+function useDetailRange(){
+ const distances=f.ts.map(t=>mapMetres(f.shooter,t.link))
+ if(distances.some(d=>d==null))return notify('请先为所有目标选择先攻表单位，并把双方放上地图。')
+ f.byDistance=true
+ f.ts.forEach((t,i)=>t.distance=distances[i])
+ const between=(a,b)=>mapMetres(f.ts[a].link,f.ts[b].link)
+ if(f.flow===1)f.gap=between(f.h[0].target,f.h[1].target)
+ ensureShots()
+ orderOf(f).forEach(({target},i)=>{
+  for(let j=0;j<f.ts.length;j++)if(j!==target)f.shots[i].shares[j].sep=between(target,j)
+ })
+ showFight()
+ notify('已取射距与目标间距。可在详细判定中手动改写。')
 }
 
 
