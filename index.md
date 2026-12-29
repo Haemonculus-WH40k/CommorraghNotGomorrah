@@ -12,7 +12,9 @@
 - [战锤中长篇](/CommorraghNotGomorrah/novels)
 - [战锤短篇](/CommorraghNotGomorrah/ShortStory)
 
-## 战锤跑团仓库，包括个人翻译内容、群体翻译的规则整合在线CHM查阅、角色卡模板、跑团战斗工具、部分规则速查和文书图片生成：
+## 战锤跑团仓库
+
+包括个人翻译内容、群体翻译的规则整合在线CHM查阅、角色卡模板、跑团战斗工具、部分规则速查和文书图片生成：
 
 - [战锤跑团](/CommorraghNotGomorrah/Trpg)
 
