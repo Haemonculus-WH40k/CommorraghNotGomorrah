@@ -2,7 +2,7 @@
 
 诸圣修会谁也找不到的阴暗基地里，跑团规则书缓缓堆积……
 
-## 网页版已翻译英雄碎片整合
+## 相关规则CHM整合
 
 [40KTrpg](https://haemonculus-wh40k.github.io/40KTrpg/)
 
