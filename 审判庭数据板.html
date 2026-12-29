@@ -699,6 +699,82 @@ body:is(.severalDice,.manyDice) .publicSeal .crest{width:50px}
 @media(max-width:600px){.mapBar{gap:5px}.mapBar .mini{padding-inline:7px}.mapBar select{font-size:12px}.mapPair{font-size:14px}#mapOrders .grow{flex-basis:100%}.mapPaper{margin-bottom:10px}.mapList{grid-template-columns:1fr 1fr}.mapMember{gap:5px;padding:7px 4px}.mapMember b{font-size:13px}.mapMember>span:first-child{min-width:23px;height:23px;font-size:12px}.mapMember span span{font-size:10px}.mapRow .mini{padding:3px;margin-right:4px}#mapHelp{margin-bottom:6px}#mapOrders{padding-top:6px}}
 @media(max-width:365px){.mapList{grid-template-columns:1fr}}
 
+
+/* Adjudication is local to one declaration. Keep the ruling fields beside the reference. */
+#pop:has(.talentDesk){width:min(780px,96vw);max-height:94dvh}
+#pop:has(.talentDesk) .dialog{padding:17px 20px 18px}
+#pop:has(.talentDesk) h2{margin:0 0 12px;display:flex;align-items:center;gap:12px}
+.talentDesk{height:min(675px,calc(94dvh - 86px));min-height:400px;display:flex;flex-direction:column;gap:12px;overflow-wrap:anywhere}
+.trFind,.trTabs,.trWho,.trTitle,.trHeading,.trButtons,.talentControl,.talentBanner{display:flex;align-items:center;gap:9px}
+.trFind>input,.trButtons>input,.talentBanner span{flex:1;min-width:0}
+.trTabs{max-width:65%;gap:5px;overflow-x:auto}
+.trTabs button{flex:none;max-width:155px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.trTabs button[aria-pressed=true]{background:#51371e;border-color:#b58950;color:#ffe2a3;box-shadow:inset 0 -2px #ddaf6c}
+.trList{overflow:auto;overscroll-behavior:contain;flex:1;min-height:118px;scrollbar-gutter:stable;background:#120f0f88;border:1px solid var(--edge);scrollbar-color:#745a3d #1d1716}
+.trWho{position:sticky;top:0;padding:8px 13px;background:linear-gradient(90deg,#3d3022,#261f1c);z-index:1;justify-content:space-between;color:var(--gold);font-size:14px}
+.trWho span{font-size:12px;color:var(--cream)}
+.trList .hint,.trUnknown,.trNotes{margin:12px 14px}
+.trUnknown,.trMemo{color:#e8bf95;font-size:13px;white-space:pre-wrap}
+.trCard{padding:11px 13px;line-height:1.6;font-size:14px;color:var(--text);border-bottom:1px solid #47372c}
+.trTitle{gap:3px 10px;flex-wrap:wrap;margin-bottom:3px}
+.trTitle b{font-size:15px;color:var(--cream)}
+.trTitle span{font-family:Georgia,serif;color:#d4b487}
+.trTitle i{font-size:12px;letter-spacing:.3px;font-style:normal;color:var(--gold);margin-left:auto}
+.trTitle i.active,.trTitle i.auto{color:var(--teal)}
+.trTitle i.active{font-weight:bold;background:#22362b;padding:1px 6px}
+.trTitle i.ref,.trCard footer,.trCard footer a{color:var(--muted)}
+.trCard footer{margin-top:3px;font-size:12px}
+.trCard footer a:hover{color:var(--gold)}
+.trNotes{font-size:13px}
+.talentControl{margin:10px 0;flex-wrap:wrap}
+.talentControl .hint,.trHeading .hint{margin:0;font-size:12px}
+.talentControl .talentBanner{margin:0;flex:1}
+.talentBanner{color:var(--gold);font-size:13px;overflow-wrap:anywhere;border-left:2px solid #b18c52;background:#3f30244f;padding:6px 9px;margin:8px 0}
+.trForm{flex:none}
+.trHeading{font-size:14px;color:var(--gold);margin-bottom:5px}
+.trValues,.trMulti{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.trMulti{max-height:22vh;overflow:auto;grid-template-columns:repeat(4,minmax(0,1fr))}
+.trMulti label,.trValues label{min-width:0;align-self:end;margin:0}
+.trMulti input,.trValues input{padding:6px 8px}
+.trButtons{margin-top:9px}
+.trButtons button{white-space:nowrap}
+.targetTitle{flex-wrap:wrap}
+.targetTitle .talentButton,.talentControl .talentButton{border-color:#86633b;color:var(--gold)}
+@media(max-width:620px){
+ #pop:has(.talentDesk) .dialog{padding:12px}
+ .talentDesk{gap:8px;height:calc(94dvh - 75px)}
+ .trFind{flex-direction:column;align-items:stretch;gap:6px}
+ .trTabs{max-width:100%}
+ .trTabs button{flex:1 0 auto}
+ .trValues,.trMulti{gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .trCard{padding:9px 10px;font-size:13px}
+ .trButtons{gap:5px;flex-wrap:wrap}
+ .trButtons>input{min-width:110px;font-size:12px}
+ .trHeading b{white-space:nowrap}
+ .trHeading .hint{line-height:1.4}
+ .trWho{position:static}
+}
+.trCard footer{border:0;padding:0;display:block}
+.trCard .trMemo{margin:3px 0;padding:0;border:0;background:none;white-space:normal}
+.trMemo summary,.trSecondary summary{font-size:12px;color:var(--gold);padding:0}
+.trList .trSecondary,.trList .trNotes{margin:5px 0;border:0;background:transparent;padding:5px 13px}
+.trSecondary summary span{color:var(--muted)}
+.trSecondary .trCard{padding:8px 0}
+.trCard{margin:0;border-top:0}
+.trValues:has(#tr-cost){grid-template-columns:repeat(5,minmax(0,1fr)) minmax(122px,1.15fr)}
+.trValues select,.trMulti select{padding:5px 4px;height:35px}
+@media(min-width:720px){
+ #pop:has(.talentDesk){width:min(840px,96vw)}
+ .trCompare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr);scrollbar-gutter:auto;overflow:hidden}
+ .trCompare .trParty{overflow:auto;scrollbar-color:#745a3d #1d1716}
+ .trCompare .trParty+.trParty{border-left:1px solid #59412c}
+ .trCompare .trParty+.trParty .trWho{background:linear-gradient(90deg,#48251c,#2c1e19)}
+ .trCompare .trTitle{line-height:1.4}
+}
+@media(max-width:660px){
+ .trValues:has(#tr-cost){grid-template-columns:repeat(2,minmax(0,1fr)) minmax(112px,1fr)}
+ .trValues select{font-size:12px}
+}
 </style></head>
 <body>
 <aside id="rail"></aside>
@@ -910,9 +986,9 @@ function describeWeapon(x,i,t){
   w.range=0
   w.reliability=0;w.ammoType=0
  }
- w.pen=Math.max(0,w.pen+w.pierce)
+ w.pen=Math.max(0,w.pen+w.pierce+(x.ruling?.['pen'+i]||0))
  if(melee&&w.mode===4&&x.brutal)w.bonus+=3
- w.bonus+=w.dam+(melee?(x.crush?2:0):(x.mighty?2:0))
+ w.bonus+=w.dam+(x.ruling?.['damage'+i]||0)+(melee?(x.crush?2:0):(x.mighty?2:0))
  w.contact=contact&&!melee
  w.originalAim=w.aim
  w.aim=w.mode===4||x.hip||x.counter||w.mode===3&&w.feint||(!melee&&w.inaccurate)?0:w.aim
@@ -929,7 +1005,7 @@ function modifiers(x,i,w,t){
  add('距离',far||t.hidden&&w.range>0?0:w.range)
  add('瞄准',w.aim)
  add('精准',!m&&w.exact&&w.aim?10:0)
- add('指定部位',w.called>=0?-20+x.calledSkill:0)
+ add('指定部位',w.called>=0&&!(m&&x.preciseBlow)?-20+x.calledSkill:0)
  add(x.flow?'双持':'副手',dualMod(x,i))
  add('缺少训练',w.untrained?(!m&&x.master?-10:-20):0)
  add('逻辑植入',x.logis?10:0)
@@ -967,7 +1043,7 @@ function modifiers(x,i,w,t){
   const dot=x.flow===2?x.h.some(h=>h.dot):w.dot
   add('红点',!w.contact&&w.mode===0&&dot&&w.kind!=='重型'?10:0)
  }
- add('技能',x.skillMod);add('装备',x.gear);add('环境补正',x.other);add('GM',x.gm);add('本武器',w.extra);add('本目标',t.extra)
+ add('天赋裁定',x.ruling?.hit);add('技能',x.skillMod);add('装备',x.gear);add('环境补正',x.other);add('GM',x.gm);add('本武器',w.extra);add('本目标',t.extra)
  return v
 }
 function plan(x){
@@ -1006,7 +1082,7 @@ function shoot(x,p,s){
  if(x.flow&&a.precise){a.nd-=a.precise;a.precise=0}
  return {...a,w,pair,die,target,i,j}
 }
-function reaction(x,t,w,r,count,notes){
+function reaction(x,t,w,r,count,notes,k=0){
  if(!r.def||!count)return 0
  const dodge=r.def===1
  demand(!(t.unaware||t.stunned||t.helpless||t.grapple||t.cant||w.feint&&w.mode===3),'本次目标无法反应，请选择不反应。')
@@ -1019,7 +1095,8 @@ function reaction(x,t,w,r,count,notes){
  else{demand(!t.reactUsed,'本轮没有可用反应，请检查先攻表或额外反应天赋。');t.reactUsed=true}
  const die=parseRolls(r.die,1,100,'反应')[0]
  const base=dodge?(t.untrained?Math.floor(t.ag/2):t.ag+t.training):t.ws
- const mod=(dodge?t.dodgeMod+x.terrain+(t.prone?-20:0):t.weaponMod+t.parryMod+(t.off?-20:0))+(t.fatigue?-10:0)+(t.guarded?10:0)
+ const adjustment=x.ruling?.[(dodge?'dodge':'parry')+k]||0
+ const mod=adjustment+(dodge?t.dodgeMod+x.terrain+(t.prone?-20:0):t.weaponMod+t.parryMod+(t.off?-20:0))+(t.fatigue?-10:0)+(t.guarded?10:0)
  const goal=base+Math.min(60,Math.max(-60,mod)),a=testScore(goal,die)
  const avoided=a.ok?Math.min(count,dodge&&[1,2,7].includes(w.mode)?1+a.degree:count):0
  notes.push((dodge?'闪避':'招架')+' '+die+' / '+goal+'（基础 '+base+'，修正 '+mod+'），抵消 '+avoided+' 次'+(a.ok&&t.power&&!dodge&&!w.power?'。动力场招架，75% 摧毁来袭武器':''))
@@ -1051,7 +1128,7 @@ function impacts(x,a,s,targets){
   const count=counts[k]
   if(!count)continue
   const t=targets[k],r=s.shares[k],notes=[]
-  const avoid=reaction(x,t,a.w,r,count,notes)
+  const avoid=reaction(x,t,a.w,r,count,notes,k)
   const group={k,count,avoid,notes}
   groups.push(group)
   const w=k===a.target?a.w:describeWeapon(x,a.i,t)
@@ -1380,7 +1457,7 @@ async function readCharacterSheet(file){
  demand(/角色名/.test(value('A4'))&&/武器/.test(value('U4'))&&/射速/.test(value('Y5'))&&
   /伤害/.test(value('Z5'))&&/保护|护甲/.test(value('AB16'))&&/WS/i.test(value('K6'))&&/BS/i.test(value('M6')),layout)
  const norm=s=>s.normalize('NFKC').replace(/\s/g,'').replace(/[−–—‐]/g,'-').toUpperCase()
- const notes=[],talents=[],weapons=[]
+ const notes=[],talents=[],talentNotes=[],weapons=[]
  function number(key,limit,fallback){
   const rawValue=norm(value(key))
   if(!rawValue&&fallback!==undefined)return fallback
@@ -1420,7 +1497,9 @@ async function readCharacterSheet(file){
    const talent=value(left+row),sub=value(right+row)
    if(!talent||norm(talent)==='-')continue
    const detail=/训练|双武器|双持|抗性|抵抗|仇敌|憎恨|Two-Weapon Wielder/i.test(talent)&&sub.length<=25&&sub&&!/[（(]/.test(talent)&&!/[。；]/.test(sub)
-   talents.push((talent+(detail?'（'+sub+'）':'')).slice(0,100))
+   const label=(talent+(detail?'（'+sub+'）':'')).slice(0,100)
+   talents.push(label)
+   if(!detail&&sub&&norm(sub)!=='-')talentNotes.push([label,sub.slice(0,500)])
   }
  }
  function readWeapon(row,weapon){
@@ -1488,7 +1567,7 @@ async function readCharacterSheet(file){
  if(value('U25')||value('U26'))notes.push('防护力场需单独处理。')
  if(weapons.some(w=>w.clip))notes.push('枪械按满弹夹导入，未装填备用特殊弹药。')
  if(talents.length)notes.push('请核对武器训练与特殊天赋。描述中的条件加值不自动叠加。')
- return {name,role,ws,bs,sb,tb,tough,ag,wp,max,hp,crit,ap,fatigue,dodge,talents,weapons,notes,strength:number('O9',200)}
+ return {name,role,ws,bs,sb,tb,tough,ag,wp,max,hp,crit,ap,fatigue,dodge,talents,talentNotes,weapons,notes,strength:number('O9',200)}
 }
 
 const weaponProps=['weapon','kind','rangeM','single','semi','full','dice','bonus','half','type','pen','tear','old','reliability','scatter','exact','inaccurate','quality','flex','shock','toxic','fist','knife','power','two','cannon','thrown','defensive']
@@ -1520,6 +1599,7 @@ function validProfile(u){
  (u.size==null||(Number.isInteger(u.size)&&u.size%10===0&&Math.abs(u.size)<=30))&&
  (u.move==null||Array.isArray(u.move)&&u.move.length===4&&u.move.every(n=>Number.isFinite(n)&&n>=0&&n<=9999))&&validTurn(u)&&
  (u.dodge===undefined||[-1,0,10,20].includes(u.dodge))&&
+ (u.talentNotes==null||Array.isArray(u.talentNotes)&&u.talentNotes.length<=150&&u.talentNotes.every(pair=>Array.isArray(pair)&&pair.length===2&&pair.every(s=>typeof s==='string'&&s.length<=500)))&&
  ['notes','talents'].every(k=>u[k]===undefined||Array.isArray(u[k])&&u[k].every(t=>typeof t==='string'))&&
  (u.role===undefined||typeof u.role==='string')&&
  (!('weapons' in u)||Array.isArray(u.weapons)&&u.weapons.length>=1&&u.weapons.length<=60&&u.weapons.every(w=>{
@@ -1558,6 +1638,7 @@ function profileUnit(data){
  u.init=rosterInt(data.init??((u.initBonus??Math.floor(u.ag/10))+diceRoll()),'先攻',0,999)
  const strings=a=>Array.isArray(a)?a.slice(0,150).map(t=>String(t).slice(0,500)):[]
  u.talents=strings(data.talents);u.notes=strings(data.notes)
+ if(Array.isArray(data.talentNotes))u.talentNotes=data.talentNotes.filter(p=>Array.isArray(p)&&u.talents.includes(p[0])).slice(0,150).map(p=>[p[0],String(p[1]??'').slice(0,500)])
  if(data.fatigue>0)u.effects.push({name:'虚弱',time:0,levels:rosterInt(data.fatigue,'虚弱等级',1,99999)})
  demand(data.weapons==null||Array.isArray(data.weapons)&&data.weapons.length<=60,'请把角色武器放在 weapons 数组内，最多 60 件。')
  u.weapons=(data.weapons||[]).map(packedWeapon)
@@ -1611,11 +1692,14 @@ function ammoBudget(u,x,cost,write=false){
  }
 }
 function talentList(u){
- return (u.talents||[]).map(s=>s.replace(/[\s·：（）()：:、/，,]/g,'').toLowerCase())
+ // Only exact, unambiguous aliases may drive the existing automatic rules.
+ const raw=u.talents||[]
+ const names=typeof exactTalent==='function'?raw.concat(raw.map(s=>exactTalent(s)?.en).filter(Boolean)):raw
+ return names.map(s=>s.replace(/[\s·：（）()：:、/，,]/g,'').toLowerCase())
 }
 function applyTalents(u,to,map){
  const list=talentList(u)
- for(const [key,options] of Object.entries(map))if(list.some(t=>options.includes(t)))to[key]=true
+ for(const [key,options] of Object.entries(map))to[key]=list.some(t=>options.includes(t))
 }
 function actorTraits(u,x){
  applyTalents(u,x,{ambi:['左右开弓','双手灵巧','ambidextrous'],twB:['双武器射击','双武器持用射击','twoweaponwielderballistic','two-weaponwielderballistic'],
@@ -1623,6 +1707,7 @@ function actorTraits(u,x){
  mighty:['强力射击','mightyshot'],crack:['致命射击','crackshot'],crush:['粉碎猛击','crushingblow'],street:['街头格斗','streetfighting'],
  marks:['神射手','marksman'],master:['武器大师','armsmaster'],biceps:['发达肌肉','bulgingbiceps'],berserk:['狂怒冲锋','berserkcharge'],brutal:['野蛮冲锋','brutalcharge'],blind:['盲斗','blindfighting']})
  const names=talentList(u)
+ x.preciseBlow=names.includes('preciseblow')
  x.calledSkill=names.includes('sharpshooter')?20:names.includes('deadeyeshot')?10:0
  x.fatigue=hasEffect(u,'虚弱');x.prone=hasEffect(u,'倒地');x.pinned=hasEffect(u,'压制')
 }
@@ -1639,10 +1724,11 @@ function gainFatigue(u,notes){
  }
 }
 function defenseTB(u){return u.defTB??u.tb}
+const defenseTalentFlags=['step','wall','grit','iron','fearless','nerves','master','hard','deflect']
 function defenderTraits(u,t){
  t.size=u.size??0
  t.grapple=t.inMelee=!!u.grapple
- t.immuneToxic=!!u.talents?.includes('恶魔')
+ t.immuneToxic=talentList(u).some(v=>v==='恶魔'||v==='daemonic'||v==='恶魔特质')
  t.unwieldy=!!u.talents?.some(v=>v==='仅天生武器'||v==='不能招架')
  t.motion=u.posture==='run'?1:u.posture==='charge'?2:0
  t.cant=u.posture==='allOut';t.stance=u.posture==='stance';t.guarded=!!u.guarded
@@ -1650,14 +1736,13 @@ function defenderTraits(u,t){
  t.untrained=u.dodge===-1;t.training=Math.max(0,u.dodge??0)
  t.stunned=hasEffect(u,'眩晕');t.helpless=hasEffect(u,'昏迷')
  t.fatigue=hasEffect(u,'虚弱');t.prone=hasEffect(u,'倒地')
- for(const k of ['step','wall','grit','iron','fearless','nerves','master','hard','deflect'])t[k]=false
  applyTalents(u,t,{step:['侧步','stepaside'],wall:['钢墙','wallofsteel'],grit:['truegrit','顽强体魄'],iron:['铁颚','ironjaw'],
  fearless:['无畏','fearless'],nerves:['钢铁神经','nervesofsteel'],master:['战斗大师','combatmaster'],hard:['难以命中','hardtarget'],deflect:['拨挡射弹','deflectshot']})
 }
 function exportCharacter(i){act(()=>{
  const u=state.units[i],weapons=kitFor(u).map((w,j)=>({...w,ammo:closeHand(w)?0:number('ammo'+j)}))
  const data={name:u.name,role:u.role||'',side:u.side,ws:u.ws??35,bs:u.bs??35,sb:u.sb??3,ag:u.ag,tough:u.tough??10*u.tb,tb:u.tb,defTB:u.defTB,strength:u.strength,move:u.move,size:u.size,initBonus:u.initBonus,wp:u.wp??30,
-  dodge:u.dodge??0,hp:u.hp,max:u.max,crit:u.crit,ap:u.ap,primitive:u.primitive,fatigue:fatiguePoints(u),talents:u.talents||[],notes:u.notes||[],weapons}
+  dodge:u.dodge??0,hp:u.hp,max:u.max,crit:u.crit,ap:u.ap,primitive:u.primitive,fatigue:fatiguePoints(u),talents:u.talents||[],talentNotes:u.talentNotes,notes:u.notes||[],weapons}
  saveAs(u.name+'-战斗数据.json',JSON.stringify(data,null,2),'application/json')
 })}
 let rosterDraft=[]
@@ -1779,7 +1864,17 @@ function combatTalentField(u){
  return area('uTalents','战斗天赋（每行一项或用逗号分隔）',(u.talents||[]).join('\n'),2)
 }
 function readManualTalents(){
- const talents=val('uTalents').split(/[\n,，、;；]/).map(v=>v.trim()).filter(Boolean)
+ const talents=[]
+ let part='',depth=0
+ for(const c of val('uTalents')+'\n'){
+  if(c==='\n'||(!depth&&/[,，、;；]/.test(c))){
+   if(part.trim())talents.push(part.trim())
+   part='';depth=0;continue
+  }
+  if(/[（(]/.test(c))depth++
+  if(/[）)]/.test(c)&&depth)depth--
+  part+=c
+ }
  demand(talents.length<=150&&talents.every(t=>t.length<=500),'最多 150 个天赋，每项不超过 500 字。')
  return talents
 }
@@ -1909,7 +2004,10 @@ function coreLink(n){
 function rulesView(){
  modal('规则依据 · Dark Heresy 1e',`<p>战斗判定以英文《Dark Heresy Rulebook》第一版及《Errata v3.0》为准。对手库另收录一版《Creatures Anathema》的生物数据，条目列明出处。下列页码为印刷页，当前英文核心书 PDF 页序多 1。汉化措辞取自本地 CHM v6.4，表项可展开核对英文。未混用二版、Genesys 或其他系统规则。</p>
  <p><a href="PDF原文/Dark Heresy Rulebook.pdf#page=188" target="_blank" rel="noopener">打开英文核心书</a>　<a href="PDF原文/Errata-v3.0.pdf#page=2" target="_blank" rel="noopener">打开勘误</a></p><h3>快速战斗</h3><p>点「手动添加角色」可以填姓名直接加入，其他值为可编辑的示例。也可导入「角色与能力」版式的 Excel 角色或战斗数据 JSON。选角色、武器、攻击方式和目标，点「掷骰攻击」。可直接确认，或带着骰点转入详细判定。已保存的角色下次打开仍在先攻表。单独导出角色可用「管理装备」。</p>
- <p>全自动和半自动射击都需完整动作，普通单发需半动作（核心书 p.189–192、勘误 p.11）。</p>
+ <p>普通单发需半动作，半自动和全自动射击通常需完整动作（核心书 p.189–192、勘误 p.11）。例如「自动稳定」可将连射改为半动作（核心书 p.329）。</p>
+ <details><summary>天赋裁定 · 英文原书与扩展</summary><p>选择武器和目标后点「天赋裁定」，对照双方的天赋、特质和卡上备注。绿色表示程序已处理相应部分，标为「按条件自动」的效果只在触发时计算。点「其他天赋」可查看其余条目。</p>
+ <p>输入中文、英文、效果关键词或书名搜索全部 ${talentRules.length} 条规则。点击页码可打开本地 PDF，所用页码以英文印刷版为准。同名版本请核对来源。未汉化内容附中文摘要，适用条件、替代关系和资源消耗由 GM 判断。</p>
+ <p>差额只对本次声明生效，命中应用于所有攻击，伤害与穿甲按武器，闪避与招架按目标。耗时只修改攻击动作。受击 TB 仍在攻击页手填，命运点、额外行动等须另计。</p></details>
  <p>选定目标后可直接填掩体 AP，选择遮挡部位。实际距离留空按手选射距，填入米数会自动更新射距。可预先勾选「确认正义之怒」，也可在伤害出现天然 10 后直接补判，沿用刚才的攻击、反应与伤害骰。</p>
  <p>六部位预览显示原护甲 AP 和首击减伤，绿色标出有掩体的部位。悬停可看穿甲后的各项数值。连射逐发结算，掩体可能损耗。</p>
  <p>「战术地图」用名单选人，点空格放置，再点另一枚棋子指定目标。可带入直线距离，视线、地形和掩体由 GM 判定。公示地图每次只更新一张玩家图。先攻表可预约未来轮次的增援，新遭遇会清空地图和预约。</p>
@@ -1977,18 +2075,29 @@ const pickUnits=name=>[['',name],...state.units.map(u=>[u.id,u.name+' · '+u.hp+
 const fold=(name,title,body,open=false)=>'<details class="fold" id="fold-'+name+'" '+(open?'open':'')+'><summary>'+title+'</summary>'+body+'</details>'
 function syncUnit(t,key){
  const u=findUnit(key)
- if(!u){t.link='';t.reactUsed=t.dodgeUsed=t.parryUsed=false;t.immuneToxic=t.grapple=t.inMelee=false;return}
+ if(!u){
+  t.link='';t.reactUsed=t.dodgeUsed=t.parryUsed=false
+  for(const k of [...defenseTalentFlags,'immuneToxic','unwieldy','grapple','inMelee','cant','guarded','stance'])t[k]=false
+  t.motion=0;return
+ }
  Object.assign(t,{name:u.name,link:key,ag:u.ag,tough:u.tb*10,tb:defenseTB(u),hp:u.hp,crit:u.crit,ap:[...u.ap],primitive:!!u.primitive,
  reactUsed:!!u.reactUsed,dodgeUsed:!!u.dodgeUsed,parryUsed:!!u.parryUsed,cover:u.cover||0,group:u.group||'',mask:u.mask?[...u.mask]:victim(0).mask})
  defenderTraits(u,t)
 }
+function changeShooter(key){
+ const u=findUnit(key)
+ f.shooter=u?.id||''
+ for(const k of ['logis','frenzy','hip','counter','hate','cripple','psyaim','team'])f[k]=k==='team'?0:false
+ actorTraits(u||{effects:[]},f)
+ f.ruling=null
+}
 function resetLink(){
- for(const t of f.ts)if(t.link)syncUnit(t,t.link)
- if(!findUnit(f.shooter))f.shooter=''
+ for(const t of f.ts)if(t.link){if(!findUnit(t.link))f.ruling=null;syncUnit(t,t.link)}
+ if(f.shooter&&!findUnit(f.shooter))changeShooter('')
  receipt='';result=null
 }
 function targetUnit(i){
- f.ts=[victim(0)];syncUnit(f.ts[0],state.units[i].id);for(const w of f.h)w.target=0
+ f.ruling=null;f.ts=[victim(0)];syncUnit(f.ts[0],state.units[i].id);for(const w of f.h)w.target=0
  clearAssignments();receipt='';go('attack')
 }
 function clearAssignments(){
@@ -1996,6 +2105,7 @@ function clearAssignments(){
 }
 function clearHit(s){s.rolls=s.rf=s.saves=s.cripple='';s.locs=[]}
 function changeTargets(j){
+ f.ruling=null
  if(j<0)f.ts.push(victim(f.ts.length))
  else{
   f.ts.splice(j,1)
@@ -2046,12 +2156,14 @@ function fieldInput(e){
   const material=$('t'+f.ts.indexOf(o)+'-material')
   if(material)material.value=coverMaterials.some(([n])=>n===value)?value:-1
  }
+ if(['flow','kind','mode','target','link','times'].includes(k))f.ruling=null
  if(change)change(value)
  if(k==='override'&&value&&!o.manual)o.manual=o.mode===1?o.semi:o.full
  if(redraw)showFight()
  else preview()
 }
 function switchHand(i,key){
+ f.ruling=null
  const w=f.h[i]
  if(key<=-10){
   const old=f.h[i];f.h[i]={...issuedHand(findUnit(f.shooter),-10-key),target:old.target}
@@ -2126,7 +2238,7 @@ function weaponUI(i){
  !m?sel('ammoType','特殊弹药',ammoChoices(w)):'',sel('quality','工艺',[[-1,'粗劣'],[0,'普通'],[1,'优质'],[2,'极品']]),
  !m?sel('side','表 7-6 可选侧别',[[1,'优先右臂'],[2,'优先左臂']]):'')+
  grid(3,sub?'':n('extra','本手命中'),n('dam','伤害修正'),n('pierce','穿甲修正'))+
- checks([['untrained','缺对应武器训练'],...(m?[...(w.old?[['mono','单分子 · 移除原始，Pen +2']]:[]),['direct','精准打击 · 骰值不反转'],['feint','佯攻成功后标准攻击']]:[
+ checks([['untrained','缺对应武器训练'],...(m?[...(w.old?[['mono','单分子 · 移除原始，Pen +2']]:[]),['direct','Sure Strike · 骰值不反转'],['feint','佯攻成功后标准攻击']]:[
  ...(w.kind!=='重型'&&![23,24].includes(w.i)?[['dot','红点瞄具']]:[['loose','未架设']]),
  ...(w.kind==='基本'?[...(w.i!==24?[['scope','望远瞄具']]:[]),['grip','附加握把'],...(!f.flow?[['one','单手持用']]:[])]:[]),
  ...(w.cannon&&!f.flow&&!f.off?[['steady','双手稳枪']]:[])])])+
@@ -2145,16 +2257,16 @@ function tacticsUI(){
   if(v===2){
    if(!closeHand(f.h[0])&&f.h[0].kind!=='手枪')f.h[0]=hand(4)
    if(f.h[1].kind!==f.h[0].kind)f.h[1]=hand(closeHand(f.h[0])?13:4)
-   f.h.forEach(w=>w.aim=0)
+   f.h[1].aim=0
   }
   clearAssignments()
- }),fields(f).sel('shooter','扣弹来源',pickUnits('不关联 · 仅统计耗弹')))+
+ }),fields(f).sel('shooter','攻击者 · 天赋与扣弹来源',pickUnits('不关联 · 仅统计耗弹'),changeShooter))+
  (u?line(small((u.weapons?u.weapons.filter(v=>!closeHand(v)).map(v=>esc(v.weapon)+' '+v.ammo+' 发').join('　'):'主手 '+u.ammo+' 发　副手 '+(u.offAmmo??0)+' 发')+'　'+esc(u.effects.map(effectName).concat(turnTags(u)).join('、'))),btn('带入攻击者状态','bringStatus(-1)','','mini')):'')+
  (dual?checks([['twB','双武器 · 射击'],['twM','双武器 · 近战'],['ambi','左右开弓'],['slinger','枪手'],['independent','独立瞄准']])+
  (f.h.every(w=>!closeHand(w))&&f.h[0].target!==f.h[1].target?n('gap','两首要目标相距 m',0,9999,'step="any"'):'')+
  small('完整动作。混持需两项双武器天赋才算受训。与近战武器同目标的手枪按交战中处理。'):pair?small('声明已具备对应天赋与前置。完整动作，同一目标，一次检定。两击分别过甲，合计后只扣一次 TB。')+
  sel('combine','合击致命伤害类型（GM 裁定）',['主手属性','副手属性']):'')+
- detailRangeLink()+line(ch('byDistance','按各目标米数算射距'),ch('pool','掩体与身甲合用一次 Pen'),ch('riders','结算附加检定'))+(f.riders?small('在各目标的「附加检定」核对 T、WP、Ag。压制、电击、剧毒与燃烧弹可在攻击后统一掷骰。')+line(ch('effects','确认时把新增状态写入先攻表')):''),'queue')
+ talentControl(f)+detailRangeLink()+line(ch('byDistance','按各目标米数算射距'),ch('pool','掩体与身甲合用一次 Pen'),ch('riders','结算附加检定'))+(f.riders?small('在各目标的「附加检定」核对 T、WP、Ag。压制、电击、剧毒与燃烧弹可在攻击后统一掷骰。')+line(ch('effects','确认时把新增状态写入先攻表')):''),'queue')
 }
 function extrasUI(){
  const {sel,n,checks,txt}=fields(f,'scene-')
@@ -2170,7 +2282,7 @@ function extrasUI(){
  sel('calledSkill','指定部位天赋',[[0,'无 · 罚值 −20'],[10,'Deadeye Shot · 罚值 −10'],[20,'Sharpshooter · 无罚值']])+
  checks([['logis','逻辑植入已生效'],['blind','盲斗'],['frenzy','狂暴'],...(!f.flow?[['off','仅用副手'],['ambi','左右开弓']]:[])])+
  '<h3>射击</h3>'+checks([['psyaim','超自然瞄准 +30'],['mighty','强力射击 +2 伤害'],['crack','致命射击 +2 致命'],['marks','神射手 · 忽略远距罚值'],['master','武器大师'],['biceps','发达肌肉'],['hip','移动射击']])+
- '<h3>近战</h3>'+checks([['crush','粉碎猛击 +2 伤害'],['cripple','致残打击 +d5−1 致命'],['street','街头格斗'],['hate','仇敌适用'],['berserk','狂怒冲锋'],['brutal','野蛮冲锋 · 伤害 +3'],['counter','招架后反击']])+
+ '<h3>近战</h3>'+checks([['preciseBlow','精确击打 · 近战指定部位免罚'],['crush','粉碎猛击 +2 伤害'],['cripple','致残打击 +d5−1 致命'],['street','街头格斗'],['hate','仇敌适用'],['berserk','狂怒冲锋'],['brutal','野蛮冲锋 · 伤害 +3'],['counter','招架后反击']])+
  small('逻辑植入需已消耗反应且技术使用成功，持续到下回合末，另检定 T 避免虚弱。狂暴时应尽可能全力攻击。技能与装备框只填尚未计入的修正。')),'roll')
 }
 const coverMaterials=[[0,'无'],[4,'轻木 / 薄金属 · 4'],[8,'沙袋 / 厚木 / 冰 · 8'],[16,'石墙 / 厚铁 · 16'],[32,'塑钢 / 装甲塑料 · 32']]
@@ -2417,7 +2529,7 @@ function preview(){
   const totals=ts.map((t,k)=>t.name+'　承伤 '+f.ts[k].hp+' → '+t.hp+'　累计致命 '+t.crit+(f.ts[k].cover?'　掩体 '+f.ts[k].cover+' → '+t.cover:''))
   output+='<div class="sum">'+totals.map(t=>'<div>'+esc(t)+'</div>').join('')+small((shooter?esc(shooter.name)+' · ':'')+spend)+'</div>'
   ammoBudget(shooter,f,cost)
-  text.push(...totals,spend,f.comment)
+  text.push(...totals,spend,rulingText(f),f.comment)
   if(shooter){
    output+=turnAttackHint(shooter,f)
    text.push(attackActions(shooter,f).map(a=>a.label+' · '+costName(a.cost)).join('，'))
@@ -2465,7 +2577,7 @@ function writeFight({ts,cost,body,jams=[]}){
   }
   if(unit)for(const k of ['hp','crit','cover','group','mask','reactUsed','dodgeUsed','parryUsed'])unit[k]=k==='mask'?[...t.mask]:t[k]
  }
- f.ts=ts
+ f.ts=ts;f.ruling=null;quick.ruling=null
  for(const t of f.ts){const unit=findUnit(t.link);if(unit)t.tb=defenseTB(unit)}
  for(const s of f.shots){s.die=s.check=s.check2=''}
  clearAssignments()
@@ -2683,7 +2795,10 @@ function editUnit(i){
 }
 function saveUnit(i){act(()=>{
  const u={...(state.units[i]||baseUnit()),name:required('uname'),side:val('uside'),ag:number('uag'),max:number('umax'),hp:number('uhp'),crit:number('uc'),ws:number('uws'),bs:number('ubs'),sb:number('usb'),wp:number('uwp'),tough:number('utough'),dodge:+val('udodge'),ammo:$('uammo')?number('uammo'):state.units[i].ammo,offAmmo:$('uoff')?number('uoff'):state.units[i].offAmmo,tb:number('utb'),defTB:val('udefTB')?number('udefTB'):undefined,size:+val('usize'),strength:val('ustrength')?number('ustrength'):undefined,ap:parts.map((_,j)=>number('ap'+j)),primitive:$('up').checked}
- if(i>=0&&val('uTalents')!==$('uTalents').defaultValue.trim())u.talents=readManualTalents()
+ if(i>=0&&val('uTalents')!==$('uTalents').defaultValue.trim()){
+  u.talents=readManualTalents()
+  if(u.talentNotes)u.talentNotes=u.talentNotes.filter(([name])=>u.talents.includes(name))
+ }
  if(u.max<u.hp||u.hp&&u.crit)throw Error('剩余承伤不能超过上限，且有致命伤害时应为 0。')
  const roll=()=>val('uinit')?number('uinit'):diceRoll()+(u.initBonus??Math.floor(u.ag/10))
  u.init=roll()
@@ -2919,7 +3034,7 @@ function chooseAttacker(i){
  if(page!=='attack')go('attack');else showTable()
 }
 function setQuickTarget(target){
- Object.assign(quick,{target,mapRange:false,tb:null,def:0,cover:null,mask:null,distance:''})
+ Object.assign(quick,{target,ruling:null,mapRange:false,tb:null,def:0,cover:null,mask:null,distance:''})
 }
 function chooseVictim(i){
  if(quick.target===state.units[i].id)return
@@ -2938,10 +3053,10 @@ function openTarget(i){
 }
 function tableWeapon(k){
  if(quick.slot===k)return
- quick.slot=k;quick.mode=issuedHand(findUnit(quick.actor),k).mode;quick.aim=findUnit(quick.actor).aimed||0;quick.def=0
+ quick.ruling=null;quick.slot=k;quick.mode=issuedHand(findUnit(quick.actor),k).mode;quick.aim=findUnit(quick.actor).aimed||0;quick.def=0
  showTable()
 }
-function setAction(mode){if(mode===quick.mode)return;quick.mode=mode;if(mode===4)quick.aim=0;showTable()}
+function setAction(mode){if(mode===quick.mode)return;quick.ruling=null;quick.mode=mode;if(mode===4)quick.aim=0;showTable()}
 function quickField(key,v){quick[key]=v;tableOdds()}
 function nextTurnButton(){
  const current=activeUnit()
@@ -2973,7 +3088,7 @@ function showTable(){
  advanced=false;pendingStrike=null;receipt='';result=null
  const host=$('view'),list=quickActors()
  host.oninput=host.onchange=null;host.removeEventListener('change',refreshRates)
- $('actions').innerHTML=(list.length?btn('导入角色','openSheets()','plus','primary')+manualEntry()+btn('添加对手','showNpc()','queue'):'')+btn('详细判定','openDetail()','attack')
+ $('actions').innerHTML=(list.length?btn('导入角色','openSheets()','plus','primary')+manualEntry()+btn('添加对手','showNpc()','queue'):'')+(list.length?'':talentButton())+btn('详细判定','openDetail()','attack')
  const entry='<input hidden id="sheets" multiple type="file" accept=".xlsx,.json" onchange="importSquad(Array.from(this.files));this.value=\'\'">'
  if(!list.length){
   host.innerHTML=entry+tableIntro()+(state.reserves?.length?line(btn('查看待命增援',"go('queue')",'queue')):'')+(state.units.length?line(btn('查看退场单位',"go('queue')",'queue')):'')
@@ -2982,13 +3097,13 @@ function showTable(){
  if(!list.some(u=>u.id===quick.actor))chooseActor(activeUnit()?.id||list[0].id)
  const u=findUnit(quick.actor),kit=kitFor(u),i=state.units.indexOf(u)
  if(!kit[quick.slot])chooseActor(u.id)
- if(u.grapple)quick.target=u.grapple.other
+ if(u.grapple){quick.target=u.grapple.other;quick.ruling=null}
  const opponents=list.filter(v=>v!==u&&(!u.grapple||v.id===u.grapple.other)).sort((a,b)=>Number(a.side===u.side)-Number(b.side===u.side))
  if(!opponents.some(t=>t.id===quick.target))setQuickTarget('')
  syncMapRange()
  const w=issuedHand(u,quick.slot),m=closeHand(w)
  const actions=firingModes(w,{flow:0}).filter(v=>v!==7)
- if(!actions.includes(quick.mode))quick.mode=actions[0]
+ if(!actions.includes(quick.mode)){quick.ruling=null;quick.mode=actions[0]}
  if(!m&&quick.def===2)quick.def=0
  const t=findUnit(quick.target),current=activeUnit()
  const next=nextTurnButton()
@@ -3005,7 +3120,7 @@ function showTable(){
  '<div class="line chooseMode"><b>攻击方式</b>'+actions.map(k=>'<button aria-pressed="'+(quick.mode===k)+'" onclick="setAction('+k+')">'+modes[k]+(k===1?' '+w.semi+' 发':k===2?' '+w.full+' 发':'')+'</button>').join('')+'<span class="modeCost">'+costName(attackActions(u,prepareQuick()).at(-1).cost)+'</span></div>'+
  '<div class="substance">'+small((u.role?esc(u.role)+'　':'')+(m?'WS '+w.skill+' · SB '+w.sb:'BS '+w.skill)+(w.note?'　'+esc(w.note):''))+
  (!m&&w.clip&&w.ammo<w.clip&&!w.jammed?'<button type="button" class="mini" title="GM 直接补满，不扣动作" onclick="refillWeapon()">装填至 '+w.clip+' 发</button>':'')+'</div>'+turnBar(u,w))+'</section>'
- const victimBlock='<section class="choice focusCard"><h2 class="targetTitle"><em>3</em> '+(u.grapple?'擒抱对象':'选择目标')+'<span class="grow"></span>'+(t?defenseControls(t):'')+'</h2>'+
+ const victimBlock='<section class="choice focusCard"><h2 class="targetTitle"><em>3</em> '+(u.grapple?'擒抱对象':'选择目标')+'<span class="grow"></span>'+talentButton()+(t?defenseControls(t):'')+'</h2>'+
  (opponents.length?'<div class="targetDeck">'+opponents.map(v=>squadCard(v,true)).join('')+'</div>':
  line(btn('快速添加对手','showNpc()','plus','primary'),btn('再导入角色','openSheets()')))+
  (u.grapple?(t?line(btn('目标资料','targetDetails()','book','mini'),btn('删除目标','removeUnit('+state.units.indexOf(t)+')','','mini removeCombatant')):''):(t?quickOptions(u,t,w):small('请先选择一个目标。')))+'</section>'
@@ -3057,7 +3172,7 @@ function quickOptions(u,t,w){
  const fury='<div class="furyOption">'+chk('qFury','确认正义之怒',quick.fury,"quickField('fury',this.checked)")+'</div>'
  return '<div class="qChoices">'+(melee?'':range+distance)+aim+extra+def+(melee?'':quickCoverFields(t))+fury+'</div>'+protectionCard(u,t,w)+
  '<div class="targetInfo">'+(melee?'':mapRangeButton(u,t))+btn('更多修正、双持与多目标','openDetail()','','mini moreCombat')+btn('目标资料','targetDetails()','book','mini')+btn('删除目标','removeUnit('+state.units.indexOf(t)+')','','mini removeCombatant')+'</div>'+
- quickDiceFields()+'<div id="qNotice"></div><div class="launch"><div id="qOdds"></div><button class="primary" id="qRoll" onclick="quickRoll()">'+ico('roll')+' 掷骰攻击</button></div>'
+ '<div id="qRuling"></div>'+quickDiceFields()+'<div id="qNotice"></div><div class="launch"><div id="qOdds"></div><button class="primary" id="qRoll" onclick="quickRoll()">'+ico('roll')+' 掷骰攻击</button></div>'
 }
 function targetDetails(){
  const u=findUnit(quick.target),i=state.units.indexOf(u)
@@ -3081,7 +3196,7 @@ function prepareQuick(){
  const x=newFight(),u=findUnit(quick.actor),t=findUnit(quick.target)
  if(!u)return x
  const w=issuedHand(u,quick.slot)
- x.h[0]=w
+ x.h[0]=w;x.ruling=quick.ruling
  const second=kitFor(u).findIndex((item,k)=>k!==quick.slot)
  if(second>=0)x.h[1]=issuedHand(u,second)
  x.shooter=u.id;actorTraits(u,x)
@@ -3124,6 +3239,9 @@ function tableOdds(){
  const run=$('qRoll')
  if(!run)return
  run.disabled=true
+ const x=prepareQuick(),u=findUnit(x.shooter)
+ $('qRuling').innerHTML=rulingBanner(x)
+ document.querySelector('.modeCost').textContent=costName(attackActions(u,x).at(-1).cost)
  refreshProtection()
  $('qRF').closest('label').hidden=!quick.fury
  $('qCheck').closest('label').hidden=true
@@ -3135,7 +3253,7 @@ function tableOdds(){
   }
   $('qDiceHint').textContent=''
   validateQuickFields()
-  const x=prepareQuick(),u=findUnit(x.shooter),t=x.ts[0],p=plan(x)[0]
+  const t=x.ts[0],p=plan(x)[0]
   const a=shoot(x,p,{...x.shots[0],die:'01'})
   refreshProtection(x,a.w)
   if(x.byDistance&&$('qRange'))$('qRange').value=a.w.range
@@ -3217,10 +3335,10 @@ function showQuickResult(x,a,ts,work,rows,previous){
  const rollText='攻击 '+a.die+' / '+a.goal+'　'+outcome+spent+(s.check?'　可靠复核 '+s.check:'')
  const after='承伤 '+t.hp+' → '+end.hp+'　累计致命 '+end.crit+(t.cover&&!a.melee?'　掩体 '+t.cover+' → '+end.cover+'（'+coverLabel(t.mask)+'）':'')
  const steps=rows.map(b=>parts[b.loc]+'　['+b.ds.join(' ')+']'+(b.rf.length?' 怒 '+b.rf.join('/'):'')+' 伤害 '+b.raw+' − 掩体 '+b.stop+' − 甲 '+b.block+' − TB '+b.tb+' → '+b.net+(b.level?'　致命 '+b.level+' · '+criticalText(b.w.type,region[b.loc],b.level):''))
- const body=[summary,'受击 TB '+t.tb+'　'+attackActions(u,x).map(a=>a.label+' · '+costName(a.cost)).join('，'),rollText,a.mods.map(([k,v])=>k+sign(v)).join('　'),reactionText,...steps,after].filter(Boolean).join('\n')
+ const body=[summary,rulingText(x),'受击 TB '+t.tb+'　'+attackActions(u,x).map(a=>a.label+' · '+costName(a.cost)).join('，'),rollText,a.mods.map(([k,v])=>k+sign(v)).join('　'),reactionText,...steps,after].filter(Boolean).join('\n')
  f=x
  pendingStrike={ts,cost,body,jams:a.jam?[0]:[]}
- modal('攻击结果',small(esc(summary))+
+ modal('攻击结果',small(esc(summary))+rulingBanner(x,false)+
   '<div class="resultStrip"><div><b>'+a.die+' / '+a.goal+'</b><span>攻击检定</span></div><div><b>'+outcome+'</b><span>'+ (a.ok?a.degree+' 成功度':'未命中')+'</span></div><div><b>'+end.net+'</b><span>净伤害</span></div></div>'+
   (rows.length?'<div class="locLine">'+rows.map(b=>'<span>'+parts[b.loc]+' <b>'+b.net+'</b></span>').join('')+'</div>':'')+
   (reactionText?small(esc(reactionText)):'')+turnAttackHint(u,x)+
@@ -3362,7 +3480,7 @@ function attackActions(u,x){
  const aim=Math.max(...x.h.slice(0,x.flow?2:1).map(h=>h.mode===4||h.inaccurate?0:h.aim))
  if(aim&&aim!==u.aimed)ops.push({key:'aim',label:'瞄准 +'+aim,cost:aim/10})
  const half=!x.flow&&!x.hip&&[0,3].includes(w.mode)&&w.times===1
- ops.push({key:half?'standard':'attack',label:watch?'警戒触发':x.flow?'双持攻击':w.times>1?'连续攻击':modes[w.mode],cost:watch||x.counter?0:half?1:2})
+ ops.push({key:half?'standard':'attack',label:watch?'警戒触发':x.flow?'双持攻击':w.times>1?'连续攻击':modes[w.mode],cost:x.ruling?.cost??(watch||x.counter?0:half?1:2)})
  return ops
 }
 function noteAttack(u,x,jams){
@@ -3390,7 +3508,7 @@ function turnAttackHint(u,x){
  if(w.mode===5)text='直到自己下回合开始不能闪避或招架。'
  if(w.mode===6)text='直到下一动作，闪避和招架 +10。'
  if(w.feint)text='佯攻得手，本次目标不能闪避或招架。'
- if(u.watch&&w.mode===2)text=ops.at(-1).cost?'尚未进入后续回合，普通射击会结束警戒。':'警戒触发，扇区内全员另做 WP −20 抗压制。'
+ if(u.watch&&w.mode===2)text=attackActions(u,{...x,ruling:null}).at(-1).cost?'尚未进入后续回合，普通射击会结束警戒。':'警戒触发，扇区内全员另做 WP −20 抗压制。'
  return (text?small(text):'')+warnings
 }
 
@@ -3889,9 +4007,9 @@ function makeBestiary(){
  enemy(cult,337,'教团新徒','Cult Initiate',[25,25,30,3,30,30,35,10,0,3],[hand(20),blade],{traits:['坚定信仰']})
  enemy(cult,337,'狂信徒','Cult Fanatic',[25,25,30,3,40,30,45,10,0,3],[hand(5),blade],{traits:['无畏','狂暴','坚定信仰'],tips:['狂暴须主动发动，生效后在详细判定勾选。']})
  enemy(cult,337,'教团术士','Cult Magus',[25,25,30,3,30,30,40,15,body(4),3],[hand(20),blade],
-  {traits:['抵抗（灵能）','顽强意志','坚定信仰','灵能等级 2'],tips:['按 WP 加值的 1.5 倍选小灵能，此处为 6 项。施术须能说话和做手势，耗完整动作，阈值 +2。灵能现象和亚空间危害掷骰 +20。'],correction:2})
+  {traits:['抵抗（灵能）','顽强意志','坚定信仰','灵能等级 2','教团巫术'],tips:['按 WP 加值的 1.5 倍选小灵能，此处为 6 项。施术须能说话和做手势，耗完整动作，阈值 +2。灵能现象和亚空间危害掷骰 +20。'],correction:2})
  enemy(cult,345,'巫师','Witch',[25,25,30,3,30,30,40,15,body(4),3],[hand(20),hand(25)],
-  {traits:['抵抗（灵能）','顽强意志','坚定信仰','灵能等级 3'],tips:['感知存在、白噪音，以及 p.345 的四种法术组合之一。施术限制见 p.337。'],correction:2})
+  {traits:['抵抗（灵能）','顽强意志','坚定信仰','灵能等级 3','教团巫术'],tips:['感知存在、白噪音，以及 p.345 的四种法术组合之一。施术限制见 p.337。'],correction:2})
  enemy(cult,342,'变种人','Mutant',[22,22,36,3,36,22,25,12,0,2],[club],
   {traits:['突变'],tips:['选 1 项突变，另有 50% 概率增加 1d5−1 项。按效果调整属性。未列近战训练。']})
  enemy(cult,342,'畸变怪','Mutant Abomination',[27,22,41,4,36,22,25,17,0,2],[hand(19),melee('斧',1,{old:true,note:'不平衡'})],
@@ -3906,76 +4024,78 @@ function makeBestiary(){
   {dodge:10,traits:['快速反应','冲刺']})
  enemy(human,344,'屠夫','Slaughterman',[25,20,35,3,30,30,30,10,0,3],[chainAxe],{tips:['链锯斧数据见 p.345。']})
  enemy(machineGroup,338,'战斗机仆','Combat Servitor',[30,15,50,5,40,15,30,10,6,1],[chainAxe,metalFist],
-  {traits:['机械体 4','装甲板','黑暗视觉'],tips:[machine,'机械拳不能招架。']})
+  {traits:['机械体 4','装甲板','黑暗视觉','强化五感（视觉）','天生武器（拳）'],tips:[machine,'机械拳不能招架。']})
  enemy(machineGroup,340,'枪械机仆','Gun Servitor',[15,30,50,5,40,15,30,10,6,1],
   [gun(0,'双联自动枪',{single:false,semi:4,full:20,bonus:4,tear:true,note:'撕裂 · 装填需完整动作'}),metalFist],
-  {traits:['机械体 4','装甲板','自动稳定','黑暗视觉','仅天生武器'],tips:[machine,'双联枪按勘误，不能单发。'],correction:2})
+  {traits:['机械体 4','装甲板','自动稳定','黑暗视觉','强化五感（视觉）','仅天生武器'],tips:[machine,'双联枪按勘误，不能单发。'],correction:2})
  enemy(machineGroup,344,'劳役机仆','Servitor Drone',[15,15,50,5,40,15,30,10,4,1],[metalFist],{traits:['机械体 4',...natural],tips:[machine]})
  enemy(machineGroup,341,'重修机仆','Repair Servitor',[15,15,50,10,40,15,30,10,4,1],
   [['冲撞',1],['切割',3],['灼烧',0]].map(([k,type])=>melee('维修工具 · '+k,5,{type,old:true})),
   {traits:['机械体 4','超常力量 ×2',...natural],tips:[machine,'三种伤害按当次使用的工具选一项。']})
  enemy(beast,347,'暮色潜猎者','Dusk Stalker',[52,0,43,4,40,53,28,20,[0,2,2,4,2,2],5],[melee('骨刺',1,{old:true})],
-  {dodge:10,traits:['恐惧 2','迅捷攻击','难以命中','黑暗视觉',...natural]})
+  {dodge:10,traits:['恐惧 2','迅捷攻击','难以命中','黑暗视觉','轻身坠','天生护甲（四肢 2、躯干 4）',...natural]})
  enemy(beast,347,'格洛克斯兽','Grox',[25,0,62,6,65,11,38,22,[4,2,2,4,2,2],4],[melee('蹄爪',0,{old:true,type:1})],
-  {size:10,traits:['兽性','野蛮冲锋','践踏',...natural],tips:['冲锋伤害 +3 已自动计算。前肢沿用腿甲 2，非人形部位由 GM 核对。']})
+  {size:10,traits:['兽性','野蛮冲锋','践踏','四足','天生护甲（腿 2、躯干与头 4）',...natural],tips:['冲锋伤害 +3 已自动计算。前肢沿用腿甲 2，非人形部位由 GM 核对。']})
  enemy(beast,348,'夜翼兽','Nightwing',[26,0,23,2,30,42,48,5,0,3],[bite(1)],
-  {size:-10,dodge:0,traits:['恐惧 1','飞行 6','无畏','声呐',...natural],tips:['1 m 内无呼吸装置者过 T，失败则眩晕至少 1 轮（1d10−TB）。吸附后每轮损失 1d10 点 T 并增加 1 级虚弱，力量对抗可挣脱。']})
+  {size:-10,dodge:0,traits:['恐惧 1','飞行 6','无畏','声呐','兽性','麻醉粉尘','吸血撕咬',...natural],tips:['1 m 内无呼吸装置者过 T，失败则眩晕至少 1 轮（1d10−TB）。吸附后每轮损失 1d10 点 T 并增加 1 级虚弱，力量对抗可挣脱。吸附时近战攻击夜翼兽 +20。']})
  enemy(beast,348,'剑齿狼','Sabre-Wolf',[38,0,40,4,35,40,35,18,0,8],[bite(2)],
-  {traits:['兽性','狂怒冲锋','冲刺','击倒','黑暗视觉',...natural]})
+  {traits:['兽性','狂怒冲锋','冲刺','击倒','黑暗视觉','四足','强化五感（听觉、视觉、嗅觉）','天赋异禀（潜行）',...natural]})
  enemy(beast,348,'肉食巨蜥','Saurian Carnosaur',[42,0,65,12,58,31,38,40,2,6],[bite(2,{tear:true,flex:true,note:'撕裂 · 巨颚不能被招架'})],
-  {tb:10,size:20,traits:['无畏','超常力量 ×2','超常坚韧 ×2',...natural],tips:['前肢按腿甲 2。巨颚不能被招架，已套用禁止招架。']})
+  {tb:10,size:20,traits:['无畏','超常力量 ×2','超常坚韧 ×2','巨颚','强化五感（嗅觉）','四足','天生护甲 2',...natural],tips:['前肢按腿甲 2。巨颚不能被招架，已套用禁止招架。']})
  enemy(beast,349,'驮兽','Beast of Burden',[25,0,50,5,40,30,10,15,0,6],[bite(1),melee('蹄击',1,{type:1,old:true})],
-  {traits:['兽性','稳固',...natural],correction:2})
- enemy(beast,349,'凶兽','Ferocious Creature',[30,0,30,3,30,30,40,12,0,6],[bite(0)],{traits:['兽性','冲刺',...natural],tips:['可用作战犬、野狼或大型猫科动物。']})
+  {traits:['兽性','稳固','四足',...natural],correction:2})
+ enemy(beast,349,'凶兽','Ferocious Creature',[30,0,30,3,30,30,40,12,0,6],[bite(0)],{traits:['兽性','冲刺','四足',...natural],tips:['可用作战犬、野狼或大型猫科动物。']})
  enemy(beast,349,'小型走兽','Walking Creature',[25,0,20,2,20,30,20,6,0,4],[bite(-4)],
-  {size:-10,traits:['兽性',...natural],tips:['可用于巨鼠或野猫。咬击总伤害为 1d10−2。'],correction:3})
+  {size:-10,traits:['兽性','四足',...natural],tips:['可用于巨鼠或野猫。咬击总伤害为 1d10−2。'],correction:3})
 
  const daemonClaws=melee('尖牙利爪',0,{old:true,tear:true})
- const spirit=(defTB,traits=[],tips=[],rest={})=>({defTB,traits:['恶魔','黑暗视觉','来自彼岸','亚空间不稳定',...traits],
+ const spirit=(defTB,traits=[],tips=[],rest={})=>({defTB,traits:['恶魔','恶魔威压','黑暗视觉','来自彼岸','亚空间不稳定',...traits],
   tips:['恶魔防御 TB 已翻倍。对灵能力量、灵能武器（Force）、神圣攻击或其他恶魔的伤害，改用 TB '+defTB/2+'。免疫毒素、疾病。',(traits.includes('恐惧 4')?'25':'20')+' m 内意志检定 −10。',...tips],...rest})
  enemy(daemon,350,'屠戮恶魔','Charnel Daemon',[48,20,55,10,53,50,50,30,0,5],[{...daemonClaws,pen:3}],
-  spirit(10,['恐惧 4','狂暴','迅捷攻击','闪电攻击','闪电反射','难以命中','超常力量 ×2',...natural],['每杀死一名活物，恢复 1d10 点承伤。'],{dodge:0,initBonus:10,correction:3}))
+  spirit(10,['恐惧 4','狂暴','迅捷攻击','闪电攻击','闪电反射','难以命中','超常力量 ×2','冲刺','杀戮滋养',...natural],['每杀死一名活物，恢复 1d10 点承伤。'],{dodge:0,initBonus:10,correction:3}))
  enemy(daemon,351,'次级恶魔','Incarnate Lesser Daemon',[35,25,35,3,40,30,40,15,0,3],[daemonClaws],spirit(8,['恐惧 3',...natural]))
  enemy(daemon,351,'恐虐放血鬼','Bloodletter',[55,25,55,5,40,30,40,15,6,3],
   [melee('巨斧',0,{dice:2,pen:4,two:true,note:'笨重 · 不能用于招架'}),{...daemonClaws,note:'亚空间武器，普通护甲需手动忽略'}],
-  spirit(8,['恐惧 3','狂暴','迅捷攻击','不能招架'],['巨斧与天生武器均不能用于招架。'],{correction:3}))
+  spirit(8,['恐惧 3','狂暴','迅捷攻击','不能招架','天生护甲 6','天生武器（爪牙）','亚空间武器（仅爪牙）'],['巨斧与天生武器均不能用于招架。'],{correction:3}))
  enemy(daemon,351,'色孽魅魔','Daemonette',[35,25,35,3,40,50,40,15,0,5],[melee('螯钳',2,{pen:3,tear:true,old:true})],
-  spirit(8,['恐惧 3','迅捷攻击',...natural],['看见它或与其交战的活物每轮过 WP，失败则本轮只能做一个部分动作。'],{dodge:0,correction:3}))
+  spirit(8,['恐惧 3','迅捷攻击','致命诱惑','强化五感（全部）',...natural],['看见它或与其交战的活物每轮过 WP，失败则本轮只能做一个部分动作。'],{dodge:0,correction:3}))
  enemy(daemon,352,'混沌怒妖','Fury',[45,25,45,4,40,40,40,15,0,4],[daemonClaws],spirit(8,['恐惧 3','飞行 8','狂怒突击',...natural]))
  enemy(daemon,352,'奸奇惧妖','Horror',[35,25,35,3,40,30,50,20,0,3],[melee('尖牙利爪',0,{type:0,old:true})],
-  spirit(8,['恐惧 3','再生','灵能等级 3',...natural],['免疫亚空间危害。火矢、漂浮和灵能尖啸另判。']))
+  spirit(8,['恐惧 3','再生','灵能等级 3','奸奇之火',...natural],['免疫亚空间危害。火矢、漂浮和灵能尖啸另判。']))
  enemy(daemon,354,'纳垢瘟疫使者','Plaguebearer',[35,25,35,3,50,30,40,20,0,3],[melee('瘟疫剑',0,{pen:2,toxic:true,note:'平衡 · 剧毒 1d10'}),daemonClaws],
-  spirit(10,['恐惧 3'],['伤口自动感染。近身呕吐为部分动作，过 BS，可闪避。命中 1d10+5，致命改为 3d10 点 T 伤害，手判。'],{correction:3}))
+  spirit(10,['恐惧 3','感染伤口','瘟疫呕吐','天生武器（爪牙）'],['伤口自动感染。近身呕吐为部分动作，过 BS，可闪避。命中 1d10+5，致命改为 3d10 点 T 伤害，手判。'],{correction:3}))
  const slugga=gun(4,'兽人手枪',{rangeM:20,semi:3,full:0,bonus:4,inaccurate:true,note:'不精准 · 兽人使用免除不可靠'})
  const shoota=gun(0,'兽人突突枪',{rangeM:60,bonus:4,inaccurate:true,note:slugga.note})
  const choppa=melee('兽人砍刀',1,{tear:true,pen:2,note:'撕裂 · 不平衡 · 粉碎猛击另加 2（自动）'})
  const mob='10 m 内每多一名兽人，对恐惧与压制的 WP 加 10。'
- const orks=['发达肌肉','粉碎猛击','狂怒突击','铁颚','街头格斗','顽强体魄','超常坚韧 ×2','野蛮冲锋']
+ const orks=['发达肌肉','粉碎猛击','狂怒突击','铁颚','街头格斗','顽强体魄','超常坚韧 ×2','野蛮冲锋','群体法则','稳固','坚忍体魄']
  const orkTips=[mob,'冲锋伤害 +3 已自动计算。按 p.102，兽人使用这些枪械时免除不可靠。']
  enemy(xenos,98,'兽人小子','Ork Boy',[37,19,46,4,44,30,26,12,body(2),[3,6,12,18]],[slugga,choppa],{tb:8,traits:orks,tips:orkTips})
  enemy(xenos,98,'兽人枪小子','Ork Boy · Shoota',[37,19,46,4,44,30,26,12,body(2),[3,6,12,18]],[shoota,choppa],{tb:8,traits:orks,tips:orkTips})
  enemy(xenos,99,'兽人头目','Ork Nob',[46,19,49,8,47,39,32,21,body(2),3],[shoota,choppa],
-  {size:10,tb:8,initBonus:6,traits:[...orks,'超常力量 ×2','恐惧 1','闪电反射'],tips:orkTips})
+  {size:10,tb:8,initBonus:6,traits:[...orks,'超常力量 ×2','恐惧 1','闪电反射','军纪严明','气势威严'],tips:orkTips})
  enemy(xenos,100,'屁精','Gretchin',[18,34,18,1,19,36,22,7,0,4],[{...slugga,reliability:2,note:'不精准 · 不可靠'},hand(25)],
-  {size:-10,tb:2,dodge:0,traits:['超常坚韧 ×2'],tips:[mob,'未列实体弹手枪训练，使用时核对未训罚值。']})
+  {size:-10,tb:2,dodge:0,traits:['超常坚韧 ×2','群体法则','强化五感（听觉）'],tips:[mob,'未列实体弹手枪训练，使用时核对未训罚值。']})
  enemy(xenos,101,'战斗史古格','Attack Squig',[35,0,34,3,22,33,28,12,0,[3,6,9,24]],[bite(3,{tear:true})],
   {tb:4,traits:['兽性','超常坚韧 ×2','狂怒突击',...natural]})
  const pistol=gun(4,'星镖手枪',{rangeM:20,semi:3,full:5,type:3,pen:4,clip:40,reload:4,reliability:1,note:'可靠 · 装填需 2 个完整动作'})
  const eldarKnife={...mono,quality:2,note:'极品 · 自动计入工艺加成'}
  enemy(xenos,79,'灵族复仇者','Dire Avenger',[55,52,32,3,33,51,42,15,6,5],
   [gun(0,'复仇者星镖枪',{rangeM:80,bonus:4,type:3,pen:4,reliability:1,tear:true,note:'可靠 · 撕裂 · 强力射击另加 2（自动）'}),pistol,eldarKnife],
-  {initBonus:20,dodge:10,traits:['战斗大师','拨挡射弹','难以命中','移动射击','闪电反射','强力射击','钢铁神经','超常敏捷 ×2'],
+  {initBonus:20,dodge:10,traits:['战斗大师','拨挡射弹','难以命中','移动射击','闪电反射','强力射击','钢铁神经','超常敏捷 ×2',
+   '反戈一击','双人夹击','快速拔枪','快速反应','跃起','冲刺','见惯不惊','轻身坠','强化五感（视觉、听觉）'],
    tips:['主武器按 p.79 的人物栏用穿甲 4、弹夹 30，与 p.85 装备表有别。手枪属性按 p.85。']})
  enemy(xenos,81,'灵族游侠','Eldar Ranger',[45,55,31,3,32,50,36,11,exceptHead(4),5],
   [gun(3,'游侠长步枪',{rangeM:200,pen:2,note:'瞄准后穿甲须手改，部分动作 4，完整动作 6'}),pistol,eldarKnife],
-  {initBonus:10,dodge:0,traits:['武器大师','致命射击','Deadeye Shot','神射手','超常敏捷 ×2'],tips:['长步枪瞄准后的特殊穿甲和手枪属性见 p.85。']})
- const tyranids=['恐惧 2','黑暗视觉','多臂','左右开弓','粉碎猛击','侧步','难以命中','迅捷攻击','闪电攻击','闪电反射','超常敏捷 ×2',...natural]
+  {initBonus:10,dodge:0,traits:['武器大师','致命射击','Deadeye Shot','神射手','超常敏捷 ×2','快速反应','跃起','冲刺','见惯不惊','轻身坠','强化五感（视觉、听觉）'],tips:['长步枪瞄准后的特殊穿甲和手枪属性见 p.85。']})
+ const tyranids=['恐惧 2','黑暗视觉','多臂','左右开弓','粉碎猛击','侧步','难以命中','迅捷攻击','闪电攻击','闪电反射','超常敏捷 ×2','跃起','超常速度','强化天生武器',...natural]
  enemy(xenos,90,'基因窃取者','Genestealer',[65,0,55,5,60,60,45,16,4,12],
   [melee('撕裂利爪',0,{tear:true,pen:7,note:'撕裂 · 已将粉碎猛击计入总加值 +7'})],
-  {initBonus:24,dodge:10,traits:[...tyranids,'无畏','来自彼岸'],tips:['采用档案所列利爪总伤害 1d10+7，按包含粉碎猛击处理。多臂连击与感染另判。']})
+  {initBonus:24,dodge:10,traits:[...tyranids,'无畏','来自彼岸','抵抗（灵能、寒冷、毒素）','基因窃取者之吻','天生护甲 4'],tips:['采用档案所列利爪总伤害 1d10+7，按包含粉碎猛击处理。多臂连击与感染另判。']})
  enemy(xenos,94,'利卡特','Lictor',[65,0,63,12,60,50,45,25,2,6],
   [melee('撕裂巨爪',0,{tear:true,note:'撕裂 · 已将粉碎猛击计入总加值 +14'})],
-  {size:20,initBonus:20,dodge:10,traits:[...tyranids,'超常力量 ×2','狂怒冲锋','狂怒突击','盲斗','战斗大师','异常生理'],
+  {size:20,initBonus:20,dodge:10,traits:[...tyranids,'超常力量 ×2','狂怒冲锋','狂怒突击','盲斗','战斗大师','异常生理',
+   '稳固','杀手之击','轻身坠','强化五感（全部）','冲刺','快速反应','变色鳞','摄食触须','肉钩','四足','剧毒体质','超常感知 ×2','天生护甲 2'],
    tips:['采用档案所列巨爪总伤害 1d10+14，按包含粉碎猛击处理。察觉它 −30。变色鳞、触须、肉钩和毒素另判。']})
  return npcs
 }
@@ -5533,6 +5653,757 @@ function showDoc(){
 }
 function enlargeDispatch(){$('proof')?.click()}
 
+
+// Dark Heresy 1e. Page numbers refer to the printed Rulebook and Errata v3.0.
+// IDs identify rules, not translated labels. In particular, Berserk Charge and
+// the creature trait Brutal Charge have different effects despite a shared translation.
+function coreTalentRows(){
+ return [
+  // 双持与多次攻击
+  ['ambi','左右开弓','Ambidextrous','双巧手|双手灵巧|双手同利','单用副手免 −20。普通双持若没有相应双武器天赋，主手 −10、副手 −30。两项齐备则每手 −10。','核心 p.113 · 勘误 p.11'],
+  ['twB','双武器（射击）','Two-Weapon Wielder (Ballistic)','双武器射击|双武器持用（射击）|双武器攻击（射击）|双武器攻击（远程）|双武器（远程）|双武器持用（远程）|双武器使用（射击）|双武器使用（远程）|双持射击|Two Weapon Wielder (Ballistic)|Two-Weapon Wielder (Ranged)|Two-Weapon Wielder (BS)','完整动作，两枪各攻一次，均 −20，副手不再另扣。混持近战武器须兼备近战版，否则按无双武器天赋处理。','核心 p.122 · 勘误 p.11'],
+  ['twM','双武器（近战）','Two-Weapon Wielder (Melee)','双武器近战|双武器持用（近战）|双武器攻击（近战）|双武器攻击（格斗）|双武器（格斗）|双武器持用（格斗）|双武器使用（近战）|双武器使用（格斗）|双持近战|Two Weapon Wielder (Melee)|Two-Weapon Wielder (WS)','完整动作，两把近战武器各攻一次，均 −20，副手不再另扣。混持枪械须兼备射击版，否则按无双武器天赋处理。','核心 p.122 · 勘误 p.11'],
+  ['slinger','枪手','Gunslinger','枪战能手|双枪手','双手各持手枪且有双武器（射击）时，每手罚值从 −20 降至 −10。兼有左右开弓则两手均免双持罚值。','核心 p.116 · 勘误 p.7、12'],
+  ['independent','独立瞄准','Independent Targeting','独立目标|独立锁定','两把远程武器分射时，两个目标可相距超过 10 米。单枪连射分配额外命中的距离限制照常。','核心 p.117 · 勘误 p.11'],
+  ['dualShot','双重射击','Dual Shot','双枪齐射|双枪合击|双枪合射','完整动作，双手枪对同一目标只检定一次 BS，免双持 −20。可瞄准，任一红点共 +10。成功两发皆中，分别扣甲，合计只扣一次 TB。一次闪避可避开两发。','核心 pp.114–115 · 勘误 p.7、12'],
+  ['dualStrike','双重打击','Dual Strike','双重攻击|双武器合击|双刃合击','完整动作，双近战武器对同一目标只检定一次 WS，免双持 −20，可瞄准。成功两击皆中，分别扣甲，合计只扣一次 TB。一次闪避或招架可挡下两击。','核心 p.115 · 勘误 p.7、12'],
+  ['swift','迅捷攻击','Swift Attack','迅速攻击|迅捷打击','完整动作，同一近战武器攻击 2 次。有相应双武器天赋时，另一手可另攻 1 次。混持需两版天赋。冲锋不能追加攻击。','核心 p.122 · 勘误 p.8、12'],
+  ['lightning','闪电攻击','Lightning Attack','闪电打击','取代迅捷攻击。完整动作，同一近战武器攻击 3 次。有相应双武器天赋时，另一手可另攻 1 次。混持需两版天赋。不可配双重打击或冲锋。','核心 p.117 · 勘误 p.8、12'],
+
+  // 射击、武器与瞄准
+  ['master','武器大师','Arms Master','武器熟悉|军械大师','使用未受训的远程武器时，命中罚值从 −20 改为 −10。','核心 p.113'],
+  ['biceps','发达肌肉','Bulging Biceps','稳健肌肉|发达肱二头肌|肌肉发达','重型武器未架设也可半自动或全自动射击。未架设的命中 −30 仍保留。','核心 p.113、127'],
+  ['marks','神射手','Marksman','远射手','忽略远距离与极远距离的射击罚值。仍须在武器最大射程内。','核心 p.118 · 勘误 p.8'],
+  ['deadeye','准确射击','Deadeye Shot','死眼射击|Dead Eye Shot','指定部位的罚值从 −20 改为 −10。有精确射击时由后者取代。半自动、全自动不能指定部位。','核心 p.114、121、198'],
+  ['sharpshooter','精确射击','Sharpshooter','神枪手|Sharp Shooter','取代准确射击，指定部位免 −20。半自动、全自动仍不能指定部位。','核心 p.121、198'],
+  ['mighty','强力射击','Mighty Shot','强力射手|强劲射击','远程武器每次造成的伤害 +2。贴身以手枪射击仍属远程攻击。','核心 p.119 · 勘误 p.11'],
+  ['crack','致命射击','Crack Shot','致命一枪','远程攻击产生致命伤害时，致命伤害再 +2。普通伤害不加。','核心 p.114'],
+  ['cleanseAndPurify','净化之火','Cleanse and Purify','净化与洁净|Cleanse & Purify','你的喷火器攻击使目标为避免被命中而做的敏捷检定 −20。另计未受训或重武器未架设给目标的加值。','核心 p.113、128 · 勘误 p.8'],
+  ['hip','移动射击','Hip Shooting','腰射|行进射击','完整动作，最多移动全速距离并用手枪单发攻击 1 次。若有双武器（射击）且持两把手枪，可各单发攻击 1 次。','核心 p.117 · 勘误 p.12'],
+  ['blind','盲斗','Blind Fighting','盲战','烟、雾、黑暗等遮蔽视线造成的战斗罚值减半。例如黑暗中 WS −10、BS −15。','核心 p.113、198'],
+  ['rapidReload','快速装填','Rapid Reload','快速装弹|快速换弹','装填时间减半，向下取整至部分动作。原需部分动作则改为自由动作，原需完整动作则改为部分动作。','核心 p.121'],
+  ['quickDraw','快速拔枪','Quick Draw','即时备战|快速拔出|快拔|快速拔刀','以自由动作备好手枪、基本远程武器或可单手使用的近战武器。重型与仅能双手使用的近战武器不适用。','核心 p.121 · 勘误 p.8'],
+  ['technicalKnock','一敲就好','Technical Knock','技术敲击|技术性敲击','接触枪械后以部分动作解除卡壳。每轮限一把。','核心 p.122'],
+  ['gunBlessing','枪械祝福','Gun Blessing','枪械赐福','完整动作，智力检定成功可解除 10 米内至多等于智力加值把枪械的卡壳。','核心 p.116'],
+
+  // 近战
+  ['berserk','狂怒冲锋','Berserk Charge','狂暴冲锋|Berserker Charge','冲锋时 WS 改为 +20，替代通常的 +10。仅作一次近战攻击。勿与伤害 +3 的 Brutal Charge 混用。','核心 p.113 · 勘误 p.12'],
+  ['crush','粉碎猛击','Crushing Blow','猛力打击|粉碎打击|强力打击','近战伤害 +2。贴身用手枪射击不享受。若档案伤害已含这项加值，勿重复增加。','核心 p.114 · 勘误 p.11'],
+  ['cripple','致残打击','Crippling Strike','极限打击|致残一击','近战武器造成致命伤害时，可再增加 1d5−1 点致命伤害。','核心 p.114'],
+  ['street','街头格斗','Street Fighting','街道斗殴|街头斗殴','徒手或用刀造成致命伤害时，致命伤害再 +2。普通伤害不加。','核心 p.122'],
+  ['preciseBlow','精确击打','Precise Blow','精准打击|精确打击|精准一击','用近战武器指定部位时，免除通常的 −20。','核心 p.120'],
+  ['sureStrike','稳健一击','Sure Strike','稳准一击|稳固打击','近战命中后可用命中骰的原数或倒序数定位，自选其一。例如 37 可取 37 或 73。','核心 p.122'],
+  ['blademaster','剑术大师','Blademaster','刀剑大师|剑刃大师|Blade Master','以任何剑或刀攻击未中，每轮可重掷其中一次。链锯剑、动力剑等也适用。','核心 p.113'],
+  ['team','双人夹击','Double Team','双人战队|双人配合|协同夹击','与同伴围攻同一敌人，持有者 WS 额外 +10。两人都有时各额外 +20。与通常人数优势累加。','核心 p.114'],
+  ['hate','仇敌','Hatred','宿敌|憎恨|仇恨|憎恶','仅攻击所选种族或群体时，攻击用 WS 检定 +10。先核对敌方身份。','核心 p.117'],
+  ['litanyOfHate','憎恶祷告','Litany of Hate','仇恨祷文|憎恨祷文','完整动作，魅力检定成功可让周围同伴分享仇敌加成，人数上限为社交加值。对该仇敌 WS +10，持续到遭遇结束。','核心 p.117'],
+  ['counter','反戈一击','Counter-attack','反击|招架反击|反击攻击|Counterattack|Counter Attack','成功招架后，可立刻用刚才招架的武器反击攻击者一次。该次检定 −20。','核心 p.114'],
+  ['assassinStrike','杀手之击','Assassin Strike','刺客打击|刺客一击|刺客突袭','与敌接战并做出近战攻击后，可检定特技。成功则以自由动作移动半速距离，对方不能借机追击。','核心 p.113'],
+  ['disarm','缴械','Disarm','武器卸除|卸除武器|解除武装','完整动作，与手持近战武器的交战者对抗 WS。胜则对方武器掉在脚边，达 3 个成功度时还能夺走武器。','核心 p.114'],
+  ['takedown','击倒','Takedown','击昏|擒拿|制伏|制服|Take Down','部分动作，在 WS 检定前声明。若本会造成至少 1 点伤害，取消伤害，目标 T 失败则眩晕 1 轮。另可用常规完整动作击晕并免 WS −20。','核心 p.122、191'],
+  ['furiousAssault','狂怒突击','Furious Assault','狂热袭击|狂暴突击|狂怒突袭','全力攻击命中后，可消耗反应再攻一次。保留原攻击的所有加减值。','核心 p.116'],
+  ['frenzy','狂暴','Frenzy','暴怒','准备 1 轮，从下轮至战斗结束 WS、S、T、WP +10，BS、Int −20。尽量接近最近敌人并全力近战。免恐惧、压制、眩晕及虚弱影响。禁止招架、退逃及使用灵能，除非另有豁免。','核心 p.116 · 勘误 p.7'],
+  ['battleRage','战斗狂怒','Battle Rage','战斗狂暴','狂暴时仍可花反应招架。全力攻击本身的反应限制仍须核对。','核心 p.113、190'],
+  ['mentalRage','狂野灵魂','Mental Rage','精神狂怒|心灵狂怒','狂暴期间仍可使用灵能。','核心 p.119'],
+  ['flagellant','苦修者','Flagellant','自鞭者|鞭笞者','每日苦修 20 分钟并自受 1 点不可治疗的伤害后，抗精神控制及恶性变异的 WP +10。若有狂暴，可用自由动作进入。当天未苦修则所有检定 −5。','核心 p.116'],
+
+  // 防御、伤势和抗性
+  ['combatMaster','战斗大师','Combat Master','格斗专家|格斗大师|格斗专家/格斗大师|近战大师','与你近战的敌人无法因人数占优获得加值。','核心 p.114'],
+  ['step','侧步','Step Aside','灵活侧步|侧身闪避','每轮额外获得 1 次仅能用于闪避的反应。同一次攻击只能尝试闪避一次。','核心 p.122'],
+  ['wall','钢墙','Wall of Steel','铜墙铁壁|钢铁之墙|钢铁之壁','每轮额外获得 1 次仅能用于招架的反应。同一次攻击只能尝试招架一次。','核心 p.122'],
+  ['deflect','拨挡射弹','Deflect Shot','拨档飞箭|拨挡飞箭|格挡射弹|拨挡射击','可消耗反应招架投掷武器或原始武器的远程攻击。','核心 p.114'],
+  ['hard','难以命中','Hard Target','棘手目标|难缠目标','奔跑或冲锋后，直至你下回合开始，敌人以远程武器攻击你时 BS −20。','核心 p.116'],
+  ['grit','顽强体魄','True Grit','皮糙肉厚|真正坚韧|坚韧不拔','先扣护甲、TB 和剩余伤口。只有本次新增的致命伤害减半，向上取整。','核心 p.122'],
+  ['iron','铁颚','Iron Jaw','铁头|铁下巴|铁颌','将陷入眩晕时可做 T 检定，成功则免除这次眩晕。','核心 p.117'],
+  ['dieHard','命硬','Die Hard','不易死|顽强求生','失血时，为避免死亡可掷两次。','核心 p.114'],
+  ['soundConstitution','健壮体格','Sound Constitution','健壮体质|强健体魄|强健体质','每次取得增加 1 点伤口上限。若已计入人物卡，无须在战斗中再加。','核心 p.121'],
+  ['hardy','坚忍体魄','Hardy','顽健|健壮','治疗和恢复伤害时一律按轻伤计算。受击时不减伤。','核心 p.116'],
+  ['resistance','抵抗','Resistance','抗性|抵抗力','对所选项目的抵抗或规避检定 +10。核对寒冷、恐惧、高热、毒素或灵能等具体类别。','核心 p.121'],
+  ['fearless','无畏','Fearless','无所畏惧|无惧','免疫恐惧和压制。脱离战斗或退缩前必须先通过 WP 检定。','核心 p.115'],
+  ['nerves','钢铁神经','Nerves of Steel','悍不畏死|钢铁般的神经','为避免或摆脱压制而进行的 WP 检定失败时可重掷。','核心 p.119'],
+  ['unshakeableFaith','坚定信仰','Unshakeable Faith','信仰坚定|坚定的信仰|Unshakable Faith','抵抗恐惧的 WP 检定失败时可重掷。','核心 p.122'],
+  ['insanelyFaithful','狂热信仰','Insanely Faithful','狂热虔信','掷惊骇效果表时可掷两次，采用较有利的结果。','核心 p.117'],
+  ['jaded','见惯不惊','Jaded','见怪不怪|麻木','目睹血腥、暴力、死亡等世俗恐怖不增加疯狂点。超自然恐怖照常生效。','核心 p.117'],
+  ['ironDiscipline','军纪严明','Iron Discipline','铁纪|钢铁纪律','能看见你的下属可重掷抵抗恐惧或压制失败的 WP 检定，人数上限为你的 WP 加值。正式队长的队员也可受益。','核心 p.117 · 勘误 p.7'],
+  ['intoTheJawsOfHell','出生入死','Into the Jaws of Hell','深入地狱|直入地狱','能看见你的部下免疫恐惧和压制。','核心 p.117'],
+
+  // 先攻、警戒和移动
+  ['lightningReflexes','闪电反射','Lightning Reflexes','闪电反应','先攻掷 1d10 加两倍敏捷加值。若先攻修正已按双倍录入，勿重复增加。','核心 p.117'],
+  ['paranoia','谨小慎微','Paranoia','偏执|偏执狂|多疑','先攻 +2。GM 可暗掷感知，看是否觉察隐蔽威胁。','核心 p.119'],
+  ['rapidReaction','快速反应','Rapid Reaction','迅速反应|迅捷反应','被突袭或伏击时可检定敏捷。成功则正常行动。','核心 p.121'],
+  ['lightSleeper','轻度睡眠','Light Sleeper','浅眠|浅睡','睡眠中判定察觉、受突袭或紧急起身时视为醒着。','核心 p.117'],
+  ['heightenedSenses','强化五感','Heightened Senses','增强感官|强化感官|敏锐感官|强化感知','涉及所选感官的检定 +10。视觉强化不提供 BS 加值。','核心 p.117 · 勘误 p.7'],
+  ['leap','跃起','Leap Up','鲤鱼打挺|跳起|迅速起身','倒地后可用自由动作起身。','核心 p.117'],
+  ['sprint','冲刺','Sprint','飞跑|疾跑','全速移动可多走等于敏捷加值的米数。奔跑时可将本轮距离翻倍。连续两个回合使用则增加 1 级虚弱。','核心 p.121'],
+  ['catfall','轻身坠','Catfall','猫落|猫之落地|Cat Fall','坠落时可用自由动作检定敏捷。成功则计算伤害的高度减少敏捷加值米，每个成功度再减同样距离。','核心 p.113'],
+  ['airOfAuthority','气势威严','Air of Authority','威严气场|威严仪态','指挥成功可影响 1d10 加社交加值名非敌对 NPC。对非部属指挥检定 −10。','核心 p.113 · 勘误 p.7'],
+  ['talented','天赋异禀','Talented','天资卓越','使用所选技能时检定 +10，例如天赋异禀（闪避）只给闪避检定加值。先核对卡面是否已计入。','核心 p.122'],
+
+  // 灵能与精神防御
+  ['psyRating','灵能等级','Psy Rating','灵能评级|Psi Rating|Psyker Rating','通常掷 1 至灵能等级枚 d10，总和加意志加值。聚焦灵能视同标准攻击。每轮限发动一项，抵抗附身除外。','核心 pp.120–121、161 · 勘误 p.9'],
+  ['minorPsychicPower','额外次级灵能','Minor Psychic Power','次级灵能|小灵能','额外掌握一项次级灵能，按所选能力判定。不会增加每轮施展次数。','核心 p.119 · 勘误 p.9'],
+  ['psychicPower','额外灵能','Psychic Power','额外灵能力量','从已知学派中额外掌握一项灵能，按该能力的动作与阈值判定。不会增加每轮施展次数。','核心 p.121 · 勘误 p.9'],
+  ['disciplineFocus','学科专攻','Discipline Focus','学派专精|灵能专精','施展所选学派的灵能时，灵能掷骰总值 +2。','核心 p.114'],
+  ['powerWell','优异灵能','Power Well','灵能之井|灵能源泉','施展灵能时掷骰总值 +1。重复取得可累加。','核心 p.120'],
+  ['corpusConversion','灵肉转化','Corpus Conversion','肉身转化|肉体转换','每永久损失 1 点坚韧属性，下一次灵能掷骰额外 +1d10。每轮最多牺牲等于意志加值的属性点。','核心 p.114 · 勘误 p.7'],
+  ['favouredByTheWarp','亚空间选民','Favoured by the Warp','亚空间眷顾|Favored by the Warp','灵能掷骰触发灵能现象时，可掷两次现象表，采用较有利的结果。','核心 p.115'],
+  ['mentalFortress','意志壁垒','Mental Fortress','心灵堡垒|精神堡垒','成为灵能攻击目标时，迫使施术者过 WP。失败则其头部受 1d10 加你的意志加值点冲击伤害，仅能扣施术者意志加值，忽略护甲和 TB。','核心 pp.118–119'],
+  ['strongMinded','顽强意志','Strong Minded','意志坚定|坚强意志|Strong-Minded','抵抗影响心智的灵能时，失败的 WP 检定可重掷。对念动力等物理效果无效。','核心 p.122'],
+  ['orthoproxy','无辜人格','Orthoproxy','正统代理','抵抗精神控制或审讯时 WP 检定 +20。','核心 p.119'],
+  ['armourOfContempt','傲慢护甲','Armour of Contempt','蔑视之甲|Armor of Contempt','每次获得腐化点时少得 1 点。可用自由动作做 WP 检定，成功则忽略已有腐化的影响 1 轮。','核心 p.113'],
+  ['darkSoul','黑暗灵魂','Dark Soul','黑暗之魂','进行恶性变异检定时，通常的罚值减半。','核心 p.114'],
+
+  // 机械神教与植入物
+  ['logis','逻辑植入','Logis Implant','植入电脑|逻辑植入物|逻辑植入体','消耗本轮反应做技术应用检定。成功则至下回合结束，所有 WS、BS 检定 +10。使用时须过 T，失败增加 1 级虚弱。','核心 p.117 · 勘误 p.8'],
+  ['mechadendriteUse','机械附肢','Mechadendrite Use','机械触手使用|机械附肢使用|机械触手','仅限所选型号。射击型可用本轮反应或自己回合的部分攻击动作射击，使用完整 BS。每轮至多射一次。','核心 p.118、154 · 勘误 p.9'],
+  ['feedbackScreech','尖锐噪音','Feedback Screech','反馈尖啸','完整动作，30 米内除恶魔和机械生物外均须过 WP，失败者下回合少一个部分动作。间隔 1d5 轮才可再用。','核心 p.115'],
+  ['luminenBlast','线圈冲击','Luminen Blast','电能爆破','部分动作，标准攻击。对 10 米内单一目标检定 BS，命中造成 1d10 加意志加值点能量伤害。使用时须过 T，失败增加 1 级虚弱。','核心 pp.117–118 · 勘误 p.8'],
+  ['luminenCharge','线圈充能','Luminen Charge','电能充能','勘误将充能列为部分动作的标准攻击。按设备难度检定 T 供能，另过 T，失败增加 1 级虚弱。','核心 p.118 · 勘误 p.8'],
+  ['luminenShock','线圈放电','Luminen Shock','电能震击','触击需 WS 成功，已在擒抱中则可直接放电，造成 1d10+3 点能量伤害。使用时须过 T，失败增加 1 级虚弱。','核心 p.118 · 勘误 p.8'],
+  ['energyCache','能量缓冲','Energy Cache','能量储备','使用线圈充能、线圈放电或线圈冲击时，不会因这些天赋获得虚弱。','核心 p.115'],
+  ['electricalSuccour','电子援助','Electrical Succour','电能补给|Electrical Succor','接触通电机器或满电电池并举行 1 分钟仪式，T +10 成功移除 1 级虚弱，每个成功度再移除 1 级。','核心 p.115'],
+  ['ferricLure','金属引力','Ferric Lure','金属牵引','完整动作，WP 成功可将 20 米内可见且未固定的金属物件召至手中。重量上限为意志加值千克。','核心 p.116'],
+  ['ferricSummons','金属召唤','Ferric Summons','金属召来','完整动作，WP 成功可将 40 米内可见且未固定的金属物件召至手中。重量上限为两倍意志加值千克。','核心 p.116'],
+  ['maglevGrace','磁力优雅','Maglev Grace','磁悬浮恩典','部分动作启动，每轮以部分动作维持。按步速悬浮 1d10+TB 分钟，坠落伤害改为 1d10+3 点冲击。每 12 小时一次。','核心 p.118'],
+  ['maglevTranscendence','磁力飞跃','Maglev Transcendence','磁悬浮超越','部分动作启动，每轮以部分动作维持。按跑速悬浮 2d10+TB 分钟，落地时仍生效则免坠落伤害。每 12 小时两次。','核心 p.118'],
+  ['riteOfAwe','敬畏仪式','Rite of Awe','敬畏仪轨','吟诵 2 分钟，50 米内所有人类即便听不见也受影响。下次技能检定 −10，可检定 WP 解除。吟诵期间不能以其他频率说话。','核心 p.121'],
+  ['riteOfFear','恐惧仪式','Rite of Fear','恐惧仪轨','吟诵 2 分钟，50 米内所有人类即便听不见也视你具有恐惧（1）。吟诵期间不能以其他频率说话。','核心 p.121'],
+  ['riteOfPureThought','纯净思维仪式','Rite of Pure Thought','纯净思维|纯粹思维仪式','免疫恐惧、压制及引起情绪波动的效果。','核心 p.121'],
+
+  // 伤势恢复
+  ['autosanguine','自动止血','Autosanguine','自动血液循环','治疗时一律视为轻伤。自然恢复速度为每天 2 点伤害。','核心 p.113'],
+  ['prosanguine','加速循环','Prosanguine','加速止血','每 12 小时可冥想 10 分钟并检定技术应用。成功恢复 1d5 点伤害。掷出 96–100 时，本项与自动止血均失效一周。','核心 p.120'],
+  ['masterChirurgeon','外科专家','Master Chirurgeon','外科大师|医疗大师','医疗检定 +10。治疗重伤或致命伤时成功恢复 2 点而非 1 点。病人抵抗致命伤断肢的 T 检定 +20。','核心 p.118'],
+  ['meditation','凝神静养','Meditation','冥想','通过 WP 检定后，每持续冥想 10 分钟移除 1 级虚弱。','核心 p.118'],
+
+  // 其他核心天赋，供核对临场技能、指令和物品
+  ['binaryChatter','机械语者','Binary Chatter','二进制交谈','指示、编程或询问机仆的检定 +10。','核心 p.113'],
+  ['electroGraftUse','电子接口','Electro Graft Use','电子接口使用|Electro-Graft Use','接入数据端口时，常识、搜集信息或技术应用检定 +10。','核心 p.115'],
+  ['concealedCavity','藏物暗袋','Concealed Cavity','隐秘暗格','可藏一件不大于掌心的物品。搜查者须通过搜索 −10，若使用适当扫描设备则改为 +10。','核心 p.114'],
+  ['foresight','深谋远虑','Foresight','深思熟虑','花 10 分钟思考问题后，下一次相关智力检定 +10。','核心 p.116'],
+  ['totalRecall','完整回忆','Total Recall','完全回忆','曾有机会接触的普通信息可自动想起。若要复述复杂细节，GM 可要求智力检定。','核心 p.122'],
+  ['decadence','颓废者','Decadence','颓靡','饮酒需累计失败两倍 TB 次坚韧检定才昏倒。24 小时内继续用药的相关检定 +10。','核心 p.114'],
+  ['disturbingVoice','恼人嗓音','Disturbing Voice','骇人嗓音','用声音威吓或审讯时 +10。与容易受此嗓音干扰的对象互动，社交检定 −10。','核心 p.114'],
+  ['masterOrator','演说大师','Master Orator','演讲大师','社交属性检定及基于社交的技能检定可影响通常 10 倍的人数。','核心 p.118'],
+  ['peer','平等待遇','Peer','同侪|同僚','与所选团体成员交涉时，社交检定 +10。','核心 p.120'],
+  ['goodReputation','有口皆碑','Good Reputation','良好声誉','与所选群体交涉时社交额外 +10，与平等待遇合计 +20。','核心 p.116'],
+  ['unremarkable','貌不惊人','Unremarkable','不起眼','试图在人群中发现你，或试图描述、回忆你外貌的检定 −20。','核心 p.122'],
+  ['mimic','拟声高手','Mimic','拟声','须与模仿对象同族、通晓其语言且听过至少 1 小时。听者以察言观色 −10 识破，若只听过录音等则改为 +0。能看出冒名时直接失败。','核心 p.119'],
+  ['chemGeld','生化阉割','Chem Geld','化学阉割|Chem-Geld','对你的色诱自动失败，对你的魅力检定难度提高一级。','核心 p.113']
+ ]
+}
+
+// DH1e. Page numbers follow the printed books. Only the GM changes a unit's sheet.
+function combatTraitRows(){
+ return [
+  ['traitBasicTraining','基础武器训练','Basic Weapon Training','基本武器训练|基础训练','只覆盖所列基础武器组，如实体弹或激光。未受训时攻击 −20，远程武器视为不可靠。喷火改为目标躲火敏捷 +20。','核心 p.113、130 · 勘误 p.8、11'],
+  ['traitPistolTraining','手枪武器训练','Pistol Training','手枪训练|Pistol Weapon Training','按手枪组核对，基础武器训练不能代替。未受训时攻击 −20，武器视为不可靠。喷火改为目标躲火敏捷 +20。','核心 p.120、130 · 勘误 p.8、11'],
+  ['traitHeavyTraining','重型武器训练','Heavy Weapon Training','重武器训练|重型训练','按重武器组核对。未受训时攻击 −20，武器视为不可靠。重型喷火未训改为目标敏捷 +20，未架稳另计 +30。','核心 p.117、130 · 勘误 p.8、11'],
+  ['traitMeleeTraining','格斗武器训练','Melee Weapon Training','近战武器训练|近身武器训练|格斗训练|近战训练','原始、链锯、电击、动力分别受训。未受训的近战攻击 −20。投掷同一武器时另查投掷训练。','核心 p.118、130、138 · 勘误 p.11'],
+  ['traitThrownTraining','投掷武器训练','Thrown Weapon Training','投掷训练|Throwing Weapon Training','按投掷武器组核对，未受训攻击 −20。手投手榴弹无需训练，仍按距离、能见度等修正射术。','核心 p.122、130、136 · 勘误 p.11'],
+  ['traitExoticTraining','特种武器训练','Exotic Weapon Training','特殊武器训练|奇异武器训练|异种武器训练','每种特种武器单独受训，如针刺手枪和针刺步枪分开。未受训攻击 −20，远程武器视为不可靠。','核心 p.115、130、138 · 勘误 p.11'],
+  ['traitArmourPlating','装甲板','Armour Plating','装甲植入|装甲覆板|Armor Plating','全身各部位护甲 +2。战斗机仆和枪械机仆模板已将机械体 4 与装甲板合计为 6。','核心 p.329'],
+  ['traitAutoStable','自动稳定','Auto-Stabilised','自动支撑|自动稳定器|自动稳定系统|Auto-Stabilized','使用重武器时始终视为架稳。半自动、全自动射击均可用半动作。可在下方将本次攻击耗时改为半动作。','核心 p.329'],
+  ['traitBestial','兽性','Bestial','野兽|野兽本能','遭到恐吓、惊吓或受伤时检定意志，失败逃跑。饥饿难耐或陷入绝境时例外。','核心 p.329'],
+  ['traitBrutal','野蛮冲锋','Brutal Charge','兽性冲锋|残暴冲锋|凶暴冲锋','冲锋当轮伤害 +3。若角色卡的“野蛮冲锋”指 Berserk Charge，应改填“狂怒冲锋”，只改冲锋命中。','核心 p.329、113'],
+  ['traitDaemonic','恶魔','Daemonic','恶魔特质|恶魔特性|恶魔体质|Daemonic Trait|Demonic','受伤时防御 TB 翻倍，灵能、Force 武器、神圣攻击或具此特质者造成的伤害用原 TB。免疫毒素和疾病。内置恶魔已填双倍值，请按本击手动核对。','核心 p.329'],
+  ['traitDarkSight','黑暗视觉','Dark Sight','黑暗视觉特质|黑暗视觉特性|黑暗视野|Darksight|Dark Sight Trait','昏暗或全黑时仍能正常看见，去掉照明造成的战斗减值。烟雾、障碍物等另判。','核心 p.329'],
+  ['traitFear','恐惧','Fear','恐惧等级|恐惧特质','遭遇者检定意志，恐惧 1／2／3／4 分别为 +0／−10／−20／−30。战斗中失败则掷冲击表，每失败度加 10。恶魔威压另查。','核心 p.329–330、232–233'],
+  ['traitFlyer','飞行','Flyer','飞行者|飞行能力','用标注飞行速度代替地面速度。每回合至少移动一次，冲锋、攻击、奔跑也算。否则低空按 15 m、高空按至少 25 m 坠落。','核心 p.330、216'],
+  ['traitFromBeyond','来自彼岸','From Beyond','异界存在|来自彼界|来自彼方|超脱凡世','免疫恐惧、压制、失心点及迷惑或控制心智的灵能。造成物理伤害的灵能仍可生效。','核心 p.330'],
+  ['traitMachine','机械体','Machine','机械|机械构造|机械体特质','各部位按标注值获得护甲，机仆模板已计。着火伤害可减护甲。无需呼吸，免疫真空、极寒和影响心智的灵能。','核心 p.330'],
+  ['traitMultipleArms','多臂','Multiple Arms','多条手臂|多手臂','坚韧 +10，怪物档案直接使用所列属性。攀爬、游泳等移动力量检定 +10。可用多重攻击打两次，与迅捷或闪电攻击并存时由 GM 核定次数。','核心 p.330'],
+  ['traitNaturalArmour','天生护甲','Natural Armour','天然护甲|自然护甲|Natural Armor','各部位增加所列护甲值。若档案分部位列值，直接使用对应部位数据，避免重复。','核心 p.330'],
+  ['traitNatural','天生武器','Natural Weapons','仅天生武器|天然武器|自然武器|Natural Weapon','视为已武装，通常用武技造成 1d10 + SB 原始伤害。无法用其招架，也不能常规缴械。具体攻击以档案为准，强化天生武器免除原始属性。','核心 p.330'],
+  ['traitImprovedNatural','强化天生武器','Improved Natural Weapons','改良天生武器|强化天然武器|Improved Natural Weapon','天生武器不再视为原始武器。基因窃取者与利卡特的利爪模板已计。','Creatures Anathema p.4、90、94'],
+  ['traitNoParry','不能招架','Cannot Parry','无法招架|不可用于招架','检查手中武器。笨重或天生武器不能用来招架，仍可按条件闪避。此项限制持有者，敌方能否招架本次攻击另判。','核心 p.130、330'],
+  ['traitRegeneration','再生','Regeneration','再生能力','每次自己的回合开始时检定坚韧，成功移除 1 点伤害。被杀后失效。','核心 p.332'],
+  ['traitSonar','声呐','Sonar Sense','声波感知|声呐感知|声纳|声纳感知','可定位 30 m 内的固体。范围内其他生物可做察觉 −10 检定听见声呐。','核心 p.332'],
+  ['traitStampede','践踏','Stampede','惊逃|惊群|狂奔践踏','意志检定失败则直线冲撞，沿途造成天生武器伤害，无天生武器时为 1d5 + SB 冲击。引发视野内其他生物践踏，持续到危险脱离视线且已过 1d10 分钟。','核心 p.332'],
+  ['traitStrange','异常生理','Strange Physiology','怪异生理|异常生理构造|奇异生理','所有命中按躯干处理。累计伤害达到承伤上限立即死亡，无需等待致命伤害。','核心 p.332'],
+  ['traitSturdy','稳固','Sturdy','稳如磐石|稳健','抵抗擒抱或击倒天赋（Takedown）的检定 +20。','核心 p.332'],
+  ['traitStrength','超常力量','Unnatural Strength','非凡力量|超自然力量|非自然力量','力量加值 SB 按倍率计算，模板已计。力量对抗检定成功时另加等同倍率的成功度，如 ×2 加 2 度。','核心 p.332–333'],
+  ['traitToughness','超常坚韧','Unnatural Toughness','非凡坚韧|超自然坚韧|非自然坚韧','坚韧加值 TB 按倍率计算，模板已计。坚韧对抗检定成功时另加等同倍率的成功度。','核心 p.332–333'],
+  ['traitAgility','超常敏捷','Unnatural Agility','非凡敏捷|超自然敏捷|非自然敏捷','敏捷加值按倍率计算，模板先攻已计。此倍率不改变移动距离。敏捷对抗检定成功时另加等同倍率的成功度。','核心 p.332–333 · 勘误 p.2'],
+  ['traitInstability','亚空间不稳定','Warp Instability','不稳定|亚空间不稳定性|亚空间失稳','受伤后到自己下回合结束，若未使他人受伤或获得失心点，检定意志。失败受 1 + 失败度点伤害，累计达到承伤上限则被放逐。','核心 p.333'],
+  ['traitWarpWeapon','亚空间武器','Warp Weapon','亚空间兵器|Warp Weapons','忽略普通实体护甲和掩体。灵能活性材料、神圣护甲与力场仍然有效。核对当前攻击是否具有此特质。','核心 p.333'],
+  ['traitAmorphous','无定形','Amorphous','','体型可增减一级，速度不随之改变。基础移动按一半敏捷加值计算。','核心 p.329'],
+  ['traitBlind','无视觉','Blind','盲目|失明','视觉检定与射术检定自动失败。武技及通常需要视觉或受益于视觉的多数检定 −30。','核心 p.329'],
+  ['traitBurrow','掘地者','Burrower','掘地','用标注速度穿行土石，能否穿透金属另查档案。小一级的生物可沿隧道通行，后方隧道每轮有 50% 概率坍塌。','核心 p.329'],
+  ['traitCrawler','腹足生物','Crawler','爬行者','移动按一半敏捷加值计算，忽略困难地形减值。','核心 p.329'],
+  ['traitIncorporeal','虚体','Incorporeal','无实体|非实体','可穿过普通固体，免疫普通武器，通常不能伤害实体。恶魔、灵能、亚空间生物、其他虚体及 Force 武器仍能伤害它。不能穿过盖勒力场。','核心 p.329'],
+  ['traitHoverer','悬浮','Hoverer','悬浮者','用标注速度飞行，最高离地 2 m。回合中未移动则无伤落地，冲锋、攻击或奔跑均算移动。','核心 p.330、216'],
+  ['traitPhase','相位','Phase','相位转换','部分动作切换实体与虚体。虚体时不能穿过灵能屏障、神圣结界，以及盖勒力场、虚空盾等特殊屏障。','核心 p.331'],
+  ['traitPossession','附身','Possession','附体','数米内完整动作发动。每轮意志对抗，累计领先 5 成功度者胜。宿主胜则附身者受 1d10 伤害且 24 小时内不得再试。成功附身时宿主力量、坚韧各 +10，承伤 +1d10，心智属性及灵能换用附身者数据。','核心 p.331'],
+  ['traitSize','体型','Size','体型特质','体型由最小到最大，命中修正依次 −30／−20／−10／0／+10／+20／+30，隐蔽反向。基础移动先按体型调整敏捷加值 −3 到 +3，再应用其他特性。','核心 p.332'],
+  ['traitBound','灵魂誓约','Soul-bound','灵魂绑定','掷亚空间危险表时额外掷一枚 d10，自选弃去其中一枚，取更有利结果。','核心 p.332'],
+  ['traitNightmares','噩梦之躯','The Stuff of Nightmares','梦魇具现|梦魇之躯|Stuff of Nightmares','无需呼吸，通常免疫毒病、多数环境危害、失血、眩晕和非直接毁灭的致命效果。灵能、Force 武器或神圣攻击造成的效果例外。','核心 p.332'],
+  ['traitAttribute','超自然属性','Unnatural Characteristic','超常属性|非凡属性','所选属性加值通常翻倍，同一属性每额外获得一次倍率再 +1。该属性对抗检定成功时，成功度另加倍率值。移动距离不变。','核心 p.332–333 · 勘误 p.2'],
+  ['traitSenses','超自然感觉','Unnatural Senses','超常感官|超自然感官','可在标注范围内用视觉、听觉之外的方式感知周围环境，通常为 15 m。','核心 p.333'],
+  ['traitMutation','突变','Mutations','变异|Mutation','按档案确定突变数量与类别，重复结果重掷。变种人和畸变怪模板尚未加入具体效果，战前核对属性、护甲和天生武器。','核心 p.334–335、342 · 勘误 p.2'],
+  ['traitMobRule','群体法则','Mob Rule','群体规则|暴民法则|人多势众','抵抗恐惧或压制时，10 m 内每多一名其他兽人，意志 +10。屁精也按周围的兽人计数。','Creatures Anathema p.98–100'],
+  ['traitPresence','恶魔威压','Daemonic Presence','恶魔存在|恶魔临在|恶魔气场','按个体档案的范围修正意志。内置次级恶魔等为 20 m 内意志 −10，屠戮恶魔为 25 m 内 −10。仅有恶魔特质不赋予此能力。','核心 p.350–352、354']
+ ]
+}
+
+// Printed pages in the English 1e supplements. All of these require a GM ruling.
+function radicalTalentRows(){
+ const rad=n=>"Radical's Handbook p."+n, dark=n=>'Disciples of the Dark Gods p.'+n
+ return [
+  ['radAnima','活化灵光','Anima Aura','生机光环','半动作开启，持续 1d10＋TB 轮，获得「噩梦之躯」。每次使用加 1d5 疯狂和 1 级虚弱。',rad(46)],
+  ['radField','梦魇力场','Nightmare Field','噩梦力场','半动作，按 Terrify 恐吓目标，免灵能掷骰，不产生灵能现象或超载，也不受针对灵能的规则影响。自身加 1d5 疯狂和 1 级虚弱。',rad(46)+' · 核心 p.180'],
+  ['radResonator','以太谐振器','Aetheric Resonator','以太共振器','T −10，失败加 1 级虚弱。成功使身体和所穿护甲视为有六芒星防护，最多 TB 轮。每轮末掷 d10，出 9 加 1d5 腐化。',rad(46)+" · Inquisitor's Handbook p.189"],
+  ['radCoil','异端亚空间线圈','Maletek Warp Coil','亚空间线圈','亲手击杀有智慧的活物后可立即恢复 1d5−2（至少 1），上限为初始承伤。可治疗致命伤，不能再生断肢或恢复神圣武器的伤害。躯干受致命伤时掷灵能现象表并 −20。',rad(53)],
+  ['radKiller','最后的杀手','Last Killer Standing','屹立不倒的杀手|最后屹立的杀手','免疫手枪和基本武器火力造成的压制。主动藏在掩体后遭射击时，该掩体防护 +1 AP，仅对本人有效，结算后核对掩体实际损耗。',rad(55)],
+  ['radSin','罪痕','Sin Scarred','罪孽烙印','抵减恶魔的近战或远程攻击、灵能、灵能活性武器或神圣伤害时视为超常坚韧 ×2。手填受击 TB。恶魔驾驭检定及与恶魔武器比较意志时 WP +20。',rad(59)],
+  ['radPsyker','扭曲灵能者','Warped Psyker','畸变灵能者','免疫恶魔威压（Daemonic Presence）的影响。其他恐惧或灵能效果仍须分别判定。',rad(60)],
+  ['radEssence','恶魔本质','Daemonic Essence','恶魔精髓','花命运点主动唤醒，或花点作他用后 WP +0 失败，或由 GM 触发。全部恶魔天赋同时生效，通常加 1d10 腐化。10 轮内获得恶魔、黑暗视觉、来自彼界与亚空间不稳定。威压范围内其他人 WP 检定 −10，并产生恶魔现象。',rad(68)],
+  ['radMonster','皮下怪物','Monster Beneath the Skin','皮囊下的怪物','恶魔天赋激活后 10 轮获得恐惧 2、强化天生武器（Pen 3、撕裂）、超常力量 ×2（取代原倍率），并掷一次邪变表。',rad(69)],
+  ['radPower','亚空间之力','Power of the Warp','','恶魔天赋激活后 10 轮灵能等级为 4，可选 WP 加值个灵能或巫术。免灵能现象与亚空间危机，每个灵能骰 9 直接损失 1 承伤，不能抵减，致命伤按头部能量伤害。',rad(69)],
+  ['radRuin','毁灭化身','Ruin Incarnate','','恶魔容器达 91 腐化获得。激活后 10 轮获得恐惧 4、噩梦之躯，另掷一次邪变表，可与皮下怪物的邪变共存。',rad(69)],
+  ['darkFate','命运垂青','Touched by the Fates','命运眷顾|命运垂顾','限有自由意志的活体 NPC，排除恶魔。命运点为 WP 加值的一半向上取整，可正常使用或在幕后燃烧以逃过一死。此 NPC 也适用正义之怒。',dark(188)+' · '+rad(230)],
+  ['darkSpite','灵能恶意','Psychic Spite','灵能怨恨','发动有直接伤害数值的灵能并同时使用 Corpus Conversion 时，该次伤害获得撕裂。',dark(26)],
+  ['darkSupremacy','灵能至上','Psychic Supremacy','灵能精通','指定学派只使用至多一半可用灵能骰时，判断灵能现象忽略首个 9，仍将该骰计入总值。其余 9 照常，侦察和追踪该次灵能 −10。',dark(26)],
+  ['darkVampire','灵能吸血鬼','Psychic Vampire','灵能汲取','以灵能直接杀死非亚空间、有智慧且有自主意志的个体后，可自由动作检定 WP +0，成功恢复 1d5−1 承伤，不超过上限。玩家每次使用加 1d5−2 腐化，另有成瘾风险。',dark(26)],
+  ['darkConsumed','怨恨吞心','Consumed by Spite','仇恨吞噬','海特朝圣者专属。抵抗恐惧及直接精神控制或影响 +10，抵抗威吓和审讯 +30。WP −10 成功可忽略眩晕效果。',dark(126)]
+ ]
+}
+
+// DH1e. Both PDFs have a cover before p.1. References below use printed pages.
+// These reminders describe whole abilities, not modifiers to add to their predecessors.
+function highTalentRows(){
+ return [
+  // 扬升典范天赋，替换关系见 Ascension pp.104–105。
+  ['extBasicWeapons','基础武器专精','Basic Weapons Expertise','基本武器专精|Basic Weapon Expertise','所有基本武器免缺乏训练罚值，奇异武器除外。','Ascension p.104'],
+  ['extBerserker','狂战士','Berserker','狂战者','冲锋 WS 共 +20，可自由动作进入狂暴，狂暴中可招架、闪避。全力攻击命中后可花 1 反应追加一击，沿用原修正。勿再加狂怒冲锋。','Ascension p.105'],
+  ['extBladeDancer','刃舞者','Blade Dancer','剑舞者','持剑或刀每轮可重掷 1 次未命中，额外招架 1 次。成功招架后用原武器反击只受 −10。敌无人数优势。近战攻击后杂技成功可免费移动半速且免撤离追击。','Ascension p.106'],
+  ['extCallOfIron','钢铁召唤','Call of Iron','铁之召唤','半动作通过 WP，可召来 40 米内未固定的金属物，限 2×意志加值公斤。也可在 30 米内缓慢操控，不能用来攻击。自由动作解除。','Ascension p.106'],
+  ['extDeathBlow','致命一击','Death Blow','致死一击','近战伤害 +2，造成致命伤害时再加固定 4。命中后可任选部位。已取代粉碎猛击、致残打击和两项近战部位天赋。','Ascension p.106'],
+  ['extElectroIllumination','电光启示','Electro Illumination','电光启迪','10 米内单目标 BS 检定忽略射距修正，保留瞄准。也可近战单击或擒抱放电。能量 1d10＋意志加值，穿甲等于意志加值，附电击。每自损 1 点可使伤害和穿甲各 +1。','Ascension p.106'],
+  ['extExemplarOfMetal','金属典范','Exemplar of Metal','钢铁典范','力量、坚韧各 +10，敏捷、交际各 −5，获得自动稳定与机械（7）。替换精算矩阵、血肉苦弱等原有增益，核对卡面属性和护甲，避免重复。','Ascension p.107'],
+  ['extGraviticLevitation','重力悬浮','Gravitic Levitation','Gravic Levitation','自由动作开关悬浮，着地时仍悬浮则免坠落伤害。每 6 小时可用 1 次半动作获得飞行（3），持续分钟数等于 TB。','Ascension p.107'],
+  ['extGunfighterSaint','枪斗圣者','Gunfighter Saint','枪斗圣徒|枪圣','双手枪免双持与副手罚值。多重攻击时对同一目标可合用一次 BS，分射两目标则分别检定。已取代枪手、双重射击和独立瞄准等。','Ascension p.107'],
+  ['extHeavyWeapons','重型武器专精','Heavy Weapons Expertise','重武器专精|Heavy Weapon Expertise','所有重型武器免缺乏训练罚值，奇异武器除外。仍须核对架设。','Ascension p.107'],
+  ['extHeroicLeadership','英雄统御','Heroic Leadership','英雄领导','指挥成功可鼓舞 1d10×交际加值名友军。部属及受鼓舞者能看见你时，免疫恐惧和压制，可重掷失败的 WP 检定。','Ascension p.107'],
+  ['extHeightenedReactions','强化反应','Heightened Reactions','超凡反应','先攻为 1d10＋2，另加双倍敏捷加值或敏捷与感知两项加值之和。遇袭 Ag 成功可正常行动。备战、起身免费，装填时间减半向下取整，勿与下位天赋叠加。','Ascension p.107'],
+  ['extIndomitableFortitude','不屈坚韧','Indomitable Fortitude','不屈之躯','新受致命伤害减半向上取整，勿再用顽强体魄。失血避免死亡可掷两次，眩晕可用 T +10 消除。抵抗冷热、毒素和致命伤效果等的 T +10。','Ascension p.108'],
+  ['extMachineSpiritEmpathy','机魂共感','Machine Spirit Empathy','机魂共鸣','半动作接触一把武器即可排障。完整动作通过智力检定可为 10 米内多把武器排障，数量为智力加值＋成功度。','Ascension p.108'],
+  ['extMeleeWeapons','近战武器专精','Melee Weapon Expertise','格斗武器专精|Melee Weapons Expertise','所有近战武器免缺乏训练罚值，奇异武器除外。','Ascension p.108'],
+  ['extMentalAegis','心灵神盾','Mental Aegis','精神神盾','抵抗灵能或亚空间效果 +10，抗心灵灵能的 WP 失败可重掷。遭灵能攻击可迫使施术者检定 WP，失败则头部受 1d10＋你的意志加值−其意志加值冲击伤害，无视护甲与 TB。','Ascension p.108'],
+  ['extPeerlessMarksman','无双神射手','Peerless Marksman','绝世神射手','远程伤害 +2，造成致命伤害时再加固定 4。免指定部位、远距和极远距罚值。已取代强力射击、致命射击、神射手及两项指定射击天赋，勿再叠加。','Ascension p.108'],
+  ['extPistols','手枪专精','Pistol Expertise','手枪武器专精','所有手枪免缺乏训练罚值，奇异武器除外。','Ascension p.109'],
+  ['extPurityOfTheMachine','机械纯净','Purity of the Machine','机械纯洁','免疫恐惧和压制。抵抗心灵控制、审讯或恐吓时 WP +20。治疗时始终按轻伤处理。','Ascension p.109'],
+  ['extStormOfBlows','连击风暴','Storm of Blows','攻击风暴','完整动作近战 3 击，双近战武器可自由分配 4 击，免双持罚值。每 2 击可换一次合击，分别过甲、合计扣一次 TB，单次闪避或招架可避开两击。勿再叠加闪电攻击。','Ascension p.109'],
+  ['extSoulOfStone','石之魂','Soul of Stone','磐石之魂','免疫恐惧、压制和恐吓。每次获得的腐化点减少 5。自由动作通过 WP，可忽略既有腐化影响 1 分钟。','Ascension p.109'],
+  ['extThrownWeapons','投掷武器专精','Thrown Weapon Expertise','投掷专精|Thrown Weapons Expertise','所有投掷武器免缺乏训练罚值，奇异武器除外。','Ascension p.109'],
+  ['extTranscendentHate','超凡憎恨','Transcendent Hate','超凡仇恨','可指定任意敌人为仇敌，攻击该敌 WS +10。完整动作魅力 +20 成功，可令 2×交际加值名友军本场对该敌也获此加值。','Ascension p.109'],
+  ['extUnarmedAscendant','扬升徒手精通','Unarmed Ascendant Mastery','扬升徒手大师','徒手 1d10＋SB 冲击，移除原始。徒手、临时武器或刀造成致命伤害时额外 +4。检定前可免费声明击倒，若造成至少 1 点伤害则取消伤害，目标 T 失败眩晕 SB 轮。','Ascension pp.109–110'],
+  ['extUnassailableGrace','无懈身法','Unassailable Grace','无懈可击','每轮额外 1 次闪避，每击限闪一次。可用近战武器拨挡原始或投掷攻击，失败且尚有反应时仍可闪避。冲锋或奔跑后，敌对你 BS −20 至你下回合开始。勿重复计入难以命中。','Ascension p.110'],
+  ['extVoiceOfTheOmnissiah','欧姆尼赛亚之声','Voice of the Omnissiah','万机之神之声','完整动作令 50 米内所有生物检定 WP。失败者下回合失去半动作，下次检定 −10。接下来 2 分钟敌人视你有恐惧（1），你无法说话。','Ascension p.110'],
+
+  // 进阶天赋与战斗技能
+  ['extAthleticMastery','运动精通','Athletic Mastery','体能精通|运动大师','涵盖闪避、杂技等。通常闪避用敏捷 +20，替代已被整合的单项技能加值。','Ascension pp.101–102'],
+  ['extCombatFormation','战斗队列','Combat Formation','战斗阵型|战斗编队','掷先攻前，其余队员可用你的智力加值替代各自的敏捷加值。','Ascension p.121'],
+  ['extCombatSense','战斗感官','Combat Sense','战斗感知|战斗直觉','掷先攻时可用感知加值替代敏捷加值。','Ascension p.121'],
+  ['extEnhancedBionicFrame','强化仿生身体','Enhanced Bionic Frame','强化仿生骨架','获得自动稳定特质，核对重型武器架设与移动射击限制。','Ascension p.121'],
+  ['extGuardian','守卫','Guardian','护卫者|护卫','每场战斗一次，可随时打断行动，牺牲下轮全部动作，与 2 米内无阻隔的友军换位。原本针对友军的攻击改以你为目标。','Ascension p.121'],
+  ['extMachinatorArray','精算矩阵','Machinator Array','机械师阵列|机械阵列','力量、坚韧各 +10，敏捷、交际各 −5，先核对卡面。弹道机械触手可换装一把手枪或单手近战武器，仍需对应训练。','Ascension p.121'],
+  ['extPerfectShot','完美射击','Perfect Shot','完美一枪','使用灭杀（Exitus）武器杀敌后，可花 1 反应瞄准另一个合法目标，视作半动作瞄准。','Ascension p.122'],
+  ['extTargetSelection','瞄准目标','Target Selection','目标选择|选择目标','射入混战免受该项 −20。仍须检查射手本人是否正在近战。','Ascension p.122'],
+  ['extEmperorProtects','帝皇庇佑','The Emperor Protects','帝皇保佑|帝皇护佑','花 1 命运点，自己及意志加值名友军本场免疫恐惧和压制，敌人攻击他们 −10。也可在命中后、伤害掷骰前燃烧 1 点，使一名友军免受该次攻击，不能救自己。','Ascension p.122'],
+  ['extFleshIsWeak','血肉苦弱','The Flesh is Weak','血肉脆弱|Flesh is Weak','获得机械特质，护甲点等于购买次数。核对各部位 AP 是否已包含。','Ascension p.122 · The Lathe Worlds p.57 · 核心 p.330'],
+  ['extUnarmedMaster','徒手大师','Unarmed Master','徒手格斗大师','徒手伤害改为 1d10＋SB 冲击，并移除原始属性。核对自定义武器和对持械目标的罚值。','Ascension p.122'],
+  ['extUnarmedWarrior','徒手战士','Unarmed Warrior','徒手格斗者','徒手伤害改为 1d10−3＋SB 冲击，仍属原始。攻击持械敌人时免徒手 −20。','Ascension p.122'],
+
+  // 扬升职业战斗特质
+  ['extShieldAgainstHarm','护主之盾','Shield Against Harm','护主盾','距自己的审判官不超过 4 米，可花 1 反应替其招架。也可牺牲自己下回合，代受其刚遭受的一次命中的全部伤害。','Ascension p.51'],
+  ['extScourgeOfHeretics','异端之鞭','Scourge of Heretics','异端之灾','对 GM 判定的异端，WS +10，近战武器伤害 +2。','Ascension p.51'],
+  ['extHunterOfAliens','异形猎手','Hunter of Aliens','异形猎人','对异形，WS +10，近战武器伤害 +2。','Ascension p.51'],
+  ['extSlayerOfDaemons','屠魔者','Slayer of Daemons','恶魔杀手','对有恶魔（Daemonic）特质的生物，WS +10，近战武器伤害 +2。','Ascension p.51'],
+  ['extPreternaturalSpeed','超常迅捷','Preternatural Speed','超凡迅捷','拜死教刺客可用半动作进行迅捷或闪电攻击，也可在冲锋时使用两者之一。这是冲锋单击限制的职业例外。','Ascension p.55'],
+  ['extCultOfBlood','血之教派','Cult of Blood','鲜血教派','近战武器穿甲 +1。使用近战武器触发正义之怒时自动确认，仍掷追加伤害。','Ascension p.55'],
+  ['extCultOfDeath','死亡教派','Cult of Death','死之教派','近战武器造成的致命伤害 +1。每场战斗可选 1 轮，该轮近战武器伤害骰出 7 或更高即可触发正义之怒。','Ascension p.55'],
+  ['extCultOfPain','痛苦教派','Cult of Pain','痛之教派','所受致命伤害 −1。每次游戏场次可忽略一次命中的全部伤害与附带效果。','Ascension p.55'],
+  ['extFavouredOfTheEmperor','帝皇眷顾','Favoured of the Emperor','帝皇的眷顾','具恶魔特质的敌人每轮须先通过 WP（+0）才能对你发起近战攻击。','Ascension p.63'],
+  ['extWrathOfTheEmperor','帝皇之怒','Wrath of the Emperor','帝皇之愤怒','你和 4 米内所有人的近战攻击结算伤害时视为神圣且受祝福，另行核对恶魔防护。','Ascension p.63'],
+  ['extImperialAuthority','帝国权威','Imperial Authority','帝国威权','每回合一次自由动作，出示身份对意志加值名能听懂的帝国公民下达一轮可完成的简单命令。目标 WP +30 失败须服从，若看见全套制服和徽章则改 +0。GM 可判免疫。','Ascension p.71'],
+  ['extWeaponTech','武器技师','Weapon-Tech','武器技艺','亲持激光、热熔、等离子、电击或动力武器，伤害和穿甲各加智力加值，持续 1 轮。原文同时写每战与每场次一次，频率由 GM 裁定。','Ascension p.75'],
+  ['extArmourMonger','装甲大师','Armour-Monger','护甲大师|Armor-Monger','每天至少花 1 小时准备和祝圣所穿护甲，自己穿戴时原本覆盖部位 AP +2。','Ascension p.75'],
+  ['extSpecialOperations','特种作战训练','Special Operations Training','特战训练','使用地狱枪或地狱手枪时获得撕裂。甲壳甲工艺视为高一级，帝国制式甲壳甲不计负重。','Ascension pp.86–87'],
+  ['extFieldCommand','专精·战场指挥','Specialist: Field Command','战场指挥|专精：战场指挥','每战一次，完整动作指挥（+0）成功，可听到指令的友军先攻 +2，当回合用个人武器时可重掷失败的 BS 检定。','Ascension p.87'],
+  ['extRecon','专精·侦察','Specialist: Recon','专精：侦察','穿戴护甲不超过 7 AP 时，躲藏与潜行各 +10，先攻 +2。','Ascension p.87'],
+  ['extTempleAssassin','神庙刺客','Temple Assassin','神殿刺客','额外反应数等于敏捷加值，仅供闪避或招架。每次攻击只可择一尝试一次。通常无法闪避的攻击也可尝试闪避，由 GM 最终裁定。','Ascension p.91'],
+  ['extKillingSprint','杀戮疾驰','Killing Sprint','杀戮冲刺','自己回合中将敌人降至 0 承伤或以下，下回合对新目标按击杀武器获得 WS 或 BS +10。连续回合击杀最高累加至 +30。','Ascension p.91'],
+  ['extConditioning','心志坚定','Conditioning','刺客调教','交际及其关联技能检定对你无效。科技、灵能或药物控制你时，对方 −20 或你的抵抗 +20，适用范围由 GM 裁定。','Ascension p.91'],
+
+  // Inquisitor's Handbook pp.50–51 为早期信仰规则。
+  ['extBloodyEdge','血腥之刃','The Bloody Edge','染血之刃|血刃|Bloody Edge','摩里塔特对活物使用带刃武器视为撕裂。战斗中使用无刃武器须 WP −20 通过，除非显然没有其他伤敌手段。','Inquisitor\'s Handbook p.31'],
+  ['extPureFaith','纯净信仰','Pure Faith','纯洁信仰|纯粹信仰','免疫恶魔存在。花 1 命运点，本场免恐惧检定、疯狂与腐化增长。燃烧 1 点可免一次恶魔或灵能攻击。腐化超过 10 时停用信仰天赋。','Inquisitor\'s Handbook p.50'],
+  ['extPurgeTheUnclean','净化不洁者','Purge the Unclean','净化不洁','花 1 命运点对抗 WP，半动作胜则逼退亚空间生物 2×意志加值米，2d5 轮内不得靠近，完整动作胜可驱逐附身。完整动作燃烧 1 点则直伤意志加值×（1＋成功度），失败仍造成意志加值伤害，无视防护。','Inquisitor\'s Handbook p.51'],
+  ['extDivineMinistration','圣疗','Divine Ministration','神圣治疗','花 1 命运点可清除 2×意志加值人的全部虚弱，或用于医疗，轻伤急救恢复意志加值＋智力加值。经 GM 允许，燃烧 1 点可令刚死者改为致命伤，失败不扣点。','Inquisitor\'s Handbook p.51'],
+  ['extWrathOfTheRighteous','正义怒火','Wrath of the Righteous','义者之怒','攻击时花 1 命运点，伤害 +1d5。或燃烧 1 点使一次成功攻击自动触发正义之怒，武器伤害取最大再加 1d10，出 10 可续掷。','Inquisitor\'s Handbook p.51'],
+  ['extBlessedRadiance','圣福辉光','Blessed Radiance','神圣光辉','自由动作暂借友军 1 命运点。燃烧 1 点，自己及 2×意志加值名友军本场免恶魔存在、恐惧检定与腐化，抗灵能操控和攻击 +10，灵能及亚空间伤害减半。','Inquisitor\'s Handbook p.51'],
+  ['extBeastHunter','野兽猎手','Beast Hunter','猎兽者|野兽猎人|巨兽猎手','对壮硕（Hulking）或更大的生物造成致命效果时，伤害 +3。构造体、亚空间生物、来自彼岸及解剖结构不可辨认者除外。','Inquisitor\'s Handbook p.63'],
+  ['extKnaveOfPistols','手枪浪客','Knave of Pistols','手枪无赖|手枪狂徒','使用已受训的非手枪远程武器时 BS −10。新奇异武器训练限手枪，不能再学基本或重型武器训练。','Inquisitor\'s Handbook p.73'],
+  ['extReaping','收割','The Reaping','收割之舞|收割者之击|Reaping','完整动作，以剑或类似刃器从指定目标起顺或逆时针攻击每名可攻击的近战敌人。各自检定 WS 和伤害。闪避不停，成功招架立刻终止后续攻击。','Inquisitor\'s Handbook p.75'],
+  ['extDutyUntoDeath','责任至死方终','Duty Unto Death','至死方休|至死尽忠|职责至死方休','花 1 命运点，本场忽略受伤、非即死致命伤、虚弱和眩晕的影响。伤害仍须记录，仍可能死亡。','Inquisitor\'s Handbook p.79'],
+  ['extLabyrinthConditioning','迷宫式训练','Labyrinth Conditioning','迷宫训练|迷宫式调教','抵抗恐吓 +10。抵抗审讯或读心时 WP +10，读心来自灵能时可与其他天赋的抗灵能加值叠加。','Inquisitor\'s Handbook p.83']
+ ]
+}
+
+// Page references are printed pages. BoM pp.101–102 distinguish spending and burning Fate.
+function faithTalentRows(){
+ const hunter=(id,cn,en,aka,page,effect)=>['faith'+id,cn,en,aka,effect,'Daemon Hunter p.'+page]
+ const selectVersion='《忠烈之血》版。与《审判官手册》同名时请 GM 选用规则，避免重复计算。'
+ const power=(id,cn,en,aka,page,effect,action='部分动作')=>[
+  'faith'+id,cn,en,aka,'神术，'+action+'。花费或燃烧 1 命运点。'+effect+
+   (['Ministration','Wrath'].includes(id)?selectVersion:''),'Blood of Martyrs p.'+page
+ ]
+ return [
+  ['faithShadows','阴影之血','Blood of Shadows','暗影之血|阴影血脉','力量、敏捷各 +10，获得恶魔与黑暗视觉。先核对角色卡是否已加属性。普通伤害手填双倍防御 TB，灵能、Force 武器、神圣攻击或其他恶魔的伤害用原 TB。免疫毒素和疾病。','Disciples of the Dark Gods p.141'],
+  ['faithName','真名掌握','Thy Name I Keep','','获得抵抗（灵能）、天赋异禀（禁忌知识·恶魔学）及一项黑暗契约赐福。按核心 p.244 可燃烧 1 命运点，以意志 −20 尝试召唤该恶魔。不同于御魔学的近战加值。',"Radical's Handbook p.37"],
+  ['faithWill','锤炼之志','Tempered Will','淬炼意志','仅当意志检定难度为非常困难（−30）时改为 −20。核对恐惧 4 等检定的基础难度。',"Inquisitor's Handbook p.19"],
+  ['faithSchola','凋零学院','Blighted Schola','凋零学院出身','保留锤炼之志，意志检定难度 −30 改为 −20。另获抵抗（灵能）、顽强意志及深谋远虑，卡上已列则勿重复。',"Radical's Handbook p.29 · Inquisitor's Handbook p.19"],
+  ['faithConditioned','心智改造','Conditioned Mind','调理心智','凋零学院出身获得智力 +5、抵抗（灵能）、顽强意志及深谋远虑。按所获天赋各自判定。',"Radical's Handbook p.29"],
+  ['faithCarapace','医疗修女甲壳甲','Hospitaller Carapace','医护修女甲壳甲|医疗修女甲壳护甲','穿戴时，抵抗未穿透护甲的毒素或疾病 +20，涉及气味的恐惧检定 +10。头盔含呼吸器。先核对是否已有免疫。','Blood of Martyrs p.117'],
+
+  ['faithChain','链锯武器专家','Chain Weapon Expert','链锯专家','链锯武器意外打中自己时，只受等于未修正 SB 的冲击伤害，正常扣除该部位护甲和 TB。','Blood of Martyrs p.65'],
+  ['faithFlamer','喷火武器专家','Flame Weapon Expert','火焰武器专家','可将所有喷火武器视为可靠。结算卡壳时核对武器可靠性设置。','Blood of Martyrs p.65'],
+  ['faithDrill','训练指导','Drill Instruction','操练指导','选自己的一项基础、手枪或近战武器训练，指挥 +0 成功后，听令者视为拥有此项训练，直到遭遇结束或再次使用。','Blood of Martyrs p.69'],
+  ['faithLitany','战斗祷告','Litany of Battle','战斗祷文','花费 1 命运点，让听见自己的友方重掷一次失败的武技或射术检定。同一检定最多重掷一次。','Blood of Martyrs p.82'],
+  ['faithTests','信仰试炼','Tests of Faith','信仰考验','每次游戏可免费发动一次帝皇之怒系神术，按正常花费命运点的效果处理，仍需相应动作。','Blood of Martyrs p.83'],
+  ['faithSurvival','奇迹生还','Miraculous Survival','奇迹幸存','燃烧命运点免死后，下次行动开始时起身，承伤回满，清除所有虚弱与致命效果，包括先前所受的伤势。','Blood of Martyrs p.84'],
+  ['faithHitRun','打带跑','Hit and Run','一击脱离|Hit & Run','炽天使可用部分动作脱离近战。改用完整动作脱离时可移动喷射背包的完整速度。','Blood of Martyrs p.87'],
+  ['faithHatred','神圣仇恨','Holy Hatred','神圣憎恨','GM 认定目标并非帝国忠仆时视为具备对应仇敌，已有适用仇敌则攻击武技额外 +5。不能通过憎恶祷告分享。','Blood of Martyrs p.89'],
+  ['faithDeath','只有死亡能够……','Only in Death...','只有死亡能够|Only in Death|唯有死亡','每次遭遇一次，下次命中的近战伤害 +1d10。命中后即使未造成伤害，自己也受 1d5 点伤害，无视护甲与 TB。','Blood of Martyrs p.91'],
+
+  ['faithPure','纯净信仰','Pure Faith','纯洁信仰|纯正信仰','免疫恶魔威压。掷骰前花费 1 命运点跳过一次恐惧检定，或花费 1 点在本次遭遇免得失心与堕落。恶魔灵能攻击显现时可在抵抗前燃烧 1 点忽略该次效果。'+selectVersion,'Blood of Martyrs p.100–101'],
+  ['faithPowers','信仰天赋','Faith Talent','帝皇神术|信仰之力|Faith Powers','须有纯净信仰。神术通常花费 1 命运点，改为永久燃烧 1 点可增强。未指定动作时用部分动作，通常持续本次遭遇，伤害和治疗通常即时结算。','Blood of Martyrs p.101–102'],
+  ['faithMartyrdom','殉道','Martyrdom','','GM 许可且可燃烧最后 1 命运点免死时，改在回合开始以自由动作宣告。持续意志加值个回合，忽略后续致命效果（肢体及感官失效除外），可免费发动一项燃烧版神术。结束必死，目击者恢复 1 已花费命运点。','Blood of Martyrs p.102'],
+  power('Guilt','罪孽深重','Burden of Guilt','',103,'能听见你且意志不高于你者，说谎须赢意志对抗，否则咳嗽或呛住。燃烧时对这些目标自动胜出，还可与更高意志者对抗。'),
+  power('Radiance','受施福耀','Holy Radiance','',103,'能看见并听见你的友方免疫恶魔威压，恐惧检定 +10。燃烧时还解除已有恐惧及恶魔的持续灵能，且本次遭遇免疫恐惧。'),
+  power('Ignorance','无知是福','Blessed Ignorance','',103,'自己及至多交际加值名友方无法感知恐惧、失心或堕落来源，免受这些影响。与该来源战斗视为盲目。燃烧时可在遭遇后消除上述影响和相关记忆。'),
+  power('Light','帝皇光华','Light of the Emperor','帝皇之光',103,'自己及至多两倍交际加值名友方免检恐惧 1，其他恐惧检定 +20，互动技能 −20。燃烧时持续整次游戏。'),
+  power('Spirit','忠烈英魂','Spirit of the Martyr','Sprit of the Martyr|殉道者之魂',104,'自己及至多交际加值名友方承受冲击或撕裂伤害时，TB 加上施术者的意志加值，所有致命伤害 −1。燃烧时仅本人可将致命伤的死亡推迟至遭遇结束。'),
+  power('Decay','魂魄衰朽','Soul Decay','',104,'可见且能听见你的单体，意志不高于你且承伤不超过你的两倍。意志对抗胜出后，目标有堕落则所有检定 −10，恶魔或灵能者每轮受 1 点无视护甲和 TB 的伤害直到离开视线。燃烧时影响视野内所有生物。'),
+  power('Mirror','心灵镜盾','Spiritual Mirror','',104,'自己及至多交际加值名友方遭受恐惧冲击时，恐惧源须过意志 +0，否则同受冲击，免疫恐惧者除外。燃烧时仍掷冲击，受保护者忽略结果。'),
+  power('Repel','斥魔力场','Repel Daemon','驱逐恶魔',104,'亚空间生物进入你意志加值 ×3 m 内须赢意志对抗，已在范围内且失败则被推到边缘。触碰你须再赢一次。远程、灵能仍可用。燃烧时持续整次游戏。'),
+  power('Trap','囚魔捕套','Daemon Trap','恶魔陷阱',105,'直径至多意志加值米。恶魔进入或越过时意志 −20，失败则困于圈内，灵能阈值 +10。持续至法阵破坏。燃烧时至少画 1 小时，直径上限 ×10。','先画圈至少 5 分钟再祝圣'),
+  power('HolyLight','炽灼圣光','Holy Light','',105,'照亮 10 m，再外 10 m 为昏暗。对你近战或贴身射击 −20，远或极远射击 +10。5 m 内堕落 ≥20 者、恶魔或灵能者每轮最薄甲处受 1d10 能量伤害，意志 +20 失败着火。燃烧时持续整次游戏。'),
+  power('Symbol','神性符记','Divine Symbol','',105,'自己或一名友方，堕落 ≤20。免疫附身，抵抗灵能 +30，亚空间生物以天生武器攻击受护者时命中 −10。燃烧时保护自己及至多意志加值名友方。'),
+  power('Seal','纯净封印','Seal of Purity','',105,'亚空间生物不能越过封印及周围 10 m，恶魔灵能也不能穿过。大魔例外。持续至封印破坏。燃烧时亦阻挡堕落 ≥20 或灵能等级 ≥3 的生物。','先制作至少 1 小时再祝圣'),
+
+  power('Grace','共运悲悯','Grace','',106,'可花命运点让可见的友方重掷失败检定。本人本次遭遇每花 1 点，掷 1d10 出 8–10 可回收，取代虚空出身好运。仅堕落 ≤20 的人类受益。燃烧时遭遇结束可见友方各回 1 点，掷出 8–10 再回 1 点。'),
+  power('Gift','忠烈遗赠',"Martyr's Gift",'Martyr’s Gift',106,'接触静止且不行动的目标，可按 1 比 1 接下其伤害，或每移除一项致命效果自受 5 点伤害。燃烧时可复活刚死且躯体较完整者，自己承伤归零并受 1d10 无视护甲及 TB 的致命伤害。','完整动作'),
+  power('Endurance','承圣苦痛','Divine Endurance','',106,'自己及至多交际加值名友方忽略已有及新增虚弱。燃烧时另获超常坚韧 ×2，核对防御 TB。'),
+  power('Respite','喘息之机','Respite','',107,'能看见并听见你的一名友方忽略虚弱及致命伤效果，断肢、流血及死亡仍生效。燃烧时可影响至多两倍交际加值名友方。','每轮完整动作祷告'),
+  power('Ministration','圣疗','Divine Ministration','Divine Ministrations',107,'受治者堕落 ≤20。医疗检定常驻降低一级难度，成功后可额外恢复施术者意志加值点承伤。或清除能看见并听见你者的全部虚弱。燃烧时医疗可回满一名友方承伤。'),
+  power('Recovery','复原奇迹','Miraculous Recovery','',107,'为堕落 ≤20 者移除一项残疾，双方各得无法预防的 1d5 失心点。只有燃烧时才能恢复断肢或失去的眼睛。','整夜祷告'),
+  power('Calm','气定神闲','Mental Calm','',107,'自己或一名友方移除上轮新增的 1d5 失心点，本次遭遇后续每次获得量 −1。燃烧时可影响自己及至多两倍交际加值名友方。','获得失心后的回合用完整动作'),
+  power('Cleansing','灵魂涤荡','Spiritual Cleansing','',107,'自己或一名友方移除上轮新增的 1d5 堕落点，本次遭遇后续每次获得量 −1。堕落 ≥20 者无效。燃烧时可影响自己及至多两倍交际加值名友方。','获得堕落后的回合用完整动作'),
+  power('Revelation','揭示','Revelation','',108,'自己及至多交际加值名能看见并听见你的友方解除恐惧，下回合正常行动。可检定意志 +0 解除持续不利灵能。燃烧时本次遭遇自动通过后续恐惧检定。','完整动作'),
+  power('NoRest','虔信者无眠','No Rest for the Faithful','',108,'自己及至多交际加值名友方忽略致命效果，断肢与死亡除外。可永久损失 1d10 坚韧将死亡改为同部位同类型较轻效果。遭遇结束受 1d5 级虚弱。燃烧时断肢效果延至遭遇结束。'),
+  power('Resurrection','死而复生','Resurrection','',108,'自己或能听见你的友方以命运点免死时，恢复全部承伤，清除致命伤、虚弱和毒素，恢复残肢与失明，无法再生断肢。燃烧时只要施术者存活，本次遭遇每次燃点免死都生效。'),
+
+  power('Wrath','正义怒火','Wrath of the Righteous','',109,'自己及至多交际加值名能看见并听见你的友方近战伤害 +1d5。首次伤害骰 9 或 10 均可触发正义之怒，后续爆骰仍须 10。燃烧时近战伤害改加 2d10。'),
+  power('Hand','帝皇之手','Hand of the Emperor','',109,'自己及至多交际加值名友方获得超常力量 ×2，敏捷加值 −2，连带调整移动和先攻。燃烧时改为超常力量 ×3。'),
+  power('Guidance','神圣指引','Divine Guidance','',109,'自己及至多交际加值名友方忽略一项最大的射击命中减值。确认远程正义之怒后可放弃追加伤害，改为忽略护甲。燃烧时合计减值不超过 60 可全免，也可盲射。'),
+  power('Passion','激情四射','The Passion','', '109–110','自己及至多交际加值名友方获得超常敏捷 ×2，闪避与招架 +10，先攻掷两骰取高。燃烧时改为 ×3。此处提及移动，核心勘误 p.2 规定超常敏捷不改移速，请 GM 核定。'),
+  power('Flames','信仰炽焰','Flames of Faith','',110,'祝圣一处火焰、一组燃烧弹药或一件喷火武器。伤害 +1d10，避免着火的敏捷 −10。对恶魔另加 1d10 且视为神圣。燃烧时基础加骰改为 2d10，全部改为爆炸伤害。','完整动作'),
+  power('Frenzy','正义狂暴','Righteous Frenzy','',110,'自己及至多交际加值名能看见并听见你的友方进入狂暴，本次遭遇不会互相攻击。燃烧时击杀者每次杀敌立即恢复 1d5 点承伤。','完整动作，已有狂暴则为自由动作'),
+  power('Might','帝皇神力','Might of the Emperor','',110,'自身力量、坚韧、敏捷各 +10，感知、智力、交际各 −10，意志不变。同步核对相应属性加值。燃烧时持续整次游戏。'),
+  power('Blade','无情利刃','The Unforgiving Blade','','110–111','祝圣一件撕裂伤害近战武器。对恶魔、灵能者或堕落 ≥20 者伤害 +1d10、穿甲 +2，对恶魔视为神圣。灵能者或堕落 ≥20 者持用时每轮受无视护甲和 TB 的 1d5 能量伤害。燃烧时逐件祝圣至多交际加值 ×2 件。'),
+  power('Touch','神圣之触','Divine Touch','',111,'近战触及裸露皮肤，GM 可要求指定部位 −20。灵能者或堕落 ≥20 者意志 +0 失败受 1d5+2 能量致命效果，无实际伤害。恶魔改检不稳定 −30。燃烧时遭遇内可复用，改为 1d10+2 或 −60。','标准近战攻击'),
+  power('Hysteria','狂信疯癫','Religious Hysteria','',111,'对在场帝国公民意志对抗成功，群众获得针对指定敌人的仇敌。24 小时内接触者意志 +0 失败加入。燃烧时群众还获得正义狂暴。','现场布道至少 10 分钟'),
+  power('Storm','灵魂风暴','Soul Storm','',111,'半径意志加值 ×10 m。灵能者、堕落者、意志低于 50 的恶魔受 1d10 能量伤害，堕落者另加堕落值。灵能者与受影响恶魔意志失败则本场无法施法，灵能者再受 1d10。无视护甲与 TB，燃烧伤害翻倍。自己受 TB 级虚弱，24 小时内不可再用。','完整动作'),
+
+  hunter('Conditioning','圣锤修会训练','Malleus Conditioning','圣锤庭训练',43,'忽略恶魔威压的意志罚值。免疫亚空间惊吓带来的堕落，失心仍正常结算。'),
+  hunter('Sanctification','肉体圣化','Corporeal Sanctification','',43,'获得圣锤修会训练。另按人物创建时表 2-1 的单次结果判定，如 7–8 获黑暗视觉但抵抗非恶魔施展的灵能 −10。'),
+  hunter('Vanquisher','灭魔者','Daemonic Vanquisher','',44,'获得仇敌（恶魔）。攻击恶魔时武技 +10，已有同一天赋时勿重复。'),
+  hunter('FateEater','食命者','Fate-Eater','吞噬命运|Consume Fate',44,'参与击杀有命运点、命运眷顾特质或 GM 指定的重要角色后，掷一次预言表并记录结果。同一预言不能重复获得。'),
+  hunter('Host','宿主躯壳','Host-Bound','',44,'获得抵抗（灵能）。受具恶魔特质者近战攻击时，有保护值 25 的无过载力场。10 m 内灵能者触发亚空间危险，改由你承受或以你为中心。'),
+  hunter('Unsulliable','不可玷污','Unsulliable','', '44、72','仅针对具恶魔特质者的近战攻击。每次受攻击掷 d100，≤25 时此攻击对你无效，力场不会过载。'),
+  hunter('Locus','灵能焦点','Psychic Locus','',44,'10 m 内灵能者须掷亚空间危险表时，以你替代该灵能者承受结果，范围效果也以你为中心。'),
+  hunter('Intellectual','理智化','Intellectualization','Intellectualisation',49,'因听到或读到禁忌话语而检定恐惧、失心或堕落时，可用智力替代意志重掷一次失败检定。'),
+  hunter('Aura','信仰光环','Aura of Faith','',49,'距你至多意志加值米的恶魔，亚空间不稳定检定失败时受 1d5 伤害，每失败度再加 1d5，无视护甲和 TB。'),
+  hunter('Banish','放逐仪式','Rite of Banishment','驱逐仪式',49,'选一个恶魔，花 3 轮铭刻半径至多 10 m 的圣印。它在范围内失去恶魔特质，不能翻倍防御 TB，进出须通过意志 −30。'),
+  hunter('Brief','教派简讯','Cult Briefing','',51,'按渗透教派核对已获天赋。鲜血类获得一项近战武器训练和狂暴，疫病类获得医疗训练与 Hardy。其他类型按背景表处理。'),
+  hunter('MinorName','浅薄御魔学','Minor Daemonym','浅薄恶魔学',53,'与指定恶魔的人类教徒互动 +10。经 GM 同意可视为下属并向其下令。'),
+  hunter('LesserName','初级御魔学','Lesser Daemonym','初级恶魔学',53,'近战攻击指定恶魔或其爪牙时武技 +10，所持近战武器对这些目标视为神圣。爪牙范围由 GM 核定。'),
+  hunter('GreaterName','高级御魔学','Greater Daemonym','高级恶魔学',53,'完整动作诵读指定恶魔真名，以读写对抗其意志或坚韧，由玩家选。每成功度造成 1d10 神圣伤害，无视护甲，仍扣正常 TB。需多轮诵读时每轮结算。'),
+  hunter('Sicarius','刺客修会指导','Sicarius Tutoring','Sicarius Training',55,'依职业获得一项对应效果，如战斗修女获迅捷攻击，卫队士兵获一项特种武器训练，帝国灵能者承伤上限 +1。先核对卡上已有项。'),
+  hunter('BlessedFlame','受祝之火','Blessed Flame','', '57、66','炎霰军所用喷火武器均视为神圣。使用阿斯塔特焚化炮时免除非阿斯塔特使用者的减值。'),
+  hunter('PsyFlame','信仰之火','Flames of Faith','炎霰军信仰之火','57、75','炎霰军天赋。装填灵焰弹药时按灵能等级 3，目标避免命中的敏捷 −15，伤害神圣且忽略灵能及巫术防护。与《忠烈之血》的同名神术分开核对。'),
+  hunter('Tech','机械附肢使用（净械司祭）','Mechadendrite Use (Techsorcist)','机械附肢（净械司祭）',59,'使用机械附肢时，禁忌知识（技术异端）检定 +10，与受污染机魂交互时技术应用 +10。'),
+  hunter('Tarot','帝皇塔罗牌',"Emperor's Tarot",'帝皇塔罗',61,'每次游戏一次，灵能阈值 12。成功后一次常识、学术知识或禁忌知识检定视为受训，已受训可重掷失败。'),
+
+  // Selected gifts with direct effects on attacks, reactions, damage and turn order.
+  hunter('Claw','撕裂巨螯','Rending Claw','',91,'该天生爪击伤害 +3，改为撕裂伤害且获得撕裂武器特性。'),
+  hunter('Wail','尖啸哀号','Keening Wail','',91,'完整动作。听见者立刻进行一次恐惧 1 检定。'),
+  hunter('Movement','催眠舞姿','Hypnotic Movement','',91,'部分动作，以交际对抗视野内一人的意志。目标失败则眩晕 1d5 轮，铁颚无效。每人每次遭遇最多中招一次。'),
+  hunter('Musk','致醉麝香','Heady Musk','',91,'与其近战或处于贴身范围时检定坚韧 +0，失败则本轮全部检定 −20。拥有颓废者时改为坚韧 +10。'),
+  hunter('Serpent','蛇神子嗣','Scion of the Serpent','',91,'看见该先驱的色孽恶魔获得侧步与迅捷攻击。已有者不重复。'),
+  hunter('Soporific','催眠麝香','Soporific Musk','',91,'10 m 内每轮检定意志 −10，失败者当轮只能进行一个部分动作。'),
+  hunter('Stinger','麻醉毒刺','Narcotic Stinger','',91,'常规行动外可额外近战攻击一次，命中造成 2d10 伤害。受伤者坚韧 +0 失败，按核心 p.137 产生 1d10 轮幻觉。'),
+  hunter('Pavane','摄魂舞步','Mesmerizing Pavane','',91,'初见时意志对抗恶魔交际，失败眩晕。从自己下个回合开始，每回合初意志 +0，成功恢复正常，否则本轮只可用一个部分动作。'),
+  hunter('Acquiescence','顺从光环','Aura of Acquiescence','',91,'部分动作与 25 m 内一人意志对抗，胜出则控制。目标原先攻时只能检定意志 +0 挣脱，成功后下回合恢复。另用部分动作可令受控者立即做相同行动。'),
+  hunter('Mutilation','狂喜创痛','Rapturous Mutilation','',91,'遭遇内由 GM 暗记受害者剩余承伤，仅告知致命效果。注意遮挡战报及公开骰点。'),
+  hunter('Devour','吞噬灵魂','Soul Devourer','',91,'5 m 内有智慧的敌人被杀时，立即与死者作意志对抗，成功则恢复等于死者承伤上限的承伤。'),
+  hunter('Slaanesh','色孽恩典',"Slaanesh's Grace",'',91,'超常敏捷和超常交际的倍率各增加一级。核对先攻与属性对抗。'),
+  hunter('Buboes','化脓肿疱','Pus-Filled Buboes','',93,'遭近战伤害后，攻击者任选敏捷或坚韧 −20。敏捷失败受 1d10 伤害，无视非密封护甲。原文未明示坚韧失败的后果，由 GM 裁定。'),
+  hunter('Entrails','膨胀内脏','Distended Entrails','',93,'恐惧等级 +1，最高 4。躯干致命伤害总额减去 TB，最低为 0。'),
+  hunter('Vomit','腐化呕吐','Vomitous Corruption','',93,'部分动作射术攻击，可闪避，不能招架。命中造成 1d10 + TB 能量伤害，无视非密封护甲，若造成致命伤害改为 3d10 坚韧伤害。'),
+  hunter('Carrier','疫病携带者','Plague Carrier','',93,'天生武器或瘟疫剑造成伤害后，受害者坚韧 −10 失败则感染疾病，直接进入第一阶段。'),
+  hunter('Swarm','蝇群','Fly Swarm','',93,'与其近战或处于贴身范围者，所有行动 −10。'),
+  hunter('Harbinger','蝇王先驱','Harbinger of the Fly Lord','',93,'能看见此先驱的纳垢恶魔获得顽强体魄及再生（3），已有者不重复。'),
+  hunter('Flies','苍蝇云','Cloud of Flies','蝇云',93,'对其成功的近战攻击必须重掷。同一检定最多重掷一次。'),
+  hunter('Laugh','慈父之笑',"Grandfather's Laughter",'',93,'每轮恶魔回合，听见它的凡人检定意志 −10，失败得 1d5 失心点。'),
+  hunter('Rot','纳垢之腐',"Nurgle's Rot",'',93,'天生武器造成伤害后，受害者坚韧 −20 失败即感染 p.99 随机疾病，毒力等级 +1。'),
+  hunter('Nurglings','纳垢灵宿主','Nurgling Host','',93,'首轮自身回合开始出现 1d5 只纳垢灵，以后每轮掷 1d10，7–8 再出 1 只，9–10 再出 1d5 只。'),
+  hunter('Trail','污秽之径','Tainted Trail','',93,'站在或经过受污染地面时，坚韧 +0 失败受 1d10 伤害，无视非密封护甲。'),
+  hunter('Nurgle','纳垢韧性',"Nurgle's Resilience",'',93,'超常坚韧倍率增加一级，核对 TB。'),
+  hunter('Armour','恶魔护甲','Daemonic Armour','Daemonic Armor',95,'除头部外所有部位获得 6 点护甲。'),
+  hunter('BloodGod','血祭血神','Blood for the Blood God','',95,'忽略血浆与碎肉造成的致命伤附带效果，如因血迹打滑须检定敏捷。'),
+  hunter('Savagery','凶残','Savagery','',95,'非冲锋的多重攻击武技 +10。冲锋时可用多重攻击替代通常的单次攻击，此时不加这 10 点。'),
+  hunter('Skulls','颅献颅座','Skulls for the Skull Throne','',95,'近战击杀后，10 m 内其他恐虐恶魔各恢复 1d5 点承伤。'),
+  hunter('Flow','血流成河','Let the Blood Flow','',95,'以近战武器造成的致命伤害 +2。对头部造成任何致命伤害时，目标直接死亡。'),
+  hunter('Bane','灵能者之灾',"Psyker's Bane",'',95,'每轮一次反应，意志 +0 成功可忽略一个影响自身的灵能。'),
+  hunter('Throne','血座先驱','Herald of the Blood Throne','',95,'所有看见这位恐虐先驱的恶魔获得剑术大师和野蛮冲锋，已有者不重复。'),
+  hunter('Display','骇人展示','Gruesome Display','',95,'在场敌人恐惧检定失败时，若冲击表首次结果低于 30，必须重掷。'),
+  hunter('Collar','恐虐项圈','Collar of Khorne','',95,'对抗 Force 武器时按普通同类武器，保留恶魔防御且无额外伤害。原文对血肉猎犬所受灵能阈值 +10，其他佩戴者由 GM 核定。'),
+  hunter('Brass','炽热黄铜甲','Smouldering Brass Armour','',95,'除头部外所有部位获得 10 点护甲。'),
+  hunter('Slaughter','无尽屠戮','Unending Slaughter','',95,'完整动作近战一击，每次实际造成伤害可继续攻击，每次追加累计 −10。本轮不得再用其他攻击。'),
+  hunter('Roar','杀戮咆哮','Murderous Roar','',95,'完整动作。听见者检定意志 +0，失败则下个动作必须攻击最近的友方。'),
+  hunter('Bloodthirst','无尽嗜血','Unquenchable Bloodthirst','',95,'每次造成致命伤害时，自身恢复该致命伤害两倍的承伤。'),
+  hunter('Khorne','恐虐神力',"Khorne's Might",'',95,'超常力量倍率增加一级，核对 SB。'),
+  hunter('Anathema','灵能禁忌','Psychic Anathema','',95,'意志 +0 成功抵消针对自己的灵能，再掷 1d10，出 7–10 则施术者受 1d10 撕裂伤害，无视护甲与 TB。'),
+  hunter('Split','分裂','Split','',97,'死亡时分裂为两只，保留技能、天赋、特质和灵能等，各项初始属性、灵能等级和承伤减半向下取整。'),
+  hunter('Flaming','燃焰','Flaming','',97,'近战或贴身者在各自回合开始时受 1d5 + 恶魔意志加值的能量伤害。连续处于影响下超过两轮后，每轮再得 1 堕落点。'),
+  hunter('Shield','巫术护盾','Sorcerous Shielding','',97,'保护值 25 的力场。每次受攻击掷 d100，≤25 时此攻击对其无效，力场不会过载。'),
+  hunter('Wither','凋零凝视','Withering Gaze','',97,'自由动作与目标对视。目标意志 +10 失败，受 2d10 敏捷伤害。'),
+  hunter('Agent','万变使者','Agent of Change','',97,'能看见此先驱的奸奇恶魔获得抵抗（灵能），每回合可重掷一次失败的灵能施展骰。'),
+  hunter('Transform','异变凝视','Transforming Gaze','',97,'自由动作与目标对视。目标任选坚韧或意志 +0，失败受 2d10 伤害且获得 1d10 堕落点，无视护甲与 TB。'),
+  hunter('Chaos','无缰混沌','Unbridled Chaos','',97,'25 m 内灵能感应已受训者所有属性及技能检定 −10。范围内灵能者施展时任一骰出现 7、8、9 都触发灵能现象。'),
+  hunter('Manipulation','先机制御','Manipulation','',97,'在角色回合即将开始前花费反应，将其推迟至大魔下次行动后，下一轮恢复原先攻顺序。'),
+  hunter('Prescience','先知先觉','Prescience','',97,'该恶魔每回合可重掷一次掷骰。'),
+  hunter('Fate','命运之主','Master of Fate','',97,'每场战斗对每名角色各可取消一次花费命运点的效果，点数照扣。无法阻止燃烧命运点。'),
+  hunter('Vortex','灵能漩涡','Power Vortex','',97,'每轮可损失 5 点承伤再用第二个灵能，即使该灵能需完整动作。'),
+  hunter('Tzeentch','奸奇意志',"Tzeentch's Will",'',97,'超常意志与超常智力倍率各增加一级，核对相关对抗检定。')
+ ]
+}
+
+// Supplement page numbers are printed folios, one less than the PDF page numbers.
+function techTalentRows(){
+ return [
+  // The Lathe Worlds
+  ['techLuminenShield','流明护盾','Luminen Shield','线圈护盾|能量护盾','完整动作启动，持续基础意志加值轮。近战或远程来袭时先掷 d100，不超过 WP 的一半（向上取整）则挡下。01–04 挡下后过载崩溃，T 失败加 1 级虚弱。每 24 小时最多启动意志加值次，从第 2 次起每次加 1 级虚弱。','The Lathe Worlds p.57'],
+  ['techLuminenBarrier','流明壁垒','Luminen Barrier','线圈屏障|流明屏障|能量壁垒','完整动作启动，持续基础意志加值轮。近战或远程来袭时先掷 d100，不超过基础 WP 则挡下。01–05 挡下后过载崩溃，T 失败加 1 级虚弱。每 24 小时最多启动意志加值次，从第 2 次起每次加 1 级虚弱。','The Lathe Worlds p.56'],
+  ['techLuminenFlare','流明闪炎','Luminen Flare','流明耀斑|线圈闪炎','部分动作，先过 T，失败加 1 级虚弱。对 20 米内一个目标检定 BS，命中造成 1d10 加意志加值点能量伤害，爆炸半径为意志加值米。','The Lathe Worlds p.57'],
+  ['techLuminenSurge','流明激荡','Luminen Surge','流明激涌|线圈激荡','部分动作，须接触目标。WS 检定成功或双方已在擒抱中，造成 2d10+3 点能量伤害。使用时过 T，失败加 1 级虚弱。','The Lathe Worlds p.57'],
+  ['techStrengthOfTheLathes','拉斯之力','Strength of the Lathes','拉斯世界之力','每将获得 1 级虚弱时可检定 T，成功免掉这一级。灵能造成的虚弱除外。虚弱恢复时间减半。','The Lathe Worlds p.49'],
+  ['techRiteOfIgnition','点火仪式','Rite of Ignition','启动仪式','发动机械时可用力量取代智力进行技术应用检定。精密设备是否适用由 GM 裁定。','The Lathe Worlds p.49'],
+  ['techPowerWithin','内在力量','The Power Within','内在之力','视为具有抵抗（灵能），相关检定 +10。灵能造成的恐惧降低 1 级，原为 1 则忽略。','The Lathe Worlds p.38'],
+  ['techPowerWithout','外部力量','The Power Without','外在之力','操作异形武器或装备时，使用罚值为 −10。异形造成的恐惧降低 1 级，原为 1 则忽略。','The Lathe Worlds p.38'],
+  ['techPowerBeyond','彼界力量','The Power Beyond','彼界之力','操作恶魔武器、恶魔装备或受亚空间腐化的设备时，使用罚值为 −10。恶魔造成的恐惧降低 1 级，原为 1 则忽略。','The Lathe Worlds p.38'],
+  ['techGiftOfPurity','纯净之礼','Gift of Purity','纯净之赐','即使救命也不得接受机械植入物或义体。若被强行植入，须尽快移除并改为纯净肉体。','The Lathe Worlds p.43'],
+  ['techPurityOfFlesh','纯净肉体','Purity of Flesh','血肉纯净','移除全部植入物，失去其效果，按致命伤处理。每移除 2 件义体多 1 点命运，机械附肢不计。若移除本会致死，永久 T −1d5、伤口 −1 并立即取归正皮肤。','The Lathe Worlds p.43'],
+  ['techReformedSkin','归正皮肤','Reformed Skin','重塑皮肤','因致命伤失肢或移除合资格义体时可换用培养组织。按劣质义体处理，不计作机械植入，不增加 TB，失去纯净肉体对应的额外命运点。','The Lathe Worlds p.43'],
+  ['techMetalFatigue','金属疲劳','Metal Fatigue','','仅对有机械植入物的审讯对象。技术应用对抗 T，每个成功度造成 1 点伤害并令对方随后审讯检定 −10。伤害达到 TB 则永久失去一个随机植入物。','The Lathe Worlds p.34'],
+  ['techAllSeeingEye','全视之眼','All-Seeing Eye','全视之眸|All Seeing Eye','在可用监控网范围内，技术应用 −20 成功可查最近记录。至少 3 个成功度可查该星球全部影像及档案。GM 裁定接入条件。','The Lathe Worlds p.34'],
+  ['techCogsWithinCogs','咬齿内轮','Cogs Within Cogs','齿轮嵌套','连接机械并通过技术应用检定，可预设一项设备本有的简单操作。可设在 24 小时内定时触发，或在智力加值千米内遥控触发。','The Lathe Worlds p.30'],
+  ['techWhisperOfSamadhi','三昧的低语','Whisper of Samadhi','三昧低语','对其他机械神甫使用欺诈时可用智力替代亲和。用拟声高手冒充机械神甫时可模仿其语音编码。','The Lathe Worlds p.30'],
+  ['techIntegratedMelee','奇特武器训练（集成格斗武器）','Exotic Weapon Training (Integrated Melee Weapon)','特种武器训练（集成近战武器）|特种武器训练（集成格斗武器）|奇特武器训练（集成近战武器）|集成近战武器训练','可使用集成近战武器。连接中不能直接丢弃。通常须花部分动作并通过技术应用 +10 来断开或接回储压线圈，植入式武器另判。','The Lathe Worlds p.58'],
+  ['techIntegratedRanged','奇特武器训练（集成远程武器）','Exotic Weapon Training (Integrated Ranged Weapon)','特种武器训练（集成远程武器）|集成远程武器训练','可使用集成远程武器。连上储压线圈时通常无需装填，卡壳改为使用者增加 1 级虚弱。须先断开才能丢弃，通常为部分动作、技术应用 +10。','The Lathe Worlds p.58'],
+
+  // The Book of Judgement
+  ['techWolfPackTactics','狼群战术','Wolf Pack Tactics','群狼战术','驯养员与自己的机械獒犬共同围攻时，目标的所有闪避和招架检定 −20。','The Book of Judgement p.45'],
+  ['techPackHunter','群猎者','Pack Hunter','群体狩猎','每只由驯养员控制且参与追猎的机械獒犬令追踪检定 +10。还可借用其中一只猎犬的强化五感或适用装备加值。','The Book of Judgement p.45'],
+  ['techLegalese','法律用语','Legalese','法律术语','对忌惮帝国法律的目标，可用学术知识（审判）代替唬骗或威吓。适用对象由 GM 裁定。','The Book of Judgement p.49'],
+  ['techUnparalleledProficiency','顶尖效率','Unparalleled Proficiency','Unparralled Proficiency','学术知识检定成功时，成功度增加未强化智力加值的一半，向上取整。','The Book of Judgement p.55'],
+  ['techSeenThisBefore','似曾相识','Seen This Before','','可用智力检定替代带有调查标签的技能检定。先确认该技能的类别。','The Book of Judgement p.55']
+ ]
+}
+
+// Specialist creature abilities and equipment. All page numbers are printed pages.
+function extraTalentRows(){
+ return [
+  // 核心规则书中的特质、怪物专属攻击和施法限制
+  ['extraQuadruped','四足','Quadruped','四足兽|四足动物','仅计算移动时敏捷加值翻倍。每多一对脚，倍率再加 1。内置单位直接用档案移动值。','核心 p.331'],
+  ['extraToxic','剧毒体质','Toxic','剧毒|有毒|毒性特质|毒素','按档案判定由天生武器命中、接触还是吸入触发。目标检定 T，失败时通常受 1d10 点无视护甲的伤害。另查个体毒性，避免与武器的剧毒属性重复。','核心 p.332'],
+  ['extraUnnaturalPerception','超常感知','Unnatural Perception','超自然感知|非凡感知|非自然感知','感知加值按倍率计算。感知属性对抗检定成功时，成功度加上倍率数值。','Creatures Anathema p.94 · 核心 pp.332–333'],
+  ['extraUnnaturalIntelligence','超常智力','Unnatural Intelligence','超自然智力|非凡智力|非自然智力','智力加值按倍率计算。智力属性对抗检定成功时，成功度加上倍率数值。','GameMaster\'s Kit p.21 · 核心 pp.332–333'],
+  ['extraUnnaturalSpeed','超常速度','Unnatural Speed','超自然速度|非凡速度|非自然速度','计算移动时，将体型等修正后的敏捷加值翻倍。内置模板沿用个体档案的移动值，勿再次翻倍。','核心 p.333'],
+  ['extraCultSorcery','教团巫术','Sorcery!','教团术士施法|巫师施法限制','核心书教团术士及巫师须能开口、自由做手势。灵能均耗完整动作，阈值 +2，灵能现象及亚空间危害掷骰结果 +20。','核心 p.337、345'],
+  ['extraNarcoticDust','麻醉粉尘','Narcotic Dust','麻醉粉|麻痹粉尘','进入夜翼兽 1 米内且无呼吸装置的生物检定 T（+0），失败则眩晕 1d10−自身 TB 轮，至少 1 轮。属于毒性攻击。','核心 p.348'],
+  ['extraSuckingBite','吸血撕咬','Sucking Bite','吸血咬击|吸吮撕咬','夜翼兽咬中即附着，每轮对猎物造成 1d10 点坚韧属性伤害和 1 级虚弱，坚韧降至 0 时死亡。力量对抗获胜可扯下。附着时近战攻击夜翼兽 +20。','核心 p.348'],
+  ['extraHugeJaws','巨颚','Huge Jaws','巨口|巨大颚骨','肉食巨蜥咬击为 1d10＋SB＋2 撕裂伤害，具撕裂属性，不能被招架。内置武器已计入。','核心 p.348'],
+  ['extraFuelledBySlaughter','杀戮滋养','Fuelled by Slaughter','以杀戮为食|杀戮供养|Fueled by Slaughter','屠戮恶魔每杀死一名活物就恢复 1d10 点承伤。','核心 p.350'],
+  ['extraDeadlyAllure','致命诱惑','Deadly Allure','致命魅惑|致命魅力','看见色孽魅魔或与其交战的活物每轮检定 WP，失败则该轮只能做一个半动作。别漏掉恶魔威压范围内的 WP −10。','核心 p.351'],
+  ['extraFireOfTzeentch','奸奇之火','Fire of Tzeentch','奸奇魔火','奸奇惧妖免疫亚空间危害。灵能现象照常处理。','核心 p.352'],
+  ['extraInfectedWounds','感染伤口','Infected Wounds','伤口感染|感染创伤','纳垢瘟疫使者造成的伤口自动感染，另行记录。','核心 p.354'],
+  ['extraVomit','瘟疫呕吐','Vomit','呕吐|喷吐污秽','瘟疫使者以半动作向相邻目标呕吐，检定 BS。可闪避，不能招架。命中造成 1d10＋5 伤害，若产生致命伤害，改为 3d10 点坚韧属性伤害。','核心 p.354'],
+
+  // Creatures Anathema 的泰伦生物
+  ['extraGenestealersKiss','基因窃取者之吻','Genestealer’s Kiss','基因窃贼之吻|基因窃取者的亲吻','被咬后检定 T（+0），失败则成为宿主。高级医疗设施内照护一周并通过医疗 −30 可清除感染。利爪命中不会触发此效果。','Creatures Anathema p.90'],
+  ['extraChameleonicScales','变色鳞','Chameleonic Scales','变色鳞片|拟态鳞片','对利卡特的察觉检定 −30。它以半动作即可尝试躲藏，即便正被观察也能尝试。','Creatures Anathema p.94'],
+  ['extraFeederTendrils','摄食触须','Feeder Tendrils','进食触须|捕食触须|摄食触手','对利卡特曾杀过的物种，它和 10 米内其他泰伦获得致残打击及稳健一击。近战致命可 +1d5−1，命中部位可正读或倒读。适用物种由 GM 判定。','Creatures Anathema p.94 · 核心 p.114、122'],
+  ['extraFleshHooks','肉钩','Flesh Hooks','血肉钩索|肉钩索','利卡特可向 10 米内敌人发起擒抱。擒抱动作中每赢一次力量对抗，将目标拉近 1＋成功度米。另获攀爬技能，攀爬检定 +20。','Creatures Anathema p.94'],
+
+  // The Lost Dataslate 采用与 PDF 一致的页序。
+  ['extraAtOneWithTheIce','寒冰一体','At One with the Ice','与寒冰为一|冰雪一体','Cryon 免疫寒冷并具有抗寒。在普通人无需防护也感到舒适的温暖环境，每隔一轮检定 T −10，失败增加 1 级虚弱。','The Lost Dataslate p.13'],
+  ['extraTechxorcism','机械驱魔武器','Techxorcism Weapons','Techxorcism|Techxorcism Rifle|Techxorcism Cannon|Exotic Weapon Training (Techxorcism)|特种武器训练（机械驱魔）','需对应特种武器训练。命中活体造成档案伤害并附电击，目标抵抗此次电击的检定另受 −20。步枪和重炮接背包供弹时弹夹与装填时间都翻倍。','The Lost Dataslate p.8'],
+  ['extraStasisGrenade','静滞手榴弹','Belecane-Pattern Stasis Grenade','Stasis Grenade|Stasis Grenades|静滞手雷|Exotic Weapon Training (Stasis Grenades)','需对应特种武器训练。半径 2 米内目标静滞 1d5 轮，期间不能行动，外部也不能攻击或接触圈内目标。','The Lost Dataslate p.9'],
+  ['extraDarkMask','暗影粉尘','Dark Mask','Lacuna dust|暗黑面罩','涂覆后，在阴影或低光下躲藏检定 +60。使用扫描设备寻找涂覆目标时须通过技术使用 −30。','The Lost Dataslate p.11'],
+  ['extraLumaCrete','发光硬化剂','Luma-Crete','发光凝胶|鲁玛硬化剂','注射后 1d5 小时内，获得等于 TB 一半向上取整的血肉苦弱、抗热及抗辐射检定 +10。药效结束后增加 1d5 级虚弱。','The Lost Dataslate p.11'],
+  ['extraSynthmuscle','合成肌肉移植','Synthmuscle Graft','合成肌肉|人造肌肉移植','普通移植使 SB +1。优质移植获得超常力量（×2），但所有敏捷检定 −10。核对卡面现有 SB。','The Lost Dataslate p.11'],
+
+  // Slaugth Infiltrator 的专属规则
+  ['extraSlaugthElasticity','弹性躯体','Elasticity','伸缩躯体|弹性','Slaugth 身体可延展至正常长度的三倍以上，擒抱和攀爬检定 +20。','GameMaster\'s Kit p.21'],
+  ['extraSlaugthUndying','不死之躯','Undying','不死|不灭之躯','Slaugth 免疫眩晕、毒素和疾病，无视受伤罚值。只有产生死亡结果的致命效果能制止它。','GameMaster\'s Kit p.21'],
+  ['extraSlaugthPsychicNull','灵能虚无','Psychic Null','灵能空白|灵能空白体','无法通过心灵感应接触、感知、影响或控制 Slaugth。直接以它为目标的灵能及亚空间能力，灵能阈值 +10。','GameMaster\'s Kit p.21'],
+  ['extraSlaugthNecrotic','坏死体液','Necrotic','坏死|腐蚀体液','Slaugth 天生近战具撕裂、剧毒，伤口自动感染。近战对它造成致命伤害者有 25% 概率遭反溅，受 1d10 R 剧毒伤害，仅可闪避。','GameMaster\'s Kit p.21']
+ ]
+}
+
+// The lookup includes contextual abilities. Only the allowlists in roster.js feed the engine.
+const talentBooks={
+ 'The Lost Dataslate':'The Lost Dataslate',"GameMaster's Kit":"GameMaster's Kit",
+ '核心':'Dark Heresy Rulebook','勘误':'Errata-v3.0','Creatures Anathema':'Creatures Anathema',
+ 'Ascension':'Ascension',"Inquisitor's Handbook":"Inquisitor's Handbook",
+ "Radical's Handbook":"Radical's Handbook",'Disciples of the Dark Gods':'Disciples Of The Dark Gods',
+ 'Blood of Martyrs':'DH12-Dark_Heresy_Blood_of_Martyrs','Daemon Hunter':'Daemon Hunter',
+ 'The Lathe Worlds':'Dark Heresy - The Lathe Worlds','The Book of Judgement':'The Book of Judgement'
+}
+const talentKey=s=>s.normalize('NFKC').toLowerCase().replace(/[\s，、,·:：()（）\[\]【】’'‐‑–—\-./]/g,'')
+const talentIndex=new Map()
+const talentRules=[...coreTalentRows(),...combatTraitRows(),...radicalTalentRows(),...highTalentRows(),...faithTalentRows(),...techTalentRows(),...extraTalentRows()].map(([id,zh,en,aliases,effect,source])=>{
+ const names=[zh,en,...aliases.split('|')].filter(Boolean)
+ const entry={id,zh,en,effect,source,names,search:talentKey([...names,effect,source].join(' '))}
+ for(const key of new Set(names.map(talentKey))){
+  if(!talentIndex.has(key))talentIndex.set(key,[])
+  talentIndex.get(key).push(entry)
+ }
+ return entry
+})
+function exactTalent(label){
+ const entries=talentIndex.get(talentKey(label))
+ if(entries?.length===1)return entries[0]
+}
+function lookupTalents(label){
+ const s=label.normalize('NFKC').trim()
+ const full=talentIndex.get(talentKey(s))
+ if(full)return full
+ // Numeric levels, specialisations and bilingual sheet entries. Never guess from a substring.
+ const base=s.replace(/\s*(?:[(:【\[].*|[×x*+]?\s*\d+(?:级|倍)?)$/i,'').trim()
+ const hit=talentIndex.get(talentKey(base))
+ if(hit)return hit
+ if(/^(?:双武器(?:持用|攻击|使用)?|双持|twoweaponwielder)$/.test(talentKey(base)))return talentRules.filter(r=>r.id==='twB'||r.id==='twM')
+ return []
+}
+function talentSources(src){
+ return src.split(/\s*·\s*/).map(part=>{
+  const match=part.match(/^(.+?)\s+pp?\.(.+)$/)
+  const file=match&&talentBooks[match[1]]
+  if(!file)return esc(part)
+  const book=match[1]
+  return esc(book)+' '+match[2].split('、').map(p=>{
+   const n=parseInt(p,10)
+   return n?'<a target="_blank" rel="noopener" title="打开本地英文 PDF" href="PDF原文/'+esc(file)+'.pdf#page='+(n+(['勘误','The Lost Dataslate'].includes(book)?0:1))+'">'+esc(p)+'</a>':esc(p)
+  }).join('、')
+ }).join(' · ')
+}
+
+// Rulings are an independent layer over hand, target and scene modifiers. Never edit the roster.
+function rulingFields(x){
+ const items=[['hit',x.flow?'全体命中':'命中']]
+ for(let i=0;i<(x.flow?2:1);i++){
+  const prefix=x.flow?(i?'副手':'主手'):''
+  items.push(['damage'+i,prefix+'每击伤害'],['pen'+i,prefix+'穿甲'])
+ }
+ x.ts.forEach((t,i)=>{
+  const who=x.ts.length>1?t.name+' ':''
+  items.push(['dodge'+i,who+'闪避'],['parry'+i,who+'招架'])
+ })
+ return items
+}
+function rulingText(x){
+ if(!x.ruling)return ''
+ const marks=rulingFields(x).flatMap(([k,title])=>x.ruling[k]?[title+sign(x.ruling[k])]:[])
+ if(x.ruling.cost!=null)marks.push('攻击耗时 '+costName(x.ruling.cost))
+ if(x.ruling.note)marks.push(x.ruling.note)
+ return marks.length?'天赋裁定　'+marks.join(' · '):''
+}
+function rulingBanner(x,editable=true){
+ const label=rulingText(x)
+ return label?'<div class="talentBanner"><span>'+esc(label)+'</span>'+(editable?btn('修改','openTalentDesk()','','mini'):'')+'</div>':''
+}
+function talentButton(){return btn('天赋裁定','openTalentDesk()','book','mini talentButton')}
+function talentControl(x){return '<div class="talentControl">'+talentButton()+(x.ruling?rulingBanner(x,false):small('核对攻守双方的天赋和特质'))+'</div>'}
+function applyRuling(clear=false){act(()=>{
+ const x=advanced?f:prepareQuick()
+ let verdict=null
+ if(!clear){
+  const entries=rulingFields(x).map(([k])=>[k,$('tr-'+k).value.trim()?number('tr-'+k):0])
+  const note=val('tr-note'),cost=$('tr-cost')&&val('tr-cost')!==''?+val('tr-cost'):null
+  if(note||cost!=null||entries.some(([,v])=>v))verdict={...Object.fromEntries(entries),cost,note}
+ }
+ if(advanced)f.ruling=verdict
+ const sameQuick=!x.flow&&x.ts.length===1&&x.shooter===quick.actor&&x.ts[0].link===quick.target&&x.h[0].slot===quick.slot&&x.h[0].mode===quick.mode
+ if(!advanced||sameQuick)quick.ruling=verdict
+ closePop()
+ if(advanced){
+  document.querySelector('.talentControl').outerHTML=talentControl(f)
+  preview()
+ }else tableOdds()
+})}
+function rulingForm(x){
+ const input=([key,title])=>num('tr-'+key,esc(title)+' ±',x.ruling?.[key]||0,-100,100,'onfocus="this.select()"')
+ const fields=rulingFields(x)
+ const multi=x.flow||x.ts.length>1
+ const actor=findUnit(x.shooter)
+ const base=actor?attackActions(actor,{...x,ruling:null}).at(-1).cost:0
+ const cost=actor?select('tr-cost','攻击耗时',[['','默认·'+costName(base)],[0,'自由动作'],[1,'半动作'],[2,'完整动作']],x.ruling?.cost??''):''
+ const compact='<div class="trValues">'+fields.map(input).join('')+cost+'</div>'
+ const rows=multi?'<div class="trMulti">'+input(fields[0])+cost+fields.slice(1).map(input).join('')+'</div>':compact
+ return '<div class="trForm"><div class="trHeading"><b>本次裁定</b>'+small('只填尚未计入的差额，结算后清空。防御修正加给目标。')+'</div>'+
+  rows+'<div class="trButtons"><input id="tr-note" aria-label="裁定依据" placeholder="裁定依据（可选，写入战报）" maxlength="200" value="'+esc(x.ruling?.note||'')+'">'+
+  btn('清除','applyRuling(true)','','mini')+btn('应用到本次','applyRuling()','check','primary')+'</div></div>'
+}
+
+function talentStatus(row,x,target){
+ const key=row.id
+ const active=text=>['active',text],automatic=text=>['auto',text||'按条件自动']
+ const judge=['judge','GM 裁定']
+ const hands=x.h.slice(0,x.flow?2:1),ranged=hands.filter(w=>!closeHand(w)),melee=hands.filter(closeHand)
+ if(target){
+  const flag=key==='combatMaster'?'master':key
+  if(key==='traitDaemonic'&&target.immuneToxic)return automatic('免毒已启用 · TB 手填')
+  if(key==='traitToughness'||key==='radSin')return ['judge','核对受击 TB']
+  if(['traitNatural','traitNoParry'].includes(key)&&target.unwieldy)return active('已禁招架')
+  if((key!=='master'&&defenseTalentFlags.includes(flag))&&target[flag]){
+   if(key==='hard'&&target.motion&&ranged.length)return active('射击命中 −20')
+   if(key==='combatMaster'&&x.gang&&melee.length)return active('已取消围攻加值')
+   if(key==='iron')return x.riders?automatic('电击眩晕自动'):judge
+   if(['fearless','nerves'].includes(key))return x.riders?automatic('压制检定自动'):judge
+   if(key==='grit')return automatic('致命伤自动')
+   if(key==='step'||key==='wall')return automatic(key==='step'?'闪避次数自动':'招架次数自动')
+   return automatic()
+  }
+  return judge
+ }
+ if(key==='traitAutoStable'&&ranged.some(w=>[1,2].includes(w.mode)))return x.ruling?.cost===1?active('已改半动作'):['judge','核对攻击耗时']
+ if(key==='mighty'&&x.mighty&&ranged.length)return active('远程每击已加 2')
+ if(key==='crush'&&x.crush&&melee.length)return active('近战每击已加 2')
+ if(key==='traitBrutal'&&x.brutal&&melee.some(w=>w.mode===4))return active('冲锋伤害已加 3')
+ if(key==='berserk'&&x.berserk&&melee.some(w=>w.mode===4))return active('冲锋命中共 +20')
+ if(key==='hate'&&x.hate&&melee.length)return active('近战已加 10')
+ if(key==='logis'&&x.logis)return active('命中已加 10')
+ if(key==='frenzy'&&x.frenzy)return active('已算攻击部分')
+ if(key==='team'&&x.team&&melee.length&&x.gang)return automatic('夹击已设 '+sign(x.team))
+ if(key==='preciseBlow'&&x.preciseBlow)return automatic('近战指定自动')
+ if(key==='deadeye'&&x.calledSkill===10||key==='sharpshooter'&&x.calledSkill===20)return automatic('指定部位自动')
+ if(key==='deadeye'&&x.calledSkill===20)return automatic('已由精确射击取代')
+ if(key==='sureStrike'&&melee.some(w=>w.direct))return active('已选正读部位')
+ if(key==='dualShot'&&x.flow===2&&ranged.length||key==='dualStrike'&&x.flow===2&&melee.length)return active('已选合击')
+ if(key==='swift'&&melee.some(w=>w.times===2)||key==='lightning'&&melee.some(w=>w.times===3))return active('已选多次攻击')
+ if(['rapidReload','leapUp','quickDraw','leap','takedown'].includes(key))return ['auto','见回合动作']
+ if((key==='traitBrutal'&&x.brutal)||(['ambi','twB','twM','slinger','independent','mighty','crack','crush','street','marks','master','biceps','berserk','blind','hip','counter','cripple'].includes(key)&&x[key]))return automatic()
+ return judge
+}
+function talentCard(row,tag,original='',note=''){
+ const [cls,status]=tag
+ const showOriginal=original.startsWith(row.zh)&&original!==row.zh&&original.length<=26
+ const also=!showOriginal&&original&&original!==row.zh&&original!==row.en?' · 卡上「'+esc(original)+'」':''
+ return '<article class="trCard"><div class="trTitle"><b>'+esc(showOriginal?original:row.zh)+'</b><span lang="en">'+esc(row.en)+'</span>'+
+ '<i class="'+cls+'">'+esc(status)+'</i></div><div>'+esc(row.effect)+'</div>'+
+ (note?'<details class="trMemo"><summary>角色卡原注</summary>'+esc(note)+'</details>':'')+
+ '<footer>'+talentSources(row.source)+also+'</footer></article>'
+}
+// Collapse only plainly unrelated entries. Unfamiliar supplements and card text stay visible.
+function secondaryTalent(key,x,t){
+ const hands=x.h.slice(0,x.flow?2:1)
+ const kinds=hands.map(w=>w.kind)
+ if(['foresight','totalRecall','techSeenThisBefore','peer','goodReputation','talented','masterOrator','binaryChatter','mimic','masterChirurgeon','darkSoul','lightSleeper','jaded','unremarkable','soundConstitution','hardy','lightningReflexes','paranoia','rapidReaction','rapidReload','quickDraw','sprint','leap','leapUp','catfall','meditation','faithName','faithConditioned','faithSchola'].includes(key))return true
+ const training={traitPistolTraining:'手枪',traitBasicTraining:'基本',traitMeleeTraining:'近战',traitHeavyTraining:'重型'}
+ if(training[key])return !!t||!kinds.includes(training[key])
+ const offense=['ambi','twB','twM','independent','slinger','dualShot','dualStrike','swift','lightning','master','biceps','marks','mighty','crack','berserk','crush','street','cripple','team','hate','preciseBlow','sureStrike','traitBrutal','traitWarpWeapon','hip','deadeye','sharpshooter','logis']
+ if(t)return offense.includes(key)||['furiousAssault','blademaster','assassinStrike','hip','disarm','takedown','traitAutoStable'].includes(key)
+ if(['step','wall','grit','combatMaster','hard','deflect','dieHard','iron','resistance','strongMinded','fearless','nerves','unshakeableFaith','faithCarapace','traitDaemonic','traitToughness','traitMachine','traitArmourPlating'].includes(key))return true
+ if(!x.flow&&!x.off&&['ambi','twB','twM','slinger','independent','dualShot','dualStrike'].includes(key))return true
+ if(!hands.some(w=>w.mode===4)&&['traitBrutal','berserk'].includes(key))return true
+ if(!hands.some(closeHand)&&['furiousAssault','street','crush','cripple','hate','team','counter','preciseBlow','sureStrike','swift','lightning'].includes(key))return true
+ return hands.every(closeHand)&&['mighty','crack','marks','master','biceps','hip'].includes(key)
+}
+function talentGroup(x,u,t,index){
+ const title=t?'目标'+(x.ts.length>1?' '+(index+1):''):'攻击者'
+ const label=u?.name||t?.name||'未关联单位'
+ const who='<div class="trWho"><strong>'+title+'　'+esc(label)+'</strong><span>'+esc(t?'受击 TB '+t.tb:x.h.slice(0,x.flow?2:1).map(w=>w.weapon+' · '+modes[w.mode]).join(' / '))+'</span></div>'
+ if(!u)return who+small('尚未关联先攻表单位，可直接检索规则。')
+ const cards=[],unknown=[],secondary=[]
+ for(const name of new Set(u.talents||[])){
+  const rows=lookupTalents(name)
+  const memo=(u.talentNotes||[]).filter(([n])=>n===name).map(([,v])=>v).join(' · ')
+  if(!rows.length){unknown.push('<div>'+esc(name)+(memo?'　'+esc(memo):'')+'</div>');continue}
+  for(const row of rows){
+   const tag=rows.length>1?['judge','同名或缺类别 · 请核对']:talentStatus(row,x,t)
+   const html=talentCard(row,tag,name,memo)
+   if(rows.length===1&&tag[0]!=='active'&&secondaryTalent(row.id,x,t))secondary.push({html,name:row.zh})
+   else cards.push({rank:tag[0]==='active'?0:tag[0]==='auto'?1:2,html})
+  }
+ }
+ return who+cards.sort((a,b)=>a.rank-b.rank).map(v=>v.html).join('')+
+ (unknown.length?'<div class="trUnknown"><b>未匹配 · 按角色卡裁定</b>'+unknown.join('')+'</div>':'')+
+ (secondary.length?'<details class="trSecondary"><summary>其他天赋 · '+secondary.length+'　<span>'+esc(secondary.slice(0,4).map(item=>item.name).join('、'))+(secondary.length>4?'…':'')+'</span></summary>'+secondary.map(item=>item.html).join('')+'</details>':'')+
+ (!cards.length&&!unknown.length&&!secondary.length?small('没有登记天赋。可在「管理属性」中填写中文或英文名称。'):'')+
+ (u.notes?.length?'<details class="trNotes"><summary>档案备注 · '+u.notes.length+'</summary>'+u.notes.map(n=>'<div>'+esc(n)+'</div>').join('')+'</details>':'')
+}
+function openTalentDesk(){
+ const x=advanced?f:prepareQuick(),u=findUnit(x.shooter)
+ const targets=advanced||quick.target?x.ts:[]
+ const ready=advanced||!!(u&&targets.length&&!u.grapple)
+ const parties=(u||advanced?[{title:'攻击者',html:talentGroup(x,u,null,0)}]:[]).concat(targets.map((t,i)=>({
+  title:targets.length===1?'目标':t.name,html:talentGroup(x,findUnit(t.link),t,i)
+ })))
+ const tabs=parties.map(({title},i)=>btn(esc(title),'talentView('+i+')','','mini')).join('')
+ modal('天赋裁定　<small>DH 1E</small>','<div class="talentDesk">'+
+  '<div class="trFind"><input type="search" autocomplete="off" aria-label="查天赋" id="tr-find" placeholder="查中文、英文名、效果或书名" oninput="talentSearch()">'+
+  '<div class="trTabs">'+(parties.length?btn('双方','talentView(-1)','','mini')+(parties.length>1?tabs:''):'')+btn('规则库','talentView(-2)','','mini')+'</div></div>'+
+  '<div class="trList" tabindex="0">'+parties.map(p=>'<div class="trParty">'+p.html+'</div>').join('')+'<div id="tr-library" hidden></div></div>'+
+  (ready?rulingForm(x):small(u?.grapple?'擒抱中，请在擒抱动作里裁定。':'选择攻击者和目标后，可在这里填写本次差额。'))+'</div>')
+ talentView(parties.length?-1:-2)
+}
+function talentView(which,query=''){
+ if(!query)$('tr-find').value=''
+ const list=document.querySelector('.trList'),lib=$('tr-library')
+ const parties=list.querySelectorAll('.trParty')
+ list.classList.toggle('trCompare',which===-1&&parties.length===2)
+ parties.forEach((node,i)=>{node.hidden=which!==-1&&i!==which;node.scrollTop=0})
+ for(const b of document.querySelectorAll('.trTabs button'))b.setAttribute('aria-pressed',b.getAttribute('onclick')==='talentView('+which+')')
+ lib.hidden=which!==-2
+ if(!lib.hidden){
+  const key=talentKey(query)
+  const owners=new Map(),x=advanced?f:prepareQuick()
+  const units=[findUnit(x.shooter),...x.ts.map(t=>findUnit(t.link))]
+  for(const u of units)for(const label of u?.talents||[]){
+   for(const row of lookupTalents(label)){
+    if(!owners.has(row.id))owners.set(row.id,new Set())
+    owners.get(row.id).add(u.name)
+   }
+  }
+  const hits=talentRules.filter(r=>r.search.includes(key))
+  if(key){
+   const score=r=>Math.max(...r.names.map(v=>talentKey(v)===key?3:talentKey(v).startsWith(key)?2:talentKey(v).includes(key)?1:0))
+   hits.sort((a,b)=>score(b)-score(a))
+  }
+  lib.innerHTML='<div class="trWho"><strong>一版规则库 · '+hits.length+' 项</strong><span>仅供查阅，不授予角色天赋</span></div>'+
+   (hits.length?hits.map(r=>talentCard(r,owners.has(r.id)?['judge','卡上匹配 · '+[...owners.get(r.id)].join('、')]:['ref','查阅'])).join(''):small('未收录这个写法。试试英文原名、关键词，或返回双方查看卡上原文。'))
+ }
+ list.scrollTop=0
+}
+function talentSearch(){
+ const q=val('tr-find')
+ talentView(q||!document.querySelector('.trParty')?-2:-1,q)
+}
 
 function dispatchLines(ctx,text,width){
  const lines=[],limit=256
